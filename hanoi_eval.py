@@ -497,9 +497,311 @@ def aplicar_resposta_bloco(texto, estado):
     return validator.aplicar_sequencia(texto, estado)
 
 
+def _chave_estado(estado):
+    return tuple((pino, tuple(estado[pino])) for pino in validator.PINOS)
+
+
+def _executar_tentativa_blocos_v6(
+    conn, execucao_id, discos, tentativa, seed, usar_blocos=True
+):
+    """Decisão única com lista legal; global (v6) ou por blocos (v6b)."""
+    estado = validator.estado_inicial(discos)
+    if usar_blocos:
+        blocos = decompor(discos)
+    else:
+        blocos = [{"k": discos, "origem": "A", "destino": "C", "auxiliar": "B"}]
+    tempo_total = 0.0
+    movimentos_total = 0
+    etapas_ok = 0
+    respostas = []
+    estados_visitados = {_chave_estado(estado)}
+
+    for etapa, bloco in enumerate(blocos, start=1):
+        plano_bloco = plano(
+            bloco["k"],
+            bloco["origem"],
+            bloco["destino"],
+            bloco["auxiliar"],
+        )
+        esperado = validator.aplicar(estado, plano_bloco)
+        if usar_blocos:
+            maximo_movimentos_etapa = len(plano_bloco) + 2
+        else:
+            maximo_movimentos_etapa = 2 * len(plano_bloco)
+        feitos_etapa = 0
+        chamadas_etapa = 0
+        tentativas_estado = 0
+        falhas_estado = set()
+        rejeicao = None
+        prompt = ""
+
+        while feitos_etapa < maximo_movimentos_etapa and estado != esperado:
+            legais = validator.movimentos_legais(estado)
+            prompt = montar_prompt_bloco(
+                discos,
+                estado,
+                etapa,
+                len(blocos),
+                bloco["k"],
+                bloco["origem"],
+                bloco["destino"],
+                bloco["auxiliar"],
+                feitos_etapa,
+                versao="v6",
+                legais=legais,
+                movimentos_feitos=movimentos_total,
+                rejeicao=rejeicao,
+            )
+
+            inicio = time.perf_counter()
+            try:
+                texto = chamar_ollama(prompt, temperatura=config.TEMPERATURA, seed=seed)
+            except OllamaErro as erro:
+                tempo = time.perf_counter() - inicio
+                tempo_total += tempo
+                registrar_falha(
+                    conn,
+                    execucao_id,
+                    discos,
+                    tentativa,
+                    etapa,
+                    str(erro),
+                    tempo,
+                    erro.status,
+                    prompt,
+                    None,
+                    seed,
+                    movimentos_feitos=feitos_etapa,
+                    resposta_bruta=respostas[-1] if respostas else None,
+                    estado_final=json.dumps(estado, ensure_ascii=False),
+                )
+                print(
+                    f"  tentativa {tentativa} etapa {etapa}: {erro.status} "
+                    f"({erro}) | {tempo:.2f}s"
+                )
+                if erro.fatal:
+                    raise
+                return Tentativa(
+                    sucesso=False,
+                    valida=False,
+                    tempo=tempo_total,
+                    movimentos=movimentos_total,
+                    etapas_ok=etapas_ok,
+                    resposta="\n".join(respostas) if respostas else None,
+                )
+
+            respostas.append(texto)
+            tempo = time.perf_counter() - inicio
+            tempo_total += tempo
+            chamadas_etapa += 1
+            tentativas_estado += 1
+            movimentos = validator.extrair_movimentos(texto)
+            status = "ok"
+            erro = None
+            escolha = None
+
+            if not movimentos:
+                status = "formato_invalido"
+                erro = "nenhum movimento reconhecido"
+            elif len(movimentos) > 1:
+                status = "multiplos_movimentos"
+                erro = (
+                    f"{len(movimentos)} movimentos na resposta; apenas um é permitido"
+                )
+            else:
+                escolha = movimentos[0]
+                chave_escolha = (_chave_estado(estado), escolha)
+                if escolha not in legais:
+                    if chave_escolha in falhas_estado:
+                        status = "movimento_repetido"
+                        erro = (
+                            f"movimento {escolha[0]}->{escolha[1]} "
+                            "já foi rejeitado neste estado"
+                        )
+                    else:
+                        status = "fora_da_lista"
+                        erro = (
+                            f"movimento {escolha[0]}->{escolha[1]} "
+                            "não está na lista legal"
+                        )
+                    falhas_estado.add(chave_escolha)
+                    rejeicao = erro
+                elif chave_escolha in falhas_estado:
+                    status = "movimento_repetido"
+                    erro = (
+                        f"movimento {escolha[0]}->{escolha[1]} "
+                        "já foi rejeitado neste estado"
+                    )
+                    rejeicao = erro
+                else:
+                    aplicacao = validator.aplicar_sequencia(
+                        f"{escolha[0]}->{escolha[1]}", estado
+                    )
+                    if aplicacao.status != "ok":
+                        status = "lance_ilegal"
+                        erro = aplicacao.erro
+                        falhas_estado.add(chave_escolha)
+                        rejeicao = erro
+                    else:
+                        nova_chave = _chave_estado(aplicacao.estado)
+                        if nova_chave in estados_visitados:
+                            status = "ciclo"
+                            erro = (
+                                f"o movimento {escolha[0]}->{escolha[1]} "
+                                "retorna a um estado já visitado"
+                            )
+                            falhas_estado.add(chave_escolha)
+                            rejeicao = erro
+                        else:
+                            estado = aplicacao.estado
+                            estados_visitados.add(nova_chave)
+                            movimentos_total += 1
+                            feitos_etapa += 1
+                            tentativas_estado = 0
+                            falhas_estado = set()
+                            rejeicao = None
+
+            if status != "ok":
+                if tentativas_estado >= 3:
+                    status = "limite_tentativas"
+                    erro = f"{erro}; limite de 3 tentativas para o mesmo estado"
+                database.registrar_resultado(
+                    conn,
+                    execucao_id=execucao_id,
+                    modelo=config.MODELO,
+                    discos=discos,
+                    tentativa=tentativa,
+                    rodada=etapa,
+                    resolveu=False,
+                    movimentos_feitos=0,
+                    movimentos_minimos=2**discos - 1,
+                    erro=erro,
+                    tempo_segundos=tempo,
+                    status=status,
+                    prompt=prompt,
+                    resposta_bruta=texto,
+                    estado_final=json.dumps(estado, ensure_ascii=False),
+                    chunks=None,
+                    temperatura=config.TEMPERATURA,
+                    seed=seed,
+                    usou_rag=False,
+                )
+                print(
+                    f"  tentativa {tentativa} etapa {etapa}/{len(blocos)} "
+                    f"chamada {chamadas_etapa}: {status} | {erro} | "
+                    f"{tempo:.2f}s"
+                )
+                if status == "limite_tentativas":
+                    return Tentativa(
+                        sucesso=False,
+                        valida=True,
+                        tempo=tempo_total,
+                        movimentos=movimentos_total,
+                        etapas_ok=etapas_ok,
+                        resposta="\n".join(respostas),
+                    )
+                continue
+
+            resolveu = estado["C"] == list(range(discos, 0, -1))
+            database.registrar_resultado(
+                conn,
+                execucao_id=execucao_id,
+                modelo=config.MODELO,
+                discos=discos,
+                tentativa=tentativa,
+                rodada=etapa,
+                resolveu=resolveu,
+                movimentos_feitos=1,
+                movimentos_minimos=2**discos - 1,
+                erro=None,
+                tempo_segundos=tempo,
+                status="ok",
+                prompt=prompt,
+                resposta_bruta=texto,
+                estado_final=json.dumps(estado, ensure_ascii=False),
+                chunks=None,
+                temperatura=config.TEMPERATURA,
+                seed=seed,
+                usou_rag=False,
+            )
+            print(
+                f"  tentativa {tentativa} etapa {etapa}/{len(blocos)} "
+                f"chamada {chamadas_etapa}: ok | 1 movimento | {tempo:.2f}s"
+            )
+            if estado == esperado:
+                etapas_ok += 1
+            if resolveu:
+                return Tentativa(
+                    sucesso=True,
+                    valida=True,
+                    tempo=tempo_total,
+                    movimentos=movimentos_total,
+                    etapas_ok=etapas_ok,
+                    resposta="\n".join(respostas),
+                )
+
+        if estado != esperado:
+            erro = (
+                "alvo não atingiu o estado esperado após "
+                f"{chamadas_etapa} chamadas e {feitos_etapa} movimentos"
+            )
+            registrar_falha(
+                conn,
+                execucao_id,
+                discos,
+                tentativa,
+                etapa,
+                erro,
+                0.0,
+                "torre_incompleta",
+                prompt,
+                None,
+                seed,
+                movimentos_feitos=feitos_etapa,
+                resposta_bruta=respostas[-1] if respostas else None,
+                estado_final=json.dumps(estado, ensure_ascii=False),
+            )
+            print(f"  tentativa {tentativa} etapa {etapa}: torre_incompleta | {erro}")
+            return Tentativa(
+                sucesso=False,
+                valida=True,
+                tempo=tempo_total,
+                movimentos=movimentos_total,
+                etapas_ok=etapas_ok,
+                resposta="\n".join(respostas) if respostas else None,
+            )
+
+        if estado["C"] == list(range(discos, 0, -1)):
+            return Tentativa(
+                sucesso=True,
+                valida=True,
+                tempo=tempo_total,
+                movimentos=movimentos_total,
+                etapas_ok=etapas_ok,
+                resposta="\n".join(respostas) if respostas else None,
+            )
+
+    return Tentativa(
+        sucesso=False,
+        valida=True,
+        tempo=tempo_total,
+        movimentos=movimentos_total,
+        etapas_ok=etapas_ok,
+        resposta="\n".join(respostas) if respostas else None,
+    )
+
+
 def executar_tentativa_blocos(
     conn, execucao_id, discos, tentativa, seed, versao_prompt="v5a"
 ):
+    if versao_prompt == "v6":
+        return _executar_tentativa_blocos_v6(
+            conn, execucao_id, discos, tentativa, seed, usar_blocos=False
+        )
+    if versao_prompt == "v6b":
+        return _executar_tentativa_blocos_v6(
+            conn, execucao_id, discos, tentativa, seed, usar_blocos=True
+        )
     estado = validator.estado_inicial(discos)
     blocos = decompor(discos)
     tempo_total = 0.0
