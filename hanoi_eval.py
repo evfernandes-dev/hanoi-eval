@@ -562,6 +562,8 @@ def main(argv=None):
                     config.MODELO_EMBEDDING,
                     config.PASTA_CONHECIMENTO,
                     config.TOP_K,
+                    discos=args.discos,
+                    max_por_documento=config.MAX_TRECHOS_POR_DOCUMENTO,
                 )
             except (requests.exceptions.RequestException, RuntimeError) as erro:
                 print(f"ERRO ao preparar o RAG: {erro}")

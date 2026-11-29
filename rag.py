@@ -13,6 +13,33 @@ import config
 VERSAO_DIVISAO = "v2"
 MAX_CARACTERES_TRECHO = 700
 
+DISCOS_SECAO = re.compile(
+    r"(?im)^#{1,6}\s+.*?\bpara\s+mover\s+(\d+)\s+discos\b"
+)
+DISCOS_EXPLICITO = re.compile(
+    r"\b(?:mover|mova|resolver)\s+(\d+)\s+discos\b", re.IGNORECASE
+)
+DECOMPOSICAO_CONCRETA = re.compile(
+    r"(?im)^\s*(?:[-*]\s*)?passo\s+1\s*:\s*mover\s+\d+\s+discos\b"
+)
+
+
+def discos_do_trecho(texto):
+    """Devolve o N de um trecho dedicado a um número específico de discos."""
+    achado = DISCOS_SECAO.search(texto or "")
+    if achado:
+        return int(achado.group(1))
+    numeros = {int(numero) for numero in DISCOS_EXPLICITO.findall(texto or "")}
+    if len(numeros) == 1:
+        return numeros.pop()
+    return None
+
+
+def decomposicao_concreta(texto):
+    """Indica se o trecho traz um plano concreto de blocos, não a regra geral."""
+    return bool(DECOMPOSICAO_CONCRETA.search(texto or ""))
+
+
 
 def calcular_hash(texto):
     """Hash que identifica o conteúdo e a versão da divisão em trechos."""
@@ -173,10 +200,24 @@ def similaridade_cosseno(a, b):
     return produto / (norma_a * norma_b)
 
 
-def ranquear(consulta_vetor, trechos, limite):
-    """Ordena os trechos pela similaridade e devolve os mais relevantes."""
+def ranquear(
+    consulta_vetor,
+    trechos,
+    limite,
+    discos=None,
+    max_por_documento=None,
+    excluir_decomposicao=True,
+):
+    """Ordena por similaridade, filtrando discos e limitando por documento."""
     pontuados = []
     for trecho in trechos:
+        texto = trecho.get("texto", "")
+        if discos is not None:
+            especifico = discos_do_trecho(texto)
+            if especifico is not None and especifico != discos:
+                continue
+        if excluir_decomposicao and decomposicao_concreta(texto):
+            continue
         vetor = json.loads(trecho["embedding"])
         pontuados.append(
             {
@@ -185,25 +226,50 @@ def ranquear(consulta_vetor, trechos, limite):
             }
         )
     pontuados.sort(key=lambda item: item["score"], reverse=True)
-    return pontuados[:limite]
+
+    selecionados = []
+    por_documento = {}
+    for item in pontuados:
+        if len(selecionados) >= limite:
+            break
+        documento = item.get("documento")
+        if max_por_documento and documento is not None:
+            usados = por_documento.get(documento, 0)
+            if usados >= max_por_documento:
+                continue
+            por_documento[documento] = usados + 1
+        selecionados.append(item)
+    return selecionados
 
 
-def buscar(conn, pergunta, modelo_embedding, pasta, limite=3):
+def buscar(
+    conn,
+    pergunta,
+    modelo_embedding,
+    pasta,
+    limite=3,
+    discos=None,
+    max_por_documento=None,
+    modelo_digest=None,
+):
     """Gera o embedding da pergunta e busca os trechos mais parecidos."""
     documentos = carregar_documentos(pasta)
     hashes_atuais = {(doc["documento"], doc["hash"]) for doc in documentos}
     consulta_vetor = obter_embedding(pergunta, modelo_embedding)
 
+    sql = """
+        SELECT id, documento, hash_documento, texto, embedding
+        FROM rag_trechos
+        WHERE modelo_embedding = %s
+    """
+    parametros = [modelo_embedding]
+    if modelo_digest is not None:
+        sql += " AND modelo_digest = %s"
+        parametros.append(modelo_digest)
+
     cursor = conn.cursor()
     try:
-        cursor.execute(
-            """
-            SELECT id, documento, hash_documento, texto, embedding
-            FROM rag_trechos
-            WHERE modelo_embedding = %s
-            """,
-            (modelo_embedding,),
-        )
+        cursor.execute(sql, tuple(parametros))
         linhas = [
             {
                 "id": id_trecho,
@@ -219,7 +285,13 @@ def buscar(conn, pergunta, modelo_embedding, pasta, limite=3):
 
     if not linhas:
         return []
-    return ranquear(consulta_vetor, linhas, limite)
+    return ranquear(
+        consulta_vetor,
+        linhas,
+        limite,
+        discos=discos,
+        max_por_documento=max_por_documento,
+    )
 
 
 def montar_contexto(trechos):

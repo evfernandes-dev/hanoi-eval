@@ -81,6 +81,74 @@ class RanquearTest(unittest.TestCase):
         resultado = rag.ranquear([1, 0.1], trechos, 2)
         self.assertEqual([t["id"] for t in resultado], [1, 3])
 
+    def test_filtra_trechos_de_outro_numero_de_discos(self):
+        trechos = [
+            {
+                "id": 1,
+                "documento": "3d.md",
+                "texto": "## Procedimento para mover 3 discos de A para C\n\nTexto.",
+                "embedding": json.dumps([1, 0]),
+            },
+            {
+                "id": 2,
+                "documento": "4d.md",
+                "texto": "## Procedimento para mover 4 discos de A para C\n\nTexto.",
+                "embedding": json.dumps([1, 0]),
+            },
+            {
+                "id": 3,
+                "documento": "geral.md",
+                "texto": "## Procedimento por papéis\n\nTexto genérico.",
+                "embedding": json.dumps([0.9, 0.1]),
+            },
+        ]
+        resultado = rag.ranquear([1, 0], trechos, 3, discos=3)
+        self.assertEqual([t["id"] for t in resultado], [1, 3])
+
+    def test_limita_trechos_por_documento(self):
+        trechos = [
+            {
+                "id": 1,
+                "documento": "a.md",
+                "texto": "primeiro",
+                "embedding": json.dumps([1, 0]),
+            },
+            {
+                "id": 2,
+                "documento": "a.md",
+                "texto": "segundo",
+                "embedding": json.dumps([0.99, 0.01]),
+            },
+            {
+                "id": 3,
+                "documento": "b.md",
+                "texto": "terceiro",
+                "embedding": json.dumps([0.98, 0.02]),
+            },
+        ]
+        resultado = rag.ranquear(
+            [1, 0], trechos, 3, max_por_documento=1
+        )
+        self.assertEqual([t["id"] for t in resultado], [1, 3])
+
+    def test_exclui_decomposicao_concreta(self):
+        trechos = [
+            {
+                "id": 1,
+                "documento": "bloco.md",
+                "texto": "Passo 1: mover 2 discos de A para B.",
+                "embedding": json.dumps([1, 0]),
+            },
+            {
+                "id": 2,
+                "documento": "geral.md",
+                "texto": "Mova n-1 discos da ORIGEM para a AUXILIAR.",
+                "embedding": json.dumps([0.9, 0.1]),
+            },
+        ]
+        resultado = rag.ranquear([1, 0], trechos, 3)
+        self.assertEqual([t["id"] for t in resultado], [2])
+
 
 class BuscarTest(unittest.TestCase):
     def test_filtra_hashes_antigos_e_ordena(self):

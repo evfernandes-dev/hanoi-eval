@@ -7,12 +7,14 @@ Contexto externo (RAG) e decomposição de tarefas ajudam um LLM local de 3B a r
 ## Estratégias comparadas
 
 | Estratégia | Chamadas por tentativa | Contexto | Estado entre chamadas |
-|---|---:|---|---|
+|---|---|---:|---|
 | `baseline` | 1 | nenhum | não |
-| `rag` | 1 | regras + estratégia + composição | não |
-| `blocos` | variável (mínimo `2^N - 1`) | decomposição no prompt | sim |
+| `rag` | 1 | regras + estratégia recursiva genérica + composição; 1 trecho por documento, sem plano concreto de blocos nem solução literal | não |
+| `blocos` | variável (mínimo `2^N - 1`) | plano concreto da etapa (k, origem, destino, auxiliar) + estado atual; um movimento por chamada | sim |
 
 As três usam o mesmo modelo, temperatura, seeds, validador e banco. Os resultados são gravados em execuções separadas (`modo` diferente) e não devem ser misturados.
+
+O braço `rag` não recebe os planos concretos do tipo “mover 3 discos de A para B” nem gabaritos. O corpus mantém a regra recursiva genérica e a composição abstrata; a aplicação concreta aos 3 ou 4 discos é o que o braço `blocos` recebe pronto. A busca do RAG filtra trechos específicos de outro número de discos e limita a um trecho por documento, para não repetir o mesmo arquivo três vezes.
 
 ## Controles
 
