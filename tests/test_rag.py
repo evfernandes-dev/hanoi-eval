@@ -297,5 +297,27 @@ class ContextoTest(unittest.TestCase):
         self.assertIn("haste C", rag.pergunta_para_discos(4))
 
 
+class RespostaInvalida:
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        raise ValueError("json inválido")
+
+
+class OllamaErroTest(unittest.TestCase):
+    def test_embedding_json_invalido(self):
+        with mock.patch(
+            "rag.requests.post", return_value=RespostaInvalida()
+        ), self.assertRaisesRegex(RuntimeError, "JSON inválido"):
+            rag.obter_embedding("texto", "nomic-embed-text")
+
+    def test_modelo_instalado_json_invalido(self):
+        with mock.patch(
+            "rag.requests.get", return_value=RespostaInvalida()
+        ), self.assertRaisesRegex(RuntimeError, "JSON inválido"):
+            rag.modelo_instalado("nomic-embed-text")
+
+
 if __name__ == "__main__":
     unittest.main()

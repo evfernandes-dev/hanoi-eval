@@ -116,9 +116,15 @@ def obter_embedding(texto, modelo_embedding):
         timeout=config.TIMEOUT_EMBEDDING,
     )
     resposta.raise_for_status()
-    embeddings = resposta.json().get("embeddings") or []
-    if not embeddings:
-        raise RuntimeError("O Ollama não retornou embeddings.")
+    try:
+        dados = resposta.json()
+    except ValueError as erro:
+        raise RuntimeError(
+            "O Ollama retornou JSON inválido ao gerar embedding."
+        ) from erro
+    embeddings = dados.get("embeddings") if isinstance(dados, dict) else None
+    if not isinstance(embeddings, list) or not embeddings:
+        raise RuntimeError("O Ollama não retornou embeddings válidos.")
     return embeddings[0]
 
 
@@ -126,7 +132,20 @@ def modelo_instalado(modelo):
     """Verifica se um modelo está instalado, sem baixar nada."""
     resposta = requests.get(config.OLLAMA_TAGS_URL, timeout=10)
     resposta.raise_for_status()
-    nomes = [item.get("name", "") for item in resposta.json().get("models", [])]
+    try:
+        dados = resposta.json()
+    except ValueError as erro:
+        raise RuntimeError(
+            "O Ollama retornou JSON inválido ao listar modelos."
+        ) from erro
+    modelos = dados.get("models") if isinstance(dados, dict) else None
+    if not isinstance(modelos, list):
+        raise TypeError("O Ollama não retornou a lista de modelos.")
+    nomes = [
+        item.get("name", "")
+        for item in modelos
+        if isinstance(item, dict)
+    ]
     alvo = modelo.strip()
     if alvo in nomes:
         return True

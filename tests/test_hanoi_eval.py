@@ -106,6 +106,13 @@ class VerificarModelosTest(unittest.TestCase):
         ):
             self.assertFalse(hanoi_eval.verificar_modelos(False))
 
+    def test_json_invalido_retorna_falso(self):
+        with mock.patch(
+            "hanoi_eval.rag.modelo_instalado",
+            side_effect=RuntimeError("JSON inválido"),
+        ):
+            self.assertFalse(hanoi_eval.verificar_modelos(False))
+
     def test_main_para_quando_ollama_esta_offline(self):
         with mock.patch(
             "hanoi_eval.verificar_modelos", return_value=False

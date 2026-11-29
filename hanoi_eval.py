@@ -120,6 +120,9 @@ def verificar_modelos(usar_rag):
                 f"não instalado. Rode: ollama pull {config.MODELO_EMBEDDING}"
             )
             return False
+    except (RuntimeError, TypeError) as erro:
+        print(f"ERRO: {erro}")
+        return False
     except requests.exceptions.RequestException:
         print("ERRO: o Ollama não está rodando em http://localhost:11434.")
         return False
