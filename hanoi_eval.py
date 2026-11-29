@@ -155,7 +155,7 @@ def _montar_prompt_base_v5b(discos):
 
 
 def montar_prompt_base(discos, versao="v5a"):
-    if versao == "v5b":
+    if versao in ("v5b", "v6", "v6b"):
         return _montar_prompt_base_v5b(discos)
     return _montar_prompt_base_v5a(discos)
 
