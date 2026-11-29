@@ -73,9 +73,10 @@ Status possíveis:
 
 Tabelas:
 
-- `execucoes`: uma linha por execução (modelo, discos, repetições, modo, versão do prompt, versão do corpus, digest do modelo).
+- `execucoes`: uma linha por execução (modelo, discos, repetições, modo, versão do prompt, versão do corpus, digest do modelo e digest do modelo de embedding).
 - `resultados`: uma linha por chamada ao modelo.
-- `rag_trechos`: cache de chunks e embeddings.
+- `rag_trechos`: cache de chunks e embeddings, com o digest do modelo de embedding na chave.
+- `resumos_execucao`: um sumário agregado por execução (n nominal, n válido, n efetivo, acertos, IC de Wilson, tempo e blocos).
 
 Campos importantes de `resultados`:
 

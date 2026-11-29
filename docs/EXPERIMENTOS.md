@@ -84,6 +84,23 @@ python hanoi_eval.py --estrategia blocos   --discos 4 --repeticoes 10
 
 O teste honesto é 4 discos. 3 discos serve para calibrar o harness e comparar com o histórico.
 
+## Resultados v5b (medição)
+
+Execuções #60–#65, seeds `3000..3009`, 10 repetições por condição, temperatura 0,5. Não houve falha de infraestrutura: 60 tentativas válidas, 60 registros de tentativa. O RAG usou o corpus `k7d44ec00`, com três trechos (um de cada documento) e o digest do embedding registrado. Esta tabela é separada do histórico ids ≤47 e das execuções de desenvolvimento #53–#59.
+
+| Discos | Estratégia | n nominal | n válido | n efetivo | Acertos | Taxa | IC95% Wilson |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 3 | baseline | 10 | 10 | 4 | 0 | 0% | [0,0%; 27,8%] |
+| 3 | rag | 10 | 10 | 4 | 2 | 20% | [5,7%; 51,0%] |
+| 3 | blocos | 10 | 10 | 1 | 0 | 0% | [0,0%; 27,8%] |
+| 4 | baseline | 10 | 10 | 2 | 0 | 0% | [0,0%; 27,8%] |
+| 4 | rag | 10 | 10 | 7 | 0 | 0% | [0,0%; 27,8%] |
+| 4 | blocos | 10 | 10 | 1 | 0 | 0% | [0,0%; 27,8%] |
+
+Nos blocos, os blocos 1, 2 e 3 foram atingidos em 0/10 tentativas nas duas condições. Em 4 discos, o baseline gerou 7 movimentos legais e parou com a torre incompleta; o RAG gerou mais respostas distintas, mas todas ilegais. Em 3 discos, o RAG acertou nas seeds 3007 e 3009; o IC é largo e se sobrepõe ao do baseline, então não há evidência de diferença com este n.
+
+O `v5b` removeu a cópia do exemplo concreto `A->C`, mas não ensinou legalidade: nos blocos, a segunda chamada ainda repetiu o primeiro movimento (`A->B` em 3 discos; `A->B` em 4 discos) e foi ilegal. Resultado negativo registrado como está, sem mudar critérios depois.
+
 ## Como interpretar
 
 - Se `blocos` acertar 4 discos e `baseline`/`rag` não, há evidência de que a decomposição ajuda — desde que o número de respostas distintas seja reportado.
