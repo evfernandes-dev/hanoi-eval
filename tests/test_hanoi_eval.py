@@ -209,6 +209,73 @@ class PromptTest(unittest.TestCase):
         self.assertIn("a origem não está vazia", prompt)
         self.assertIn("disco no topo do destino é maior", prompt)
 
+    def test_v6_base_reusa_texto_v5b(self):
+        self.assertEqual(
+            hanoi_eval.montar_prompt_base(4, "v6"),
+            hanoi_eval.montar_prompt_base(4, "v5b"),
+        )
+
+    def test_v6_bloco_lista_movimentos_legais_e_objetivo(self):
+        estado = {"A": [3, 2, 1], "B": [], "C": []}
+        prompt = hanoi_eval.montar_prompt_bloco(
+            3,
+            estado,
+            1,
+            3,
+            2,
+            "A",
+            "B",
+            "C",
+            0,
+            versao="v6",
+            legais=[("A", "B"), ("A", "C")],
+            movimentos_feitos=0,
+        )
+        self.assertIn("A=[3,2,1] B=[] C=[]", prompt)
+        self.assertIn("Movimentos legais disponíveis neste estado: A->B, A->C", prompt)
+        self.assertIn("Mínimo teórico: 7", prompt)
+        self.assertIn("ORIGEM->DESTINO", prompt)
+        self.assertIn("Escolha exatamente um movimento da lista", prompt)
+
+    def test_v6_global_usa_objetivo_final(self):
+        estado = {"A": [3, 2, 1], "B": [], "C": []}
+        prompt = hanoi_eval.montar_prompt_bloco(
+            3,
+            estado,
+            1,
+            1,
+            3,
+            "A",
+            "C",
+            "B",
+            0,
+            versao="v6",
+            legais=[("A", "B"), ("A", "C")],
+            movimentos_feitos=0,
+        )
+        self.assertIn("Objetivo: mover 3 discos da haste A para a haste C", prompt)
+        self.assertIn("Objetivo final: todos os discos em C", prompt)
+
+    def test_v6_bloco_mostra_rejeicao(self):
+        estado = {"A": [3, 2], "B": [1], "C": []}
+        prompt = hanoi_eval.montar_prompt_bloco(
+            3,
+            estado,
+            1,
+            3,
+            2,
+            "A",
+            "B",
+            "C",
+            1,
+            versao="v6",
+            legais=[("A", "C"), ("B", "A"), ("B", "C")],
+            movimentos_feitos=1,
+            rejeicao="movimento A->B não está na lista legal",
+        )
+        self.assertIn("A escolha anterior foi rejeitada", prompt)
+        self.assertIn("movimento A->B não está na lista legal", prompt)
+
 
 class ExecutarSimplesTest(unittest.TestCase):
     def test_sucesso_grava_chunks_e_estado(self):
