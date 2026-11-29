@@ -1086,7 +1086,7 @@ def main(argv=None):
     parser.add_argument("--seed-base", type=int, default=config.SEED_BASE)
     parser.add_argument(
         "--prompt-versao",
-        choices=("v5a", "v5b"),
+        choices=("v5a", "v5b", "v6", "v6b"),
         default=config.VERSAO_PROMPT,
     )
     args = parser.parse_args(argv)
@@ -1231,6 +1231,7 @@ def main(argv=None):
             args.discos,
             tentativas,
             repeticoes=args.repeticoes,
+            versao_prompt=args.prompt_versao,
         )
         database.salvar_resumo(conn, execucao_id, resumo)
     except mysql.connector.Error as erro:
