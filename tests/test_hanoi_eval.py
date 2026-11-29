@@ -457,6 +457,15 @@ class ExecutarBlocosTest(unittest.TestCase):
         self.assertIn("Sucessos fora da decomposição: 1/1", texto)
         self.assertNotIn("Bloco 1 concluído", texto)
 
+    def test_resumo_global_nao_imprime_blocos(self):
+        tentativas = [hanoi_eval.Tentativa(True, True, 1.0, 7, 1, "x")]
+        with mock.patch("sys.stdout", new_callable=io.StringIO) as saida:
+            resumo = hanoi_eval.resumir("blocos", 3, tentativas, versao_prompt="v6")
+
+        self.assertIn("Execução global", saida.getvalue())
+        self.assertNotIn("Bloco 1 atingido", saida.getvalue())
+        self.assertIsNone(resumo["bloco1"])
+
     def test_limite_de_chamadas_guarda_movimentos_e_resposta(self):
         respostas = iter(["A->C", "C->A", "A->C"])
         with (
@@ -475,6 +484,122 @@ class ExecutarBlocosTest(unittest.TestCase):
         self.assertEqual(parametros["status"], "torre_incompleta")
         self.assertEqual(parametros["movimentos_feitos"], 3)
         self.assertEqual(parametros["resposta_bruta"], "A->C")
+
+
+class ExecutarBlocosV6Test(unittest.TestCase):
+    def test_sequencia_legal_por_blocos_resolve(self):
+        respostas = iter(["A->C", "A->B", "C->B", "A->C", "B->A", "B->C", "A->C"])
+        with (
+            mock.patch(
+                "hanoi_eval.chamar_ollama",
+                side_effect=lambda *args, **kwargs: next(respostas),
+            ),
+            mock.patch("hanoi_eval.database.registrar_resultado") as registrar,
+        ):
+            tentativa = hanoi_eval.executar_tentativa_blocos(None, 1, 3, 1, 1000, "v6b")
+
+        self.assertTrue(tentativa.sucesso)
+        self.assertEqual(tentativa.movimentos, 7)
+        self.assertEqual(tentativa.etapas_ok, 3)
+        self.assertEqual(registrar.call_count, 7)
+        primeiro = registrar.call_args_list[0].kwargs
+        self.assertEqual(primeiro["status"], "ok")
+        self.assertEqual(
+            primeiro["prompt"].count(
+                "Movimentos legais disponíveis neste estado: A->B, A->C"
+            ),
+            1,
+        )
+        segundo = registrar.call_args_list[1].kwargs
+        self.assertIn("A=[3,2] B=[] C=[1]", segundo["prompt"])
+        self.assertEqual(
+            json.loads(segundo["estado_final"]),
+            {"A": [3], "B": [2], "C": [1]},
+        )
+        ultimo = registrar.call_args_list[-1].kwargs
+        self.assertTrue(ultimo["resolveu"])
+        self.assertEqual(
+            json.loads(ultimo["estado_final"]),
+            {"A": [], "B": [], "C": [3, 2, 1]},
+        )
+
+    def test_sequencia_legal_global_resolve(self):
+        respostas = iter(["A->C", "A->B", "C->B", "A->C", "B->A", "B->C", "A->C"])
+        with (
+            mock.patch(
+                "hanoi_eval.chamar_ollama",
+                side_effect=lambda *args, **kwargs: next(respostas),
+            ),
+            mock.patch("hanoi_eval.database.registrar_resultado") as registrar,
+        ):
+            tentativa = hanoi_eval.executar_tentativa_blocos(None, 1, 3, 1, 1000, "v6")
+
+        self.assertTrue(tentativa.sucesso)
+        self.assertEqual(tentativa.movimentos, 7)
+        self.assertEqual(tentativa.etapas_ok, 1)
+        self.assertEqual(registrar.call_count, 7)
+        self.assertIn(
+            "Objetivo: mover 3 discos",
+            registrar.call_args_list[0].kwargs["prompt"],
+        )
+
+    def test_movimento_fora_da_lista_e_repetido_limita_tentativas(self):
+        with (
+            mock.patch("hanoi_eval.chamar_ollama", return_value="B->C"),
+            mock.patch("hanoi_eval.database.registrar_resultado") as registrar,
+        ):
+            tentativa = hanoi_eval.executar_tentativa_blocos(None, 1, 3, 1, 1000, "v6")
+
+        self.assertFalse(tentativa.sucesso)
+        self.assertEqual(tentativa.movimentos, 0)
+        self.assertEqual(registrar.call_count, 3)
+        status = [chamada.kwargs["status"] for chamada in registrar.call_args_list]
+        self.assertEqual(
+            status,
+            [
+                "fora_da_lista",
+                "movimento_repetido",
+                "limite_tentativas",
+            ],
+        )
+        for chamada in registrar.call_args_list:
+            self.assertEqual(
+                json.loads(chamada.kwargs["estado_final"]),
+                {"A": [3, 2, 1], "B": [], "C": []},
+            )
+
+    def test_resposta_com_varios_movimentos_nao_atualiza_estado(self):
+        with (
+            mock.patch("hanoi_eval.chamar_ollama", return_value="A->B\nA->C"),
+            mock.patch("hanoi_eval.database.registrar_resultado") as registrar,
+        ):
+            tentativa = hanoi_eval.executar_tentativa_blocos(None, 1, 3, 1, 1000, "v6")
+
+        self.assertFalse(tentativa.sucesso)
+        self.assertEqual(registrar.call_count, 3)
+        status = [chamada.kwargs["status"] for chamada in registrar.call_args_list]
+        self.assertEqual(
+            status,
+            [
+                "multiplos_movimentos",
+                "multiplos_movimentos",
+                "limite_tentativas",
+            ],
+        )
+
+    def test_ciclo_nao_atualiza_estado(self):
+        respostas = iter(["A->C", "C->A", "A->C", "C->A", "A->C", "A->B", "C->B"])
+        with (
+            mock.patch(
+                "hanoi_eval.chamar_ollama",
+                side_effect=lambda *args, **kwargs: next(respostas),
+            ),
+            mock.patch("hanoi_eval.database.registrar_resultado") as registrar,
+        ):
+            hanoi_eval.executar_tentativa_blocos(None, 1, 3, 1, 1000, "v6")
+
+        status = [chamada.kwargs["status"] for chamada in registrar.call_args_list]
+        self.assertIn("ciclo", status)
 
 
 if __name__ == "__main__":
