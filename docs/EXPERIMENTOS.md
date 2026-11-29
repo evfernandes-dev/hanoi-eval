@@ -101,6 +101,27 @@ Nos blocos, os blocos 1, 2 e 3 foram atingidos em 0/10 tentativas nas duas condi
 
 O `v5b` removeu a cópia do exemplo concreto `A->C`, mas não ensinou legalidade: nos blocos, a segunda chamada ainda repetiu o primeiro movimento (`A->B` em 3 discos; `A->B` em 4 discos) e foi ilegal. Resultado negativo registrado como está, sem mudar critérios depois.
 
+## v6: decisão com movimentos legais
+
+O `v6` foi implementado como uma decisão única por chamada: o Python calcula `movimentos_legais(estado)`, o prompt mostra o estado, o objetivo final, o mínimo `2^N - 1` e a lista legal; o modelo escolhe um item da lista. O Python valida a escolha, aplica, atualiza o estado, rejeita respostas com mais de um movimento, detecta ciclos e permite no máximo três tentativas para o mesmo estado (a original e duas novas). O `v6` é global; o `v6b` mantém a decomposição em blocos. Baseline e RAG com `v6` usam o mesmo texto do `v5b` e são controles.
+
+No desenvolvimento, #66 e #67 (v6b) falharam no bloco 1; #68 (v6 global) falhou com 9 movimentos; #69 resolveu 3 discos em 11 movimentos; #70 falhou em 4 discos. O protocolo de medição usou seeds `4000..4004`, 5 repetições por condição, prompt `v6` em todas as estratégias.
+
+| Discos | Estratégia | n | Acertos | IC95% Wilson | n efetivo | Chamadas | Movs aplicados | Ilegal/fora da lista | Ciclos | Limites |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | baseline | 5 | 0 | [0,0%; 43,4%] | 3 | 5 | 14 | 5 | 0 | 0 |
+| 3 | rag | 5 | 0 | [0,0%; 43,4%] | 3 | 5 | 25 | 5 | 0 | 0 |
+| 3 | blocos v6 | 5 | **4** | **[37,6%; 96,4%]** | 4 | 62 | 47 | 3 fora | 11 | 1 |
+| 4 | baseline | 5 | 0 | [0,0%; 43,4%] | 2 | 5 | 35 | 1 | 0 | 0 |
+| 4 | rag | 5 | 0 | [0,0%; 43,4%] | 4 | 5 | 3 | 5 | 0 | 0 |
+| 4 | blocos v6 | 5 | 0 | [0,0%; 43,4%] | 2 | 100 | 67 | 0 | 28 | 5 |
+
+Em 3 discos, o v6 acertou 4/5 (média de 10,2 movimentos nos acertos; mínimo 7). O baseline e o RAG v6 ficaram em 0/5. Em 4 discos, os cinco blocos v6 terminaram no mesmo estado `A=[1] B=[4] C=[3,2]`, repetindo `A->C` e esgotando as tentativas; o baseline repetiu a solução de 7 movimentos para 3 discos e ficou com a torre incompleta; o RAG v6 falhou cedo.
+
+Os `limites` de 1 (3D) e 5 (4D) são encerramentos por repetição da escolha rejeitada; o motivo fica em `erro_no_movimento`. Em #73, três status `fora_da_lista` foram gravados truncados como `fora_da_li` porque a coluna `status` é `VARCHAR(20)`; o código atual usa o status curto `fora_da_lista` e os registros antigos não foram alterados.
+
+Comparação com o v5b: blocos 3D saíram de 0/10 para 4/5, mas com seeds e n diferentes; não é uma comparação direta. Em 4 discos, o v6 continua 0/5 e o v5b era 0/10. O ganho é específico de 3 discos; o modelo ainda não sustenta a composição de 4 discos.
+
 ## Como interpretar
 
 - Se `blocos` acertar 4 discos e `baseline`/`rag` não, há evidência de que a decomposição ajuda — desde que o número de respostas distintas seja reportado.

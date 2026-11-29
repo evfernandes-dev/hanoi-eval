@@ -49,6 +49,12 @@ Para 4 discos, são três etapas (3 discos de A para B, disco 4 de A para C, 3 d
 
 O estado-alvo é calculado com o plano mínimo determinístico. O modelo **não** recebe os blocos prontos: ele decide cada movimento. Se o estado obtido não for o alvo dentro do limite, a tentativa falha com `torre_incompleta`. Se o modelo resolver a torre antes do fim, a tentativa é sucesso.
 
+### `blocos` v6 (legais)
+
+A versão experimental `v6` mantém o estado verdadeiro no Python e calcula todos os movimentos legais a cada chamada. O prompt mostra o estado, o objetivo final, a lista legal e o mínimo `2^N - 1`; o modelo escolhe exatamente um movimento da lista. O Python valida a escolha, aplica e atualiza o estado, rejeita respostas com mais de um movimento e detecta ciclos. Uma escolha rejeitada não muda o estado; o mesmo estado permite no máximo três tentativas (a original e duas novas). Se esgotar, a tentativa termina com `limite_tentativas`.
+
+`v6` é global (um único objetivo: levar todos os discos de A para C, até `2 × (2^N - 1)` movimentos aplicados). `v6b` é a mesma mecânica, mas mantém a decomposição em blocos do `v5b`, com limite de `mínimo do bloco + 2` movimentos aplicados. O baseline e o RAG com `v6` reutilizam o texto do `v5b` e servem de controle.
+
 ## Validador
 
 O parser aceita:
@@ -67,7 +73,11 @@ Status possíveis:
 - `lance_ilegal`: pino vazio ou disco maior sobre menor.
 - `torre_incompleta`: movimentos legais, mas o alvo não foi atingido; nos blocos, é a linha sintética gravada quando o limite de chamadas acaba.
 - `formato_invalido`: nenhum movimento reconhecido.
-- `multiplos_movimentos`: a resposta dos blocos trouxe mais de um movimento; só o primeiro é aplicado e a tentativa é encerrada como violação.
+- `multiplos_movimentos`: a resposta trouxe mais de um movimento. No v5/v5b, só o primeiro é aplicado e a tentativa termina; no v6, a resposta é rejeitada sem alterar o estado e o modelo recebe nova tentativa.
+- `fora_da_lista`: no v6, o movimento escolhido não está na lista legal calculada pelo Python; o estado não muda.
+- `movimento_repetido`: no v6, o modelo repetiu uma escolha já rejeitada no mesmo estado; o estado não muda.
+- `ciclo`: no v6, o movimento é legal, mas levaria a um estado já visitado; o estado não muda.
+- `limite_tentativas`: no v6, esgotaram-se as três tentativas para o mesmo estado; a tentativa termina.
 
 ## Banco de dados
 
@@ -107,7 +117,7 @@ Cada execução registra:
 - modelo fixo `qwen2.5:3b`;
 - temperatura 0,5;
 - seed fixa por execução (`--seed-base`);
-- prompt `v5a` (desenvolvimento) ou `v5b` (medição);
+- prompt `v5a` (desenvolvimento), `v5b`/`v6` (medição) ou `v6b` (blocos com lista legal);
 - versão do corpus (hash curto dos documentos);
 - digest exato do modelo no Ollama;
 - prompt e resposta brutos;
