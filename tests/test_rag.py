@@ -190,6 +190,28 @@ class BuscarTest(unittest.TestCase):
                     rag.buscar(conn, "pergunta", "nomic", pasta, 3), []
                 )
 
+    def test_busca_filtra_por_digest_do_modelo(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            caminho = os.path.join(pasta, "doc.md")
+            with open(caminho, "w", encoding="utf-8") as arquivo:
+                arquivo.write("# Regras\n\nTexto.\n")
+            conn = FakeConn(rows=[])
+            with mock.patch(
+                "rag.obter_embedding", return_value=[1.0, 0.0]
+            ):
+                rag.buscar(
+                    conn,
+                    "pergunta",
+                    "nomic",
+                    pasta,
+                    3,
+                    modelo_digest="digest-123",
+                )
+
+            sql, params = conn.log[0]
+            self.assertIn("modelo_digest", sql)
+            self.assertEqual(params, ("nomic", "digest-123"))
+
 
 class IndexarTest(unittest.TestCase):
     def test_indexa_documento_novo(self):
@@ -218,6 +240,32 @@ class IndexarTest(unittest.TestCase):
                 rag.indexar(conn, pasta, "nomic-embed-text")
             embed.assert_not_called()
             self.assertEqual(conn.commits, 0)
+
+    def test_indexa_com_digest_do_modelo(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            caminho = os.path.join(pasta, "doc.md")
+            with open(caminho, "w", encoding="utf-8") as arquivo:
+                arquivo.write("# Regras\n\nTexto.\n")
+            conn = FakeConn(count=0)
+            with mock.patch(
+                "rag.obter_embedding", return_value=[0.1, 0.2]
+            ):
+                rag.indexar(conn, pasta, "nomic-embed-text", "digest-123")
+
+            select_sql, select_params = next(
+                (sql, params)
+                for sql, params in conn.log
+                if "SELECT COUNT" in sql
+            )
+            self.assertIn("modelo_digest", select_sql)
+            self.assertEqual(select_params[3], "digest-123")
+            insert_sql, insert_params = next(
+                (sql, params)
+                for sql, params in conn.log
+                if "INSERT" in sql
+            )
+            self.assertIn("modelo_digest", insert_sql)
+            self.assertEqual(insert_params[3], "digest-123")
 
 
 class ContextoTest(unittest.TestCase):

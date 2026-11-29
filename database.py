@@ -51,7 +51,8 @@ def criar_tabelas(conn):
                 modo VARCHAR(30) NOT NULL,
                 modelo_digest VARCHAR(64) NULL,
                 prompt_versao VARCHAR(10) NOT NULL DEFAULT 'v1',
-                rag_versao VARCHAR(10) NULL
+                rag_versao VARCHAR(10) NULL,
+                embedding_digest VARCHAR(64) NULL
             )
             """
         )
@@ -90,6 +91,7 @@ def criar_tabelas(conn):
                 documento VARCHAR(255) NOT NULL,
                 hash_documento CHAR(64) NOT NULL,
                 modelo_embedding VARCHAR(100) NOT NULL,
+                modelo_digest VARCHAR(64) NOT NULL DEFAULT '',
                 ordem INT NOT NULL,
                 texto TEXT NOT NULL,
                 embedding LONGTEXT NOT NULL,
@@ -138,6 +140,8 @@ def criar_tabelas(conn):
         ("execucoes", "modelo_digest"): "VARCHAR(64) NULL",
         ("execucoes", "prompt_versao"): "VARCHAR(10) NOT NULL DEFAULT 'v1'",
         ("execucoes", "rag_versao"): "VARCHAR(10) NULL",
+        ("execucoes", "embedding_digest"): "VARCHAR(64) NULL",
+        ("rag_trechos", "modelo_digest"): "VARCHAR(64) NOT NULL DEFAULT ''",
     }
     for (tabela, coluna), definicao in migracoes.items():
         if not _coluna_existe(conn, tabela, coluna):
@@ -161,6 +165,7 @@ def criar_execucao(
     modelo_digest,
     prompt_versao,
     rag_versao=None,
+    embedding_digest=None,
 ):
     """Cria uma execução e devolve o id gerado."""
     cursor = conn.cursor()
@@ -169,9 +174,10 @@ def criar_execucao(
             """
             INSERT INTO execucoes
                 (data, modelo, discos, repeticoes, modo, modelo_digest,
-                 prompt_versao, rag_versao)
+                 prompt_versao, rag_versao, embedding_digest)
             VALUES (NOW(), %(modelo)s, %(discos)s, %(repeticoes)s, %(modo)s,
-                    %(modelo_digest)s, %(prompt_versao)s, %(rag_versao)s)
+                    %(modelo_digest)s, %(prompt_versao)s, %(rag_versao)s,
+                    %(embedding_digest)s)
             """,
             {
                 "modelo": modelo,
@@ -181,6 +187,7 @@ def criar_execucao(
                 "modelo_digest": modelo_digest,
                 "prompt_versao": prompt_versao,
                 "rag_versao": rag_versao,
+                "embedding_digest": embedding_digest,
             },
         )
         execucao_id = cursor.lastrowid

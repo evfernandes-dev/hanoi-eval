@@ -143,6 +143,7 @@ class CriarExecucaoTest(unittest.TestCase):
             modelo_digest="abc",
             prompt_versao="v5",
             rag_versao=None,
+            embedding_digest="def",
         )
         self.assertEqual(execucao_id, 42)
         self.assertEqual(conn.commits, 1)
@@ -151,6 +152,7 @@ class CriarExecucaoTest(unittest.TestCase):
         self.assertEqual(params["modo"], "blocos")
         self.assertEqual(params["discos"], 4)
         self.assertIsNone(params["rag_versao"])
+        self.assertEqual(params["embedding_digest"], "def")
 
 
 class SalvarResumoTest(unittest.TestCase):

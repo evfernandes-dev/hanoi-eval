@@ -135,8 +135,41 @@ def modelo_instalado(modelo):
     return any(nome.split(":")[0] == alvo for nome in nomes)
 
 
-def indexar(conn, pasta, modelo_embedding):
+def obter_digest_modelo(modelo):
+    """Busca o digest exato de um modelo no /api/tags do Ollama."""
+    try:
+        resposta = requests.get(config.OLLAMA_TAGS_URL, timeout=10)
+        resposta.raise_for_status()
+        dados = resposta.json()
+    except (requests.exceptions.RequestException, ValueError) as erro:
+        raise RuntimeError(
+            f"não foi possível obter o digest de '{modelo}': {erro}"
+        ) from erro
+
+    modelos = dados.get("models")
+    if not isinstance(modelos, list):
+        raise TypeError("O Ollama não retornou a lista de modelos.")
+
+    alvo = modelo.strip()
+    for item in modelos:
+        if isinstance(item, dict) and alvo in (
+            item.get("name"),
+            item.get("model"),
+        ):
+            return item.get("digest")
+    if ":" not in alvo:
+        for item in modelos:
+            if not isinstance(item, dict):
+                continue
+            nome = item.get("name") or item.get("model") or ""
+            if nome.split(":")[0] == alvo:
+                return item.get("digest")
+    return None
+
+
+def indexar(conn, pasta, modelo_embedding, modelo_digest=""):
     """Indexa no MySQL apenas os documentos ainda não indexados."""
+    digest = modelo_digest or ""
     for doc in carregar_documentos(pasta):
         cursor = conn.cursor()
         try:
@@ -144,9 +177,9 @@ def indexar(conn, pasta, modelo_embedding):
                 """
                 SELECT COUNT(*) FROM rag_trechos
                 WHERE documento = %s AND hash_documento = %s
-                  AND modelo_embedding = %s
+                  AND modelo_embedding = %s AND modelo_digest = %s
                 """,
-                (doc["documento"], doc["hash"], modelo_embedding),
+                (doc["documento"], doc["hash"], modelo_embedding, digest),
             )
             existentes = cursor.fetchone()[0]
         finally:
@@ -169,14 +202,15 @@ def indexar(conn, pasta, modelo_embedding):
                 cursor.execute(
                     """
                     INSERT INTO rag_trechos
-                        (documento, hash_documento, modelo_embedding, ordem,
-                         texto, embedding, criado_em)
-                    VALUES (%s, %s, %s, %s, %s, %s, NOW())
+                        (documento, hash_documento, modelo_embedding,
+                         modelo_digest, ordem, texto, embedding, criado_em)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, NOW())
                     """,
                     (
                         doc["documento"],
                         doc["hash"],
                         modelo_embedding,
+                        digest,
                         ordem,
                         trecho,
                         json.dumps(vetor),

@@ -651,11 +651,22 @@ def main(argv=None):
         contexto = None
         chunks = None
         rag_versao = None
+        digest_embedding = None
 
         if usar_rag:
             try:
+                digest_embedding = rag.obter_digest_modelo(
+                    config.MODELO_EMBEDDING
+                )
+                if not digest_embedding:
+                    raise RuntimeError(
+                        f"digest de '{config.MODELO_EMBEDDING}' não encontrado"
+                    )
                 rag.indexar(
-                    conn, config.PASTA_CONHECIMENTO, config.MODELO_EMBEDDING
+                    conn,
+                    config.PASTA_CONHECIMENTO,
+                    config.MODELO_EMBEDDING,
+                    digest_embedding,
                 )
                 trechos = rag.buscar(
                     conn,
@@ -665,8 +676,13 @@ def main(argv=None):
                     config.TOP_K,
                     discos=args.discos,
                     max_por_documento=config.MAX_TRECHOS_POR_DOCUMENTO,
+                    modelo_digest=digest_embedding,
                 )
-            except (requests.exceptions.RequestException, RuntimeError) as erro:
+            except (
+                requests.exceptions.RequestException,
+                RuntimeError,
+                TypeError,
+            ) as erro:
                 print(f"ERRO ao preparar o RAG: {erro}")
                 return 1
             if not trechos:
@@ -704,6 +720,7 @@ def main(argv=None):
             modelo_digest=digest,
             prompt_versao=config.VERSAO_PROMPT,
             rag_versao=rag_versao,
+            embedding_digest=digest_embedding,
         )
         print(
             f"=== execução #{execucao_id} | {config.MODELO} | "
