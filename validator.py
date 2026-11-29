@@ -95,6 +95,26 @@ def aplicar(estado, movimentos):
     return novo
 
 
+def movimentos_legais(estado):
+    """Lista os movimentos legais do estado atual, em ordem determinística."""
+    movimentos = []
+    for origem in PINOS:
+        if not estado[origem]:
+            continue
+        disco = estado[origem][-1]
+        for destino in PINOS:
+            if destino == origem:
+                continue
+            if not estado[destino] or estado[destino][-1] > disco:
+                movimentos.append((origem, destino))
+    return movimentos
+
+
+def aplicar_movimento(estado, origem, destino):
+    """Valida e aplica um único movimento, devolvendo uma Aplicacao."""
+    return aplicar_sequencia(f"{origem}->{destino}", estado)
+
+
 def aplicar_sequencia(resposta, estado):
     """Simula os movimentos a partir de um estado e devolve o novo estado."""
     movimentos = extrair_movimentos(resposta)
