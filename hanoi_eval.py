@@ -935,7 +935,7 @@ def executar_tentativa_blocos(
 
         if estado != esperado:
             erro = (
-                "bloco não atingiu o estado esperado após "
+                "alvo não atingiu o estado esperado após "
                 f"{chamadas_etapa} chamadas e {feitos_etapa} movimentos"
             )
             registrar_falha(
