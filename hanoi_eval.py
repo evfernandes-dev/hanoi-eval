@@ -301,7 +301,25 @@ def montar_prompt_bloco(
     auxiliar,
     feitos_etapa,
     versao="v5a",
+    legais=None,
+    movimentos_feitos=0,
+    rejeicao=None,
 ):
+    if versao in ("v6", "v6b"):
+        return _montar_prompt_bloco_v6(
+            discos,
+            estado,
+            etapa,
+            total,
+            k,
+            origem,
+            destino,
+            auxiliar,
+            feitos_etapa,
+            legais if legais is not None else [],
+            movimentos_feitos,
+            rejeicao,
+        )
     if versao == "v5b":
         return _montar_prompt_bloco_v5b(
             discos,
