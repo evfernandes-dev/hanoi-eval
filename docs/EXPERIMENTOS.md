@@ -41,12 +41,14 @@ O banco preserva 47 execuções e 388 registros do laboratório anterior (ids 1�
 |---|---:|
 | Registros de 4 discos | 173 |
 | Acertos em 4 discos | **0** |
-| Respostas válidas de v4a/v4b com estado final `A=[] B=[3,2] C=[4,1]` | 11 de 13 |
-| Erros no lance 10 (“pino A vazio”) em v4a/v4b | 11 de 13 |
+| Respostas válidas de v4a/v4b com estado final `A=[] B=[3,2] C=[4,1]` | 14 de 19 válidos (v4a isolado: 10/13; 20 registros, 1 timeout) |
+| Erros no lance 10 (“pino A vazio”) em v4a/v4b | 14 de 19 válidos (v4a isolado: 10/13) |
 | R4 (gabarito 3D) | 10/10, uma única resposta |
 | Single-shot `v2` 3D sem R4 | 6/80 nominais, 2 respostas distintas corretas |
 | `formato_invalido` | 0 |
 | `lance_ilegal` / `torre_incompleta` / `ok` / `timeout` | 214 / 85 / 88 / 1 |
+
+Recorte da tabela: ids 1–47 (v1–v4). v4a/v4b = execuções 39, 40, 43, 44, 46 e 47; 20 registros, 19 válidos (1 timeout), 14 com o erro do lance 10 e o mesmo estado final. v4a isolado = 13 registros, 10/13. As execuções #48–#52 são fumaça do v5 e não entram nos números históricos; com elas, os status totais são 217 `lance_ilegal`, 87 `torre_incompleta`, 89 `ok` e 1 `timeout`.
 
 O padrão de falha em 4 discos é específico: o modelo acerta o bloco 1 e o lance do meio, mas repete o padrão do bloco 1 (`A->B`, `A->C`, ...) em vez de executar o bloco 2 a partir de B. O estado final errado se repete mesmo com seeds diferentes. O v3a/v3b (estado a cada chamada) resolve 3 discos em 8/10 e 9/10, mas 0/10 em 4 discos.
 

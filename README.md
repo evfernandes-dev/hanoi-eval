@@ -84,11 +84,13 @@ O banco preserva 47 execuções e 388 registros históricos (`v1` a `v4`, ids 1�
 |---|---:|
 | Registros de 4 discos | 173 |
 | Acertos em 4 discos | **0** |
-| Respostas válidas de v4a/v4b com o mesmo estado final errado `A=[] B=[3,2] C=[4,1]` | 11 de 13 |
-| Erros no lance 10 (“pino A vazio”) em v4a/v4b | 11 de 13 |
+| Respostas válidas de v4a/v4b com o mesmo estado final errado `A=[] B=[3,2] C=[4,1]` | 14 de 19 válidos (v4a isolado: 10/13; 20 registros, 1 timeout) |
+| Erros no lance 10 (“pino A vazio”) em v4a/v4b | 14 de 19 válidos (v4a isolado: 10/13) |
 | Controle de cópia R4 em 3 discos | 10/10, uma única resposta (gabarito) |
 | Single-shot `v2` em 3 discos, sem o R4 | 6/80 nominais, mas só **2 respostas distintas corretas** |
 | `formato_invalido` no parser | 0 |
+
+Recorte da tabela: execuções ids 1–47 (v1–v4). O conjunto v4a/v4b é formado pelas execuções 39, 40, 43, 44, 46 e 47: 20 registros, 19 válidos (1 timeout) e 14 com o erro do lance 10 e o mesmo estado final. Só o v4a tem 13 registros, 10 deles com esse erro/estado. As execuções #48–#52 são fumaça do prompt v5 e ficam fora deste recorte; com elas, os totais de status são 217 `lance_ilegal`, 87 `torre_incompleta`, 89 `ok` e 1 `timeout`. Os 173 registros de 4 discos também são do recorte ids ≤47; a fumaça #51 não entra.
 
 Interpretação: o modelo consegue reproduzir a solução de 3 discos e às vezes o bloco 1 + o lance do meio, mas **repete o padrão do bloco 1** em vez de executar o bloco 2 com as hastes trocadas. O RAG antigo recuperava o conteúdo certo, mas o corpus tinha gabaritos literais; o modelo copiava o gabarito (R4 10/10), não raciocinava. O gargalo é composição/troca de papéis, não o parser.
 
