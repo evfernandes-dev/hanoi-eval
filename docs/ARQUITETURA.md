@@ -105,8 +105,8 @@ Cada execução registra:
 
 - modelo fixo `qwen2.5:3b`;
 - temperatura 0,5;
-- seeds `1000..1000+N-1`;
-- prompt `v5`;
+- seed fixa por execução (`--seed-base`);
+- prompt `v5a` (desenvolvimento) ou `v5b` (medição);
 - versão do corpus (hash curto dos documentos);
 - digest exato do modelo no Ollama;
 - prompt e resposta brutos;

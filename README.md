@@ -94,7 +94,7 @@ Recorte da tabela: execuções ids 1–47 (v1–v4). O conjunto v4a/v4b é forma
 
 Interpretação: o modelo consegue reproduzir a solução de 3 discos e às vezes o bloco 1 + o lance do meio, mas **repete o padrão do bloco 1** em vez de executar o bloco 2 com as hastes trocadas. O RAG antigo recuperava o conteúdo certo, mas o corpus tinha gabaritos literais; o modelo copiava o gabarito (R4 10/10), não raciocinava. O gargalo é composição/troca de papéis, não o parser.
 
-Os números antigos **não são diretamente comparáveis** com os novos: o laboratório anterior usou temperaturas, seeds e corpora diferentes, e parte das execuções sofreu pseudo-replicação. O código novo usa temperatura 0,5, seeds fixas `1000..`, prompt `v5` e um corpus sem gabaritos.
+Os números antigos **não são diretamente comparáveis** com os novos: o laboratório anterior usou temperaturas, seeds e corpora diferentes, e parte das execuções sofreu pseudo-replicação. O código novo usa temperatura 0,5, seeds fixas por execução (`--seed-base`), prompt `v5a` no desenvolvimento e `v5b` na medição, e um corpus sem gabaritos.
 
 Detalhes em [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
 

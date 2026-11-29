@@ -62,6 +62,12 @@ O RAG antigo recuperava o conteúdo certo, mas o corpus tinha gabaritos literais
 - Em algumas linhas antigas, `movimentos_feitos` conta movimentos parseados depois do erro; o código novo conta apenas os aplicados.
 - Não houve controle positivo (modelo maior ou solver determinístico). Não sabemos se o harness detectaria sucesso em 4 discos porque nenhum braço produziu sucesso.
 
+## v5a e v5b
+
+As execuções #53–#57 são o resultado de desenvolvimento do `v5a` (o banco as rotula como `v5`, porque o texto do prompt é o mesmo). A #58 é uma fumaça extra do `v5a`. Na 2ª chamada de #53 e #57, o modelo repetiu `A->C`, exatamente o exemplo concreto do prompt, mesmo com `A->C` sendo ilegal no estado mostrado (`A=[3,2] ... C=[1]` ou `A=[4,3,2] ... C=[1]`). Isso é evidência de cópia do formato, não de raciocínio sobre o estado.
+
+O `v5b` mantém o `v5a` intacto e troca o exemplo concreto por `ORIGEM->DESTINO`, mostra explicitamente o estado dos três pinos em cada chamada e reforça a conferência de legalidade (origem não vazia, disco do topo, destino vazio ou maior). As sementes `2001..` foram usadas no desenvolvimento; as sementes `3000..` são reservadas para a medição.
+
 ## Protocolo novo
 
 Rodar as três estratégias com os mesmos discos, repetições e seeds:
