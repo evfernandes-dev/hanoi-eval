@@ -222,6 +222,74 @@ def _montar_prompt_bloco_v5b(
     )
 
 
+def _montar_prompt_bloco_v6(
+    discos,
+    estado,
+    etapa,
+    total,
+    k,
+    origem,
+    destino,
+    auxiliar,
+    feitos_etapa,
+    legais,
+    movimentos_feitos,
+    rejeicao=None,
+):
+    minimo_etapa = 2**k - 1
+    minimo_global = 2**discos - 1
+    rotulo = "disco" if k == 1 else "discos"
+    lista = ", ".join(
+        f"{origem_mov}->{destino_mov}" for origem_mov, destino_mov in legais
+    )
+    if not lista:
+        lista = "(nenhum movimento legal disponível)"
+    partes = [
+        f"Você está resolvendo a Torre de Hanói com {discos} discos.",
+        "Torre inicial: A. Torre de destino: C. Objetivo final: todos os discos em C, na ordem do maior para o menor.",
+        (
+            "Estado atual (listas da base para o topo): "
+            f"{validator.estado_para_texto(estado)}."
+        ),
+    ]
+    if total == 1:
+        partes.append(
+            f"Objetivo: mover {k} {rotulo} da haste {origem} para a "
+            f"haste {destino} usando {auxiliar} como auxiliar."
+        )
+    else:
+        partes.append(
+            f"Etapa {etapa} de {total}: mover {k} {rotulo} da haste {origem} para a "
+            f"haste {destino} usando {auxiliar} como auxiliar."
+        )
+    partes.extend(
+        [
+            (
+                f"Movimentos já realizados: {movimentos_feitos}. Mínimo teórico: {minimo_global}. "
+                f"Movimentos desta etapa: {feitos_etapa} de no mínimo {minimo_etapa}."
+            ),
+            f"Movimentos legais disponíveis neste estado: {lista}.",
+            (
+                "Escolha exatamente um movimento da lista acima. Regras: não repita um movimento "
+                "que deixe o estado inalterado; não escolha origem vazia; não coloque disco "
+                "maior sobre menor; não invente hastes ou movimentos; considere o estado atual, "
+                "não o inicial; prefira o movimento que ajude a levar todos os discos para C; "
+                "não repita um padrão sem conferir o estado."
+            ),
+            (
+                "Responda apenas com o movimento escolhido, no formato ORIGEM->DESTINO, usando "
+                "as letras reais das hastes. Sem explicações."
+            ),
+        ]
+    )
+    if rejeicao:
+        partes.insert(
+            -1,
+            f"A escolha anterior foi rejeitada: {rejeicao}. Escolha outra opção da lista.",
+        )
+    return "\n".join(partes)
+
+
 def montar_prompt_bloco(
     discos,
     estado,
