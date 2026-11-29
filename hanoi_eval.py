@@ -999,7 +999,7 @@ def intervalo_wilson(acertos, total, z=1.96):
     return max(0.0, centro - margem) * 100, min(1.0, centro + margem) * 100
 
 
-def resumir(estrategia, discos, tentativas, repeticoes=None):
+def resumir(estrategia, discos, tentativas, repeticoes=None, versao_prompt=None):
     validas = [tentativa for tentativa in tentativas if tentativa.valida]
     sucessos = [tentativa for tentativa in validas if tentativa.sucesso]
     total = len(validas)
@@ -1034,7 +1034,9 @@ def resumir(estrategia, discos, tentativas, repeticoes=None):
         print(f"Tempo médio por tentativa válida: {tempo_medio:.2f}s")
 
     bloco1 = bloco2 = bloco3 = None
-    if estrategia == "blocos":
+    if estrategia == "blocos" and versao_prompt == "v6":
+        print("Execução global: sem decomposição em blocos.")
+    elif estrategia == "blocos":
         total_etapas = len(decompor(discos))
         atingidos = [
             sum(1 for tentativa in validas if tentativa.etapas_ok >= numero)
