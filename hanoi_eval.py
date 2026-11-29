@@ -212,6 +212,8 @@ def registrar_falha(
     prompt,
     chunks,
     seed,
+    movimentos_feitos=0,
+    resposta_bruta=None,
     estado_final=None,
 ):
     database.registrar_resultado(
@@ -222,13 +224,13 @@ def registrar_falha(
         tentativa=tentativa,
         rodada=rodada,
         resolveu=False,
-        movimentos_feitos=0,
+        movimentos_feitos=movimentos_feitos,
         movimentos_minimos=2**discos - 1,
         erro=erro,
         tempo_segundos=tempo,
         status=status,
         prompt=prompt,
-        resposta_bruta=None,
+        resposta_bruta=resposta_bruta,
         estado_final=estado_final,
         chunks=chunks,
         temperatura=config.TEMPERATURA,
@@ -383,6 +385,8 @@ def executar_tentativa_blocos(conn, execucao_id, discos, tentativa, seed):
                     prompt,
                     None,
                     seed,
+                    movimentos_feitos=feitos_etapa,
+                    resposta_bruta=respostas[-1] if respostas else None,
                     estado_final=json.dumps(estado, ensure_ascii=False),
                 )
                 print(
@@ -479,6 +483,8 @@ def executar_tentativa_blocos(conn, execucao_id, discos, tentativa, seed):
                 prompt,
                 None,
                 seed,
+                movimentos_feitos=feitos_etapa,
+                resposta_bruta=respostas[-1] if respostas else None,
                 estado_final=json.dumps(estado, ensure_ascii=False),
             )
             print(

@@ -367,6 +367,26 @@ class ExecutarBlocosTest(unittest.TestCase):
         self.assertIn("Sucessos fora da decomposição: 1/1", texto)
         self.assertNotIn("Bloco 1 concluído", texto)
 
+    def test_limite_de_chamadas_guarda_movimentos_e_resposta(self):
+        respostas = iter(["A->C", "C->A", "A->C"])
+        with mock.patch(
+            "hanoi_eval.chamar_ollama",
+            side_effect=lambda *args, **kwargs: next(respostas),
+        ), mock.patch(
+            "hanoi_eval.database.registrar_resultado"
+        ) as registrar:
+            tentativa = hanoi_eval.executar_tentativa_blocos(
+                None, 1, 2, 1, 1000
+            )
+
+        self.assertFalse(tentativa.sucesso)
+        self.assertEqual(tentativa.movimentos, 3)
+        self.assertEqual(registrar.call_count, 4)
+        parametros = registrar.call_args.kwargs
+        self.assertEqual(parametros["status"], "torre_incompleta")
+        self.assertEqual(parametros["movimentos_feitos"], 3)
+        self.assertEqual(parametros["resposta_bruta"], "A->C")
+
 
 if __name__ == "__main__":
     unittest.main()
