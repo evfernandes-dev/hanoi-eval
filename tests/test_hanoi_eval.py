@@ -1,3 +1,4 @@
+import io
 import json
 import unittest
 from unittest import mock
@@ -301,6 +302,41 @@ class ExecutarBlocosTest(unittest.TestCase):
         self.assertEqual(registrar.call_count, 1)
         self.assertEqual(registrar.call_args.kwargs["status"], "timeout")
         self.assertIsNone(registrar.call_args.kwargs["chunks"])
+
+    def test_resposta_com_varios_movimentos_viola_contrato(self):
+        with mock.patch(
+            "hanoi_eval.chamar_ollama", return_value=SOLUCAO
+        ) as chamar, mock.patch(
+            "hanoi_eval.database.registrar_resultado"
+        ) as registrar:
+            tentativa = hanoi_eval.executar_tentativa_blocos(
+                None, 1, 3, 1, 1000
+            )
+
+        self.assertFalse(tentativa.sucesso)
+        self.assertTrue(tentativa.valida)
+        self.assertEqual(tentativa.movimentos, 1)
+        self.assertEqual(chamar.call_count, 1)
+        parametros = registrar.call_args.kwargs
+        self.assertEqual(parametros["status"], "multiplos_movimentos")
+        self.assertEqual(parametros["movimentos_feitos"], 1)
+        self.assertIn("aplicado apenas o primeiro", parametros["erro"])
+        self.assertEqual(
+            json.loads(parametros["estado_final"]),
+            {"A": [3, 2], "B": [], "C": [1]},
+        )
+
+    def test_resumo_de_blocos_nao_afirma_bloco_concluido(self):
+        tentativas = [hanoi_eval.Tentativa(True, True, 1.0, 7, 0)]
+        with mock.patch(
+            "sys.stdout", new_callable=io.StringIO
+        ) as saida:
+            hanoi_eval.resumir("blocos", 3, tentativas)
+
+        texto = saida.getvalue()
+        self.assertIn("Bloco 1 atingido: 0/1", texto)
+        self.assertIn("Sucessos fora da decomposição: 1/1", texto)
+        self.assertNotIn("Bloco 1 concluído", texto)
 
 
 if __name__ == "__main__":

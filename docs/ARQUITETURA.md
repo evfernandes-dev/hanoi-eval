@@ -67,6 +67,7 @@ Status possíveis:
 - `lance_ilegal`: pino vazio ou disco maior sobre menor.
 - `torre_incompleta`: movimentos legais, mas o alvo não foi atingido; nos blocos, é a linha sintética gravada quando o limite de chamadas acaba.
 - `formato_invalido`: nenhum movimento reconhecido.
+- `multiplos_movimentos`: a resposta dos blocos trouxe mais de um movimento; só o primeiro é aplicado e a tentativa é encerrada como violação.
 
 ## Banco de dados
 

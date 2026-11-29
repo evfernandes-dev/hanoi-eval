@@ -300,6 +300,29 @@ def executar_tentativa_simples(
     )
 
 
+def aplicar_resposta_bloco(texto, estado):
+    """Aplica só o primeiro movimento; respostas com mais de um são violação."""
+    movimentos = validator.extrair_movimentos(texto)
+    if len(movimentos) > 1:
+        origem, destino = movimentos[0]
+        aplicacao = validator.aplicar_sequencia(
+            f"{origem}->{destino}", estado
+        )
+        erro = (
+            f"{len(movimentos)} movimentos na resposta; "
+            "aplicado apenas o primeiro"
+        )
+        if aplicacao.status != "ok":
+            erro += f" (primeiro inválido: {aplicacao.erro})"
+        return validator.Aplicacao(
+            estado=aplicacao.estado,
+            movimentos=aplicacao.movimentos,
+            erro=erro,
+            status="multiplos_movimentos",
+        )
+    return validator.aplicar_sequencia(texto, estado)
+
+
 def executar_tentativa_blocos(conn, execucao_id, discos, tentativa, seed):
     estado = validator.estado_inicial(discos)
     blocos = decompor(discos)
@@ -368,12 +391,12 @@ def executar_tentativa_blocos(conn, execucao_id, discos, tentativa, seed):
             tempo = time.perf_counter() - inicio
             tempo_total += tempo
             chamadas_etapa += 1
-            aplicacao = validator.aplicar_sequencia(texto, estado)
+            aplicacao = aplicar_resposta_bloco(texto, estado)
             movimentos_total += len(aplicacao.movimentos)
             feitos_etapa += len(aplicacao.movimentos)
-            resolveu = aplicacao.estado["C"] == list(
-                range(discos, 0, -1)
-            )
+            resolveu = aplicacao.status == "ok" and aplicacao.estado[
+                "C"
+            ] == list(range(discos, 0, -1))
 
             database.registrar_resultado(
                 conn,
@@ -477,18 +500,18 @@ def resumir(estrategia, discos, tentativas):
         tempo_medio = sum(t.tempo for t in validas) / len(validas)
         print(f"Tempo médio por tentativa válida: {tempo_medio:.2f}s")
     if estrategia == "blocos":
-        print(
-            f"Bloco 1 concluído: "
-            f"{sum(1 for t in validas if t.etapas_ok >= 1)}/{total}"
+        total_etapas = len(decompor(discos))
+        for numero in range(1, total_etapas + 1):
+            atingidos = sum(
+                1 for tentativa in validas if tentativa.etapas_ok >= numero
+            )
+            print(f"Bloco {numero} atingido: {atingidos}/{total}")
+        fora = sum(
+            1
+            for tentativa in validas
+            if tentativa.sucesso and tentativa.etapas_ok < total_etapas
         )
-        print(
-            f"Bloco 2 concluído: "
-            f"{sum(1 for t in validas if t.etapas_ok >= 2)}/{total}"
-        )
-        print(
-            f"Bloco 3 concluído: "
-            f"{sum(1 for t in validas if t.etapas_ok >= 3)}/{total}"
-        )
+        print(f"Sucessos fora da decomposição: {fora}/{total}")
 
 
 def main(argv=None):
