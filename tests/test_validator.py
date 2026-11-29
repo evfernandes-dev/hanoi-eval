@@ -41,6 +41,12 @@ class ValidatorTest(unittest.TestCase):
             json.loads(resultado.estado_final), {"A": [], "B": [], "C": [3, 2, 1]}
         )
 
+    def test_controle_positivo_deterministico(self):
+        resultado = validator.validar_torre(SOLUCAO, 3)
+        self.assertTrue(resultado.resolveu)
+        self.assertEqual(resultado.status, "ok")
+        self.assertEqual(resultado.movimentos, 7)
+
     def test_um_disco(self):
         resultado = validator.validar_torre("A->C", 1)
         self.assertTrue(resultado.resolveu)
@@ -222,6 +228,41 @@ A->C"""
             validator.estado_para_texto(validator.estado_inicial(4)),
             "A=[4,3,2,1] B=[] C=[]",
         )
+
+    def test_movimentos_legais_no_estado_inicial(self):
+        self.assertEqual(
+            validator.movimentos_legais(validator.estado_inicial(3)),
+            [("A", "B"), ("A", "C")],
+        )
+
+    def test_movimentos_legais_apos_um_movimento(self):
+        estado = validator.aplicar_sequencia("A->C", validator.estado_inicial(3)).estado
+        self.assertEqual(
+            validator.movimentos_legais(estado),
+            [("A", "B"), ("C", "A"), ("C", "B")],
+        )
+
+    def test_movimentos_legais_apos_dois_movimentos(self):
+        estado = validator.estado_inicial(3)
+        for resposta in ("A->C", "A->B"):
+            estado = validator.aplicar_sequencia(resposta, estado).estado
+        self.assertEqual(
+            validator.movimentos_legais(estado),
+            [("B", "A"), ("C", "A"), ("C", "B")],
+        )
+
+    def test_aplicar_movimento_legal(self):
+        aplicacao = validator.aplicar_movimento(validator.estado_inicial(3), "A", "C")
+        self.assertEqual(aplicacao.status, "ok")
+        self.assertEqual(aplicacao.movimentos, [("A", "C")])
+        self.assertEqual(aplicacao.estado, {"A": [3, 2], "B": [], "C": [1]})
+
+    def test_aplicar_movimento_ilegal_nao_altera_estado(self):
+        estado = {"A": [3, 2], "B": [1], "C": []}
+        aplicacao = validator.aplicar_movimento(estado, "A", "B")
+        self.assertEqual(aplicacao.status, "lance_ilegal")
+        self.assertEqual(aplicacao.movimentos, [])
+        self.assertEqual(aplicacao.estado, estado)
 
 
 if __name__ == "__main__":
