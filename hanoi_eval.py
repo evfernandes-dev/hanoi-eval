@@ -129,7 +129,7 @@ def verificar_modelos(usar_rag):
     return True
 
 
-def montar_prompt_base(discos):
+def _montar_prompt_base_v5a(discos):
     return (
         f"Resolva a Torre de Hanói com {discos} discos. Os pinos são A, B e C, "
         "todos os discos começam em A e devem terminar em C.\n\n"
@@ -140,14 +140,34 @@ def montar_prompt_base(discos):
     )
 
 
-def montar_prompt_rag(discos, contexto):
+def _montar_prompt_base_v5b(discos):
+    estado = validator.estado_inicial(discos)
     return (
-        "Conhecimentos recuperados sobre a Torre de Hanói:\n"
-        f"{contexto}\n\n" + montar_prompt_base(discos)
+        f"Resolva a Torre de Hanói com {discos} discos. Os pinos são A, B e C. "
+        "Estado inicial (listas da base para o topo): "
+        f"{validator.estado_para_texto(estado)}.\n\n"
+        "Antes de cada movimento, confira: a haste de origem não está vazia; o "
+        "disco movido é o que está no topo da origem; a haste de destino está "
+        "vazia ou o disco no topo é maior. Não escreva o planejamento. Responda "
+        "só com os movimentos, um por linha, no formato ORIGEM->DESTINO, "
+        "substituindo ORIGEM e DESTINO pelas letras das hastes. Sem explicações."
     )
 
 
-def montar_prompt_bloco(
+def montar_prompt_base(discos, versao="v5a"):
+    if versao == "v5b":
+        return _montar_prompt_base_v5b(discos)
+    return _montar_prompt_base_v5a(discos)
+
+
+def montar_prompt_rag(discos, contexto, versao="v5a"):
+    return (
+        "Conhecimentos recuperados sobre a Torre de Hanói:\n"
+        f"{contexto}\n\n" + montar_prompt_base(discos, versao)
+    )
+
+
+def _montar_prompt_bloco_v5a(
     discos,
     estado,
     etapa,
@@ -170,6 +190,72 @@ def montar_prompt_bloco(
         f"{minimo_etapa}.\n\n"
         "Escolha o próximo movimento válido. Responda só com um movimento no "
         "formato A->C. Sem explicações."
+    )
+
+
+def _montar_prompt_bloco_v5b(
+    discos,
+    estado,
+    etapa,
+    total,
+    k,
+    origem,
+    destino,
+    auxiliar,
+    feitos_etapa,
+):
+    minimo_etapa = 2**k - 1
+    rotulo = "disco" if k == 1 else "discos"
+    return (
+        f"Você está resolvendo a Torre de Hanói com {discos} discos.\n"
+        "Estado atual (listas da base para o topo): "
+        f"{validator.estado_para_texto(estado)}.\n\n"
+        f"Etapa {etapa} de {total}: mover {k} {rotulo} da haste {origem} para a "
+        f"haste {destino} usando {auxiliar} como auxiliar.\n"
+        f"Movimentos já feitos nesta etapa: {feitos_etapa} de no mínimo "
+        f"{minimo_etapa}.\n\n"
+        "Antes de responder, confira a legalidade: a origem não está vazia; o "
+        "disco movido é o do topo da origem; o destino está vazio ou o disco no "
+        "topo do destino é maior. Escolha o próximo movimento válido. Responda "
+        "só com um movimento no formato ORIGEM->DESTINO, substituindo ORIGEM e "
+        "DESTINO pelas letras das hastes. Sem explicações."
+    )
+
+
+def montar_prompt_bloco(
+    discos,
+    estado,
+    etapa,
+    total,
+    k,
+    origem,
+    destino,
+    auxiliar,
+    feitos_etapa,
+    versao="v5a",
+):
+    if versao == "v5b":
+        return _montar_prompt_bloco_v5b(
+            discos,
+            estado,
+            etapa,
+            total,
+            k,
+            origem,
+            destino,
+            auxiliar,
+            feitos_etapa,
+        )
+    return _montar_prompt_bloco_v5a(
+        discos,
+        estado,
+        etapa,
+        total,
+        k,
+        origem,
+        destino,
+        auxiliar,
+        feitos_etapa,
     )
 
 
@@ -325,7 +411,9 @@ def aplicar_resposta_bloco(texto, estado):
     return validator.aplicar_sequencia(texto, estado)
 
 
-def executar_tentativa_blocos(conn, execucao_id, discos, tentativa, seed):
+def executar_tentativa_blocos(
+    conn, execucao_id, discos, tentativa, seed, versao_prompt="v5a"
+):
     estado = validator.estado_inicial(discos)
     blocos = decompor(discos)
     tempo_total = 0.0
@@ -357,6 +445,7 @@ def executar_tentativa_blocos(conn, execucao_id, discos, tentativa, seed):
                 bloco["destino"],
                 bloco["auxiliar"],
                 feitos_etapa,
+                versao=versao_prompt,
             )
 
             inicio = time.perf_counter()
@@ -604,6 +693,12 @@ def main(argv=None):
     )
     parser.add_argument("--discos", type=int, default=config.DISCOS_PADRAO)
     parser.add_argument("--repeticoes", type=int, default=config.REPETICOES_PADRAO)
+    parser.add_argument("--seed-base", type=int, default=config.SEED_BASE)
+    parser.add_argument(
+        "--prompt-versao",
+        choices=("v5a", "v5b"),
+        default=config.VERSAO_PROMPT,
+    )
     args = parser.parse_args(argv)
 
     if args.discos < 1 or args.repeticoes < 1:
@@ -692,29 +787,38 @@ def main(argv=None):
             repeticoes=args.repeticoes,
             modo=args.estrategia,
             modelo_digest=digest,
-            prompt_versao=config.VERSAO_PROMPT,
+            prompt_versao=args.prompt_versao,
             rag_versao=rag_versao,
             embedding_digest=digest_embedding,
         )
         print(
             f"=== execução #{execucao_id} | {config.MODELO} | "
             f"{args.discos} discos | estratégia {args.estrategia} | "
-            f"prompt {config.VERSAO_PROMPT} ==="
+            f"prompt {args.prompt_versao} ==="
         )
 
         prompt_simples = None
         if args.estrategia == "baseline":
-            prompt_simples = montar_prompt_base(args.discos)
+            prompt_simples = montar_prompt_base(args.discos, args.prompt_versao)
         elif usar_rag:
-            prompt_simples = montar_prompt_rag(args.discos, contexto)
+            prompt_simples = montar_prompt_rag(
+                args.discos, contexto, args.prompt_versao
+            )
 
         tentativas = []
-        for numero, seed in enumerate(config.seeds(args.repeticoes), start=1):
+        for numero, seed in enumerate(
+            config.seeds(args.repeticoes, args.seed_base), start=1
+        ):
             print(f"\ntentativa {numero}/{args.repeticoes} | seed {seed}")
             try:
                 if args.estrategia == "blocos":
                     tentativa = executar_tentativa_blocos(
-                        conn, execucao_id, args.discos, numero, seed
+                        conn,
+                        execucao_id,
+                        args.discos,
+                        numero,
+                        seed,
+                        args.prompt_versao,
                     )
                 else:
                     tentativa = executar_tentativa_simples(

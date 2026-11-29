@@ -17,7 +17,7 @@ TOP_K = 3
 MAX_TRECHOS_POR_DOCUMENTO = 1
 PASTA_CONHECIMENTO = BASE_DIR / "knowledge"
 
-VERSAO_PROMPT = "v5"
+VERSAO_PROMPT = "v5a"
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
 OLLAMA_TAGS_URL = "http://localhost:11434/api/tags"

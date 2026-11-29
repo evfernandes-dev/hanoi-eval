@@ -173,6 +173,43 @@ class DecomposicaoTest(unittest.TestCase):
         self.assertIn("próximo movimento", prompt)
 
 
+class PromptTest(unittest.TestCase):
+    def test_v5a_mantem_exemplo_concreto(self):
+        prompt = hanoi_eval.montar_prompt_base(3)
+        self.assertIn("formato A->C", prompt)
+        bloco = hanoi_eval.montar_prompt_bloco(
+            3, {"A": [3, 2, 1], "B": [], "C": []}, 1, 3, 2, "A", "B", "C", 0
+        )
+        self.assertIn("formato A->C", bloco)
+
+    def test_v5b_base_usa_placeholder_e_estado_inicial(self):
+        prompt = hanoi_eval.montar_prompt_base(3, versao="v5b")
+        self.assertIn("ORIGEM->DESTINO", prompt)
+        self.assertNotIn("A->C", prompt)
+        self.assertIn("Estado inicial", prompt)
+        self.assertIn("A=[3,2,1] B=[] C=[]", prompt)
+
+    def test_v5b_bloco_mostra_estado_e_legalidade(self):
+        estado = {"A": [], "B": [3, 2, 1], "C": [4]}
+        prompt = hanoi_eval.montar_prompt_bloco(
+            4,
+            estado,
+            3,
+            3,
+            3,
+            "B",
+            "C",
+            "A",
+            0,
+            versao="v5b",
+        )
+        self.assertIn("A=[] B=[3,2,1] C=[4]", prompt)
+        self.assertIn("ORIGEM->DESTINO", prompt)
+        self.assertNotIn("A->C", prompt)
+        self.assertIn("a origem não está vazia", prompt)
+        self.assertIn("disco no topo do destino é maior", prompt)
+
+
 class ExecutarSimplesTest(unittest.TestCase):
     def test_sucesso_grava_chunks_e_estado(self):
         with (
