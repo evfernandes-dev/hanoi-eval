@@ -97,6 +97,28 @@ def criar_tabelas(conn):
             )
             """
         )
+        cursor.execute(
+            """
+            CREATE TABLE IF NOT EXISTS resumos_execucao (
+                execucao_id INT PRIMARY KEY,
+                estrategia VARCHAR(30) NOT NULL,
+                discos INT NOT NULL,
+                n_nominal INT NOT NULL,
+                n_registradas INT NOT NULL,
+                n_validas INT NOT NULL,
+                n_efetivo INT NOT NULL,
+                acertos INT NOT NULL,
+                taxa FLOAT NOT NULL,
+                ic_inf FLOAT NOT NULL,
+                ic_sup FLOAT NOT NULL,
+                tempo_medio FLOAT NOT NULL,
+                bloco1 INT NULL,
+                bloco2 INT NULL,
+                bloco3 INT NULL,
+                criado_em DATETIME NOT NULL
+            )
+            """
+        )
         conn.commit()
     finally:
         cursor.close()
@@ -244,6 +266,61 @@ def registrar_resultado(
                     %(chunks)s)
             """,
             parametros,
+        )
+        conn.commit()
+    finally:
+        cursor.close()
+
+
+def salvar_resumo(conn, execucao_id, resumo):
+    """Grava o sumário agregado de uma execução."""
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            """
+            INSERT INTO resumos_execucao
+                (execucao_id, estrategia, discos, n_nominal, n_registradas,
+                 n_validas, n_efetivo, acertos, taxa, ic_inf, ic_sup,
+                 tempo_medio, bloco1, bloco2, bloco3, criado_em)
+            VALUES (%(execucao_id)s, %(estrategia)s, %(discos)s,
+                    %(n_nominal)s, %(n_registradas)s, %(n_validas)s,
+                    %(n_efetivo)s, %(acertos)s, %(taxa)s, %(ic_inf)s,
+                    %(ic_sup)s, %(tempo_medio)s, %(bloco1)s, %(bloco2)s,
+                    %(bloco3)s, NOW())
+            ON DUPLICATE KEY UPDATE
+                estrategia = VALUES(estrategia),
+                discos = VALUES(discos),
+                n_nominal = VALUES(n_nominal),
+                n_registradas = VALUES(n_registradas),
+                n_validas = VALUES(n_validas),
+                n_efetivo = VALUES(n_efetivo),
+                acertos = VALUES(acertos),
+                taxa = VALUES(taxa),
+                ic_inf = VALUES(ic_inf),
+                ic_sup = VALUES(ic_sup),
+                tempo_medio = VALUES(tempo_medio),
+                bloco1 = VALUES(bloco1),
+                bloco2 = VALUES(bloco2),
+                bloco3 = VALUES(bloco3),
+                criado_em = NOW()
+            """,
+            {
+                "execucao_id": execucao_id,
+                "estrategia": resumo["estrategia"],
+                "discos": resumo["discos"],
+                "n_nominal": resumo["n_nominal"],
+                "n_registradas": resumo["n_registradas"],
+                "n_validas": resumo["n_validas"],
+                "n_efetivo": resumo["n_efetivo"],
+                "acertos": resumo["acertos"],
+                "taxa": float(resumo["taxa"]),
+                "ic_inf": float(resumo["ic_inf"]),
+                "ic_sup": float(resumo["ic_sup"]),
+                "tempo_medio": float(resumo["tempo_medio"]),
+                "bloco1": resumo.get("bloco1"),
+                "bloco2": resumo.get("bloco2"),
+                "bloco3": resumo.get("bloco3"),
+            },
         )
         conn.commit()
     finally:

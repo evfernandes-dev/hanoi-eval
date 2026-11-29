@@ -8,6 +8,7 @@ Estratégias:
 
 import argparse
 import json
+import math
 import sys
 import time
 from dataclasses import dataclass
@@ -37,6 +38,7 @@ class Tentativa:
     tempo: float
     movimentos: int
     etapas_ok: int = 0
+    resposta: str | None = None
 
 
 def chamar_ollama(prompt, *, temperatura, seed):
@@ -296,7 +298,11 @@ def executar_tentativa_simples(
         f"{resultado.movimentos} movimentos | {tempo:.2f}s"
     )
     return Tentativa(
-        resultado.resolveu, True, tempo, resultado.movimentos
+        sucesso=resultado.resolveu,
+        valida=True,
+        tempo=tempo,
+        movimentos=resultado.movimentos,
+        resposta=texto,
     )
 
 
@@ -329,6 +335,7 @@ def executar_tentativa_blocos(conn, execucao_id, discos, tentativa, seed):
     tempo_total = 0.0
     movimentos_total = 0
     etapas_ok = 0
+    respostas = []
 
     for etapa, bloco in enumerate(blocos, start=1):
         plano_bloco = plano(
@@ -385,9 +392,15 @@ def executar_tentativa_blocos(conn, execucao_id, discos, tentativa, seed):
                 if erro.fatal:
                     raise
                 return Tentativa(
-                    False, False, tempo_total, movimentos_total, etapas_ok
+                    sucesso=False,
+                    valida=False,
+                    tempo=tempo_total,
+                    movimentos=movimentos_total,
+                    etapas_ok=etapas_ok,
+                    resposta="\n".join(respostas) if respostas else None,
                 )
 
+            respostas.append(texto)
             tempo = time.perf_counter() - inicio
             tempo_total += tempo
             chamadas_etapa += 1
@@ -429,14 +442,24 @@ def executar_tentativa_blocos(conn, execucao_id, discos, tentativa, seed):
 
             if aplicacao.status != "ok":
                 return Tentativa(
-                    False, True, tempo_total, movimentos_total, etapas_ok
+                    sucesso=False,
+                    valida=True,
+                    tempo=tempo_total,
+                    movimentos=movimentos_total,
+                    etapas_ok=etapas_ok,
+                    resposta="\n".join(respostas),
                 )
             estado = aplicacao.estado
             if estado == esperado:
                 etapas_ok += 1
             if resolveu:
                 return Tentativa(
-                    True, True, tempo_total, movimentos_total, etapas_ok
+                    sucesso=True,
+                    valida=True,
+                    tempo=tempo_total,
+                    movimentos=movimentos_total,
+                    etapas_ok=etapas_ok,
+                    resposta="\n".join(respostas),
                 )
 
         if estado != esperado:
@@ -463,31 +486,81 @@ def executar_tentativa_blocos(conn, execucao_id, discos, tentativa, seed):
                 f"torre_incompleta | {erro}"
             )
             return Tentativa(
-                False, True, tempo_total, movimentos_total, etapas_ok
+                sucesso=False,
+                valida=True,
+                tempo=tempo_total,
+                movimentos=movimentos_total,
+                etapas_ok=etapas_ok,
+                resposta="\n".join(respostas) if respostas else None,
             )
 
         if estado["C"] == list(range(discos, 0, -1)):
             return Tentativa(
-                True, True, tempo_total, movimentos_total, etapas_ok
+                sucesso=True,
+                valida=True,
+                tempo=tempo_total,
+                movimentos=movimentos_total,
+                etapas_ok=etapas_ok,
+                resposta="\n".join(respostas) if respostas else None,
             )
 
     return Tentativa(
-        False, True, tempo_total, movimentos_total, etapas_ok
+        sucesso=False,
+        valida=True,
+        tempo=tempo_total,
+        movimentos=movimentos_total,
+        etapas_ok=etapas_ok,
+        resposta="\n".join(respostas) if respostas else None,
     )
 
 
-def resumir(estrategia, discos, tentativas):
+def intervalo_wilson(acertos, total, z=1.96):
+    """Intervalo de confiança de Wilson para uma proporção, em percentual."""
+    if total <= 0:
+        return 0.0, 0.0
+    proporcao = acertos / total
+    denominador = 1 + z * z / total
+    centro = (proporcao + z * z / (2 * total)) / denominador
+    margem = (
+        z
+        * math.sqrt(
+            proporcao * (1 - proporcao) / total + z * z / (4 * total * total)
+        )
+        / denominador
+    )
+    return max(0.0, centro - margem) * 100, min(1.0, centro + margem) * 100
+
+
+def resumir(estrategia, discos, tentativas, repeticoes=None):
     validas = [tentativa for tentativa in tentativas if tentativa.valida]
     sucessos = [tentativa for tentativa in validas if tentativa.sucesso]
     total = len(validas)
+    n_nominal = repeticoes if repeticoes is not None else len(tentativas)
+    respostas = {
+        tentativa.resposta
+        for tentativa in validas
+        if tentativa.resposta is not None
+    }
+    n_efetivo = len(respostas)
     taxa = len(sucessos) / total * 100 if total else 0.0
+    ic_inf, ic_sup = intervalo_wilson(len(sucessos), total)
+    tempo_medio = (
+        sum(tentativa.tempo for tentativa in validas) / total if total else 0.0
+    )
 
     print("\n=== Resumo ===")
+    print(
+        f"n nominal: {n_nominal} | tentativas registradas: {len(tentativas)}"
+    )
     print(
         f"Tentativas válidas: {total} | "
         f"falhas de infraestrutura: {len(tentativas) - total}"
     )
-    print(f"Acertos: {len(sucessos)} de {total} = {taxa:.0f}%")
+    print(f"n efetivo (respostas distintas): {n_efetivo}")
+    print(
+        f"Acertos: {len(sucessos)} de {total} = {taxa:.0f}% | "
+        f"IC95% Wilson: [{ic_inf:.0f}%, {ic_sup:.0f}%]"
+    )
     if sucessos:
         media = sum(t.movimentos for t in sucessos) / len(sucessos)
         print(
@@ -497,21 +570,43 @@ def resumir(estrategia, discos, tentativas):
     else:
         print("Média de movimentos nos acertos: sem acertos")
     if validas:
-        tempo_medio = sum(t.tempo for t in validas) / len(validas)
         print(f"Tempo médio por tentativa válida: {tempo_medio:.2f}s")
+
+    bloco1 = bloco2 = bloco3 = None
     if estrategia == "blocos":
         total_etapas = len(decompor(discos))
-        for numero in range(1, total_etapas + 1):
-            atingidos = sum(
-                1 for tentativa in validas if tentativa.etapas_ok >= numero
-            )
-            print(f"Bloco {numero} atingido: {atingidos}/{total}")
+        atingidos = [
+            sum(1 for tentativa in validas if tentativa.etapas_ok >= numero)
+            for numero in range(1, total_etapas + 1)
+        ]
+        for numero, quantidade in enumerate(atingidos, start=1):
+            print(f"Bloco {numero} atingido: {quantidade}/{total}")
+        bloco1 = atingidos[0] if len(atingidos) >= 1 else 0
+        bloco2 = atingidos[1] if len(atingidos) >= 2 else 0
+        bloco3 = atingidos[2] if len(atingidos) >= 3 else 0
         fora = sum(
             1
             for tentativa in validas
             if tentativa.sucesso and tentativa.etapas_ok < total_etapas
         )
         print(f"Sucessos fora da decomposição: {fora}/{total}")
+
+    return {
+        "estrategia": estrategia,
+        "discos": discos,
+        "n_nominal": n_nominal,
+        "n_registradas": len(tentativas),
+        "n_validas": total,
+        "n_efetivo": n_efetivo,
+        "acertos": len(sucessos),
+        "taxa": taxa,
+        "ic_inf": ic_inf,
+        "ic_sup": ic_sup,
+        "tempo_medio": tempo_medio,
+        "bloco1": bloco1,
+        "bloco2": bloco2,
+        "bloco3": bloco3,
+    }
 
 
 def main(argv=None):
@@ -642,7 +737,13 @@ def main(argv=None):
                 break
             tentativas.append(tentativa)
 
-        resumir(args.estrategia, args.discos, tentativas)
+        resumo = resumir(
+            args.estrategia,
+            args.discos,
+            tentativas,
+            repeticoes=args.repeticoes,
+        )
+        database.salvar_resumo(conn, execucao_id, resumo)
     except mysql.connector.Error as erro:
         print(f"\nERRO no MySQL: {erro}")
         return 1

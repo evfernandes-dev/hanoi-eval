@@ -153,5 +153,37 @@ class CriarExecucaoTest(unittest.TestCase):
         self.assertIsNone(params["rag_versao"])
 
 
+class SalvarResumoTest(unittest.TestCase):
+    def test_grava_sumario(self):
+        conn = FakeConn()
+        database.salvar_resumo(
+            conn,
+            7,
+            {
+                "estrategia": "blocos",
+                "discos": 4,
+                "n_nominal": 10,
+                "n_registradas": 10,
+                "n_validas": 9,
+                "n_efetivo": 4,
+                "acertos": 2,
+                "taxa": 22.22,
+                "ic_inf": 6.32,
+                "ic_sup": 54.73,
+                "tempo_medio": 12.5,
+                "bloco1": 9,
+                "bloco2": 5,
+                "bloco3": 2,
+            },
+        )
+        self.assertEqual(conn.commits, 1)
+        sql, params = conn.log[-1]
+        self.assertIn("INSERT INTO resumos_execucao", sql)
+        self.assertEqual(params["execucao_id"], 7)
+        self.assertEqual(params["n_efetivo"], 4)
+        self.assertEqual(params["acertos"], 2)
+        self.assertEqual(params["bloco3"], 2)
+
+
 if __name__ == "__main__":
     unittest.main()

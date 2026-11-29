@@ -221,6 +221,35 @@ class ExecutarSimplesTest(unittest.TestCase):
         self.assertEqual(registrar.call_args.kwargs["status"], "erro_ollama")
 
 
+class ResumoTest(unittest.TestCase):
+    def test_intervalo_wilson(self):
+        inferior, superior = hanoi_eval.intervalo_wilson(5, 10)
+        self.assertAlmostEqual(inferior, 23.66, places=1)
+        self.assertAlmostEqual(superior, 76.34, places=1)
+
+    def test_resumo_inclui_n_efetivo_e_wilson(self):
+        tentativas = [
+            hanoi_eval.Tentativa(True, True, 1.0, 7, 3, "A->C"),
+            hanoi_eval.Tentativa(False, True, 1.0, 0, 0, "A->C"),
+            hanoi_eval.Tentativa(False, False, 0.0, 0, 0, None),
+        ]
+        with mock.patch(
+            "sys.stdout", new_callable=io.StringIO
+        ) as saida:
+            resumo = hanoi_eval.resumir(
+                "baseline", 3, tentativas, repeticoes=3
+            )
+
+        self.assertEqual(resumo["n_nominal"], 3)
+        self.assertEqual(resumo["n_registradas"], 3)
+        self.assertEqual(resumo["n_validas"], 2)
+        self.assertEqual(resumo["n_efetivo"], 1)
+        self.assertEqual(resumo["acertos"], 1)
+        self.assertIn("n nominal: 3", saida.getvalue())
+        self.assertIn("n efetivo (respostas distintas): 1", saida.getvalue())
+        self.assertIn("IC95% Wilson", saida.getvalue())
+
+
 class ExecutarBlocosTest(unittest.TestCase):
     def test_compõe_blocos_com_estado_carregado(self):
         respostas = iter(
