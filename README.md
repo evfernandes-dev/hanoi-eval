@@ -98,6 +98,10 @@ Os números antigos **não são diretamente comparáveis** com os novos: o labor
 
 Detalhes em [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
 
+## Resultado recente (v6)
+
+Com a lista de movimentos legais calculada pelo Python, o v6 global resolveu **4/5** tentativas de 3 discos (IC95% 38–96%), contra 0/5 do baseline e 0/5 do RAG nas mesmas seeds. Em 4 discos, o v6 ficou em **0/5**: o modelo chegou sempre a `A=[1] B=[4] C=[3,2]`, repetiu `A->C` e esgotou as tentativas. O v5b continua disponível para comparação; os resultados novos estão em `docs/EXPERIMENTOS.md` e não foram misturados ao histórico.
+
 > No PowerShell 5.1, acentos podem aparecer trocados no terminal. Use Windows Terminal ou `chcp 65001`; os textos no banco e nos arquivos estão em UTF-8.
 
 ## Estrutura
@@ -115,7 +119,7 @@ tests/               # testes automatizados
 
 ## Limitações
 
-- Um modelo pequeno (3B), uma tarefa e `n=10` por condição.
+- Um modelo pequeno (3B), uma tarefa e `n` pequeno (5–10) por condição.
 - A temperatura 0,5 gera amostras diferentes, mas o n efetivo pode ser menor que 10; reporte respostas distintas.
 - Não há controle positivo com modelo maior ou solver determinístico.
 - 4 discos é o teste honesto; 3 discos é fácil e pode ser memorizado.
