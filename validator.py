@@ -60,8 +60,7 @@ def copiar_estado(estado):
 def estado_para_texto(estado):
     """Representa o estado da base para o topo: A=[4,3,2,1]."""
     return " ".join(
-        f"{pino}=[{','.join(str(disco) for disco in estado[pino])}]"
-        for pino in PINOS
+        f"{pino}=[{','.join(str(disco) for disco in estado[pino])}]" for pino in PINOS
     )
 
 

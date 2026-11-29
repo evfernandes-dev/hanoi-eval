@@ -247,9 +247,7 @@ def executar_tentativa_simples(
 ):
     inicio = time.perf_counter()
     try:
-        texto = chamar_ollama(
-            prompt, temperatura=config.TEMPERATURA, seed=seed
-        )
+        texto = chamar_ollama(prompt, temperatura=config.TEMPERATURA, seed=seed)
     except OllamaErro as erro:
         tempo = time.perf_counter() - inicio
         registrar_falha(
@@ -294,9 +292,7 @@ def executar_tentativa_simples(
         usou_rag=bool(chunks),
     )
     situacao = (
-        "OK"
-        if resultado.status == "ok"
-        else f"{resultado.status}: {resultado.erro}"
+        "OK" if resultado.status == "ok" else f"{resultado.status}: {resultado.erro}"
     )
     print(
         f"  tentativa {tentativa}: {situacao} | "
@@ -316,13 +312,8 @@ def aplicar_resposta_bloco(texto, estado):
     movimentos = validator.extrair_movimentos(texto)
     if len(movimentos) > 1:
         origem, destino = movimentos[0]
-        aplicacao = validator.aplicar_sequencia(
-            f"{origem}->{destino}", estado
-        )
-        erro = (
-            f"{len(movimentos)} movimentos na resposta; "
-            "aplicado apenas o primeiro"
-        )
+        aplicacao = validator.aplicar_sequencia(f"{origem}->{destino}", estado)
+        erro = f"{len(movimentos)} movimentos na resposta; aplicado apenas o primeiro"
         if aplicacao.status != "ok":
             erro += f" (primeiro inválido: {aplicacao.erro})"
         return validator.Aplicacao(
@@ -370,9 +361,7 @@ def executar_tentativa_blocos(conn, execucao_id, discos, tentativa, seed):
 
             inicio = time.perf_counter()
             try:
-                texto = chamar_ollama(
-                    prompt, temperatura=config.TEMPERATURA, seed=seed
-                )
+                texto = chamar_ollama(prompt, temperatura=config.TEMPERATURA, seed=seed)
             except OllamaErro as erro:
                 tempo = time.perf_counter() - inicio
                 tempo_total += tempo
@@ -414,9 +403,9 @@ def executar_tentativa_blocos(conn, execucao_id, discos, tentativa, seed):
             aplicacao = aplicar_resposta_bloco(texto, estado)
             movimentos_total += len(aplicacao.movimentos)
             feitos_etapa += len(aplicacao.movimentos)
-            resolveu = aplicacao.status == "ok" and aplicacao.estado[
-                "C"
-            ] == list(range(discos, 0, -1))
+            resolveu = aplicacao.status == "ok" and aplicacao.estado["C"] == list(
+                range(discos, 0, -1)
+            )
 
             database.registrar_resultado(
                 conn,
@@ -433,9 +422,7 @@ def executar_tentativa_blocos(conn, execucao_id, discos, tentativa, seed):
                 status=aplicacao.status,
                 prompt=prompt,
                 resposta_bruta=texto,
-                estado_final=json.dumps(
-                    aplicacao.estado, ensure_ascii=False
-                ),
+                estado_final=json.dumps(aplicacao.estado, ensure_ascii=False),
                 chunks=None,
                 temperatura=config.TEMPERATURA,
                 seed=seed,
@@ -490,10 +477,7 @@ def executar_tentativa_blocos(conn, execucao_id, discos, tentativa, seed):
                 resposta_bruta=respostas[-1] if respostas else None,
                 estado_final=json.dumps(estado, ensure_ascii=False),
             )
-            print(
-                f"  tentativa {tentativa} etapa {etapa}: "
-                f"torre_incompleta | {erro}"
-            )
+            print(f"  tentativa {tentativa} etapa {etapa}: torre_incompleta | {erro}")
             return Tentativa(
                 sucesso=False,
                 valida=True,
@@ -532,9 +516,7 @@ def intervalo_wilson(acertos, total, z=1.96):
     centro = (proporcao + z * z / (2 * total)) / denominador
     margem = (
         z
-        * math.sqrt(
-            proporcao * (1 - proporcao) / total + z * z / (4 * total * total)
-        )
+        * math.sqrt(proporcao * (1 - proporcao) / total + z * z / (4 * total * total))
         / denominador
     )
     return max(0.0, centro - margem) * 100, min(1.0, centro + margem) * 100
@@ -546,9 +528,7 @@ def resumir(estrategia, discos, tentativas, repeticoes=None):
     total = len(validas)
     n_nominal = repeticoes if repeticoes is not None else len(tentativas)
     respostas = {
-        tentativa.resposta
-        for tentativa in validas
-        if tentativa.resposta is not None
+        tentativa.resposta for tentativa in validas if tentativa.resposta is not None
     }
     n_efetivo = len(respostas)
     taxa = len(sucessos) / total * 100 if total else 0.0
@@ -558,9 +538,7 @@ def resumir(estrategia, discos, tentativas, repeticoes=None):
     )
 
     print("\n=== Resumo ===")
-    print(
-        f"n nominal: {n_nominal} | tentativas registradas: {len(tentativas)}"
-    )
+    print(f"n nominal: {n_nominal} | tentativas registradas: {len(tentativas)}")
     print(
         f"Tentativas válidas: {total} | "
         f"falhas de infraestrutura: {len(tentativas) - total}"
@@ -572,10 +550,7 @@ def resumir(estrategia, discos, tentativas, repeticoes=None):
     )
     if sucessos:
         media = sum(t.movimentos for t in sucessos) / len(sucessos)
-        print(
-            f"Média de movimentos nos acertos: {media:.1f} | "
-            f"mínimo: {2**discos - 1}"
-        )
+        print(f"Média de movimentos nos acertos: {media:.1f} | mínimo: {2**discos - 1}")
     else:
         print("Média de movimentos nos acertos: sem acertos")
     if validas:
@@ -628,9 +603,7 @@ def main(argv=None):
         required=True,
     )
     parser.add_argument("--discos", type=int, default=config.DISCOS_PADRAO)
-    parser.add_argument(
-        "--repeticoes", type=int, default=config.REPETICOES_PADRAO
-    )
+    parser.add_argument("--repeticoes", type=int, default=config.REPETICOES_PADRAO)
     args = parser.parse_args(argv)
 
     if args.discos < 1 or args.repeticoes < 1:
@@ -658,9 +631,7 @@ def main(argv=None):
 
         if usar_rag:
             try:
-                digest_embedding = rag.obter_digest_modelo(
-                    config.MODELO_EMBEDDING
-                )
+                digest_embedding = rag.obter_digest_modelo(config.MODELO_EMBEDDING)
                 if not digest_embedding:
                     raise RuntimeError(
                         f"digest de '{config.MODELO_EMBEDDING}' não encontrado"
@@ -738,9 +709,7 @@ def main(argv=None):
             prompt_simples = montar_prompt_rag(args.discos, contexto)
 
         tentativas = []
-        for numero, seed in enumerate(
-            config.seeds(args.repeticoes), start=1
-        ):
+        for numero, seed in enumerate(config.seeds(args.repeticoes), start=1):
             print(f"\ntentativa {numero}/{args.repeticoes} | seed {seed}")
             try:
                 if args.estrategia == "blocos":

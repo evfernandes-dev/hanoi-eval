@@ -37,9 +37,7 @@ class ChamarOllamaTest(unittest.TestCase):
     def test_sucesso_devolve_texto(self):
         resposta = RespostaFake(payload={"response": "A->C"})
         with mock.patch("hanoi_eval.requests.post", return_value=resposta) as post:
-            texto = hanoi_eval.chamar_ollama(
-                "prompt", temperatura=0.5, seed=1234
-            )
+            texto = hanoi_eval.chamar_ollama("prompt", temperatura=0.5, seed=1234)
         self.assertEqual(texto, "A->C")
         payload = post.call_args.kwargs["json"]
         self.assertEqual(payload["model"], hanoi_eval.config.MODELO)
@@ -47,46 +45,57 @@ class ChamarOllamaTest(unittest.TestCase):
         self.assertEqual(payload["options"], {"temperature": 0.5, "seed": 1234})
 
     def test_conexao_indisponivel_e_fatal(self):
-        with mock.patch(
-            "hanoi_eval.requests.post",
-            side_effect=requests.exceptions.ConnectionError("offline"),
-        ), self.assertRaises(hanoi_eval.OllamaErro) as contexto:
+        with (
+            mock.patch(
+                "hanoi_eval.requests.post",
+                side_effect=requests.exceptions.ConnectionError("offline"),
+            ),
+            self.assertRaises(hanoi_eval.OllamaErro) as contexto,
+        ):
             hanoi_eval.chamar_ollama("p", temperatura=0.5, seed=1)
         self.assertEqual(contexto.exception.status, "erro_ollama")
         self.assertTrue(contexto.exception.fatal)
 
     def test_timeout_nao_e_fatal(self):
-        with mock.patch(
-            "hanoi_eval.requests.post",
-            side_effect=requests.exceptions.ReadTimeout("demorou"),
-        ), self.assertRaises(hanoi_eval.OllamaErro) as contexto:
+        with (
+            mock.patch(
+                "hanoi_eval.requests.post",
+                side_effect=requests.exceptions.ReadTimeout("demorou"),
+            ),
+            self.assertRaises(hanoi_eval.OllamaErro) as contexto,
+        ):
             hanoi_eval.chamar_ollama("p", temperatura=0.5, seed=1)
         self.assertEqual(contexto.exception.status, "timeout")
         self.assertFalse(contexto.exception.fatal)
 
     def test_modelo_ausente_e_fatal(self):
         resposta = RespostaFake(status=404)
-        with mock.patch(
-            "hanoi_eval.requests.post", return_value=resposta
-        ), self.assertRaises(hanoi_eval.OllamaErro) as contexto:
+        with (
+            mock.patch("hanoi_eval.requests.post", return_value=resposta),
+            self.assertRaises(hanoi_eval.OllamaErro) as contexto,
+        ):
             hanoi_eval.chamar_ollama("p", temperatura=0.5, seed=1)
         self.assertEqual(contexto.exception.status, "modelo_ausente")
         self.assertTrue(contexto.exception.fatal)
 
     def test_http_erro_nao_e_fatal(self):
         resposta = RespostaFake(status=500)
-        with mock.patch(
-            "hanoi_eval.requests.post", return_value=resposta
-        ), self.assertRaises(hanoi_eval.OllamaErro) as contexto:
+        with (
+            mock.patch("hanoi_eval.requests.post", return_value=resposta),
+            self.assertRaises(hanoi_eval.OllamaErro) as contexto,
+        ):
             hanoi_eval.chamar_ollama("p", temperatura=0.5, seed=1)
         self.assertEqual(contexto.exception.status, "http_erro")
         self.assertFalse(contexto.exception.fatal)
 
     def test_request_exception_generica_nao_e_fatal(self):
-        with mock.patch(
-            "hanoi_eval.requests.post",
-            side_effect=requests.exceptions.RequestException("falhou"),
-        ), self.assertRaises(hanoi_eval.OllamaErro) as contexto:
+        with (
+            mock.patch(
+                "hanoi_eval.requests.post",
+                side_effect=requests.exceptions.RequestException("falhou"),
+            ),
+            self.assertRaises(hanoi_eval.OllamaErro) as contexto,
+        ):
             hanoi_eval.chamar_ollama("p", temperatura=0.5, seed=1)
         self.assertEqual(contexto.exception.status, "erro_ollama")
         self.assertFalse(contexto.exception.fatal)
@@ -101,9 +110,7 @@ class VerificarModelosTest(unittest.TestCase):
             self.assertFalse(hanoi_eval.verificar_modelos(False))
 
     def test_modelo_ausente_retorna_falso(self):
-        with mock.patch(
-            "hanoi_eval.rag.modelo_instalado", return_value=False
-        ):
+        with mock.patch("hanoi_eval.rag.modelo_instalado", return_value=False):
             self.assertFalse(hanoi_eval.verificar_modelos(False))
 
     def test_json_invalido_retorna_falso(self):
@@ -114,9 +121,7 @@ class VerificarModelosTest(unittest.TestCase):
             self.assertFalse(hanoi_eval.verificar_modelos(False))
 
     def test_main_para_quando_ollama_esta_offline(self):
-        with mock.patch(
-            "hanoi_eval.verificar_modelos", return_value=False
-        ):
+        with mock.patch("hanoi_eval.verificar_modelos", return_value=False):
             self.assertEqual(
                 hanoi_eval.main(
                     ["--estrategia", "baseline", "--discos", "3", "--repeticoes", "1"]
@@ -158,9 +163,7 @@ class DecomposicaoTest(unittest.TestCase):
 
     def test_prompt_de_bloco_descreve_estado_e_etapa(self):
         estado = {"A": [], "B": [3, 2, 1], "C": [4]}
-        prompt = hanoi_eval.montar_prompt_bloco(
-            4, estado, 3, 3, 3, "B", "C", "A", 0
-        )
+        prompt = hanoi_eval.montar_prompt_bloco(4, estado, 3, 3, 3, "B", "C", "A", 0)
         self.assertIn("A=[] B=[3,2,1] C=[4]", prompt)
         self.assertIn("Etapa 3 de 3", prompt)
         self.assertIn("mover 3 discos da haste B", prompt)
@@ -172,13 +175,12 @@ class DecomposicaoTest(unittest.TestCase):
 
 class ExecutarSimplesTest(unittest.TestCase):
     def test_sucesso_grava_chunks_e_estado(self):
-        with mock.patch(
-            "hanoi_eval.chamar_ollama", return_value=SOLUCAO
-        ), mock.patch(
-            "hanoi_eval.database.registrar_resultado"
-        ) as registrar:
+        with (
+            mock.patch("hanoi_eval.chamar_ollama", return_value=SOLUCAO),
+            mock.patch("hanoi_eval.database.registrar_resultado") as registrar,
+        ):
             tentativa = hanoi_eval.executar_tentativa_simples(
-                None, 1, 3, 1, "prompt", 1000, 'chunks-json'
+                None, 1, 3, 1, "prompt", 1000, "chunks-json"
             )
 
         self.assertTrue(tentativa.sucesso)
@@ -190,19 +192,16 @@ class ExecutarSimplesTest(unittest.TestCase):
         self.assertEqual(parametros["status"], "ok")
         self.assertEqual(parametros["chunks"], "chunks-json")
         self.assertEqual(parametros["usou_rag"], True)
-        self.assertEqual(
-            json.loads(parametros["estado_final"])["C"], [3, 2, 1]
-        )
+        self.assertEqual(json.loads(parametros["estado_final"])["C"], [3, 2, 1])
 
     def test_falha_generica_guarda_chunks_em_chunks(self):
         erro = hanoi_eval.OllamaErro("falha", "erro_ollama")
-        with mock.patch(
-            "hanoi_eval.chamar_ollama", side_effect=erro
-        ), mock.patch(
-            "hanoi_eval.database.registrar_resultado"
-        ) as registrar:
+        with (
+            mock.patch("hanoi_eval.chamar_ollama", side_effect=erro),
+            mock.patch("hanoi_eval.database.registrar_resultado") as registrar,
+        ):
             tentativa = hanoi_eval.executar_tentativa_simples(
-                None, 1, 3, 1, "prompt", 1000, 'chunks-json'
+                None, 1, 3, 1, "prompt", 1000, "chunks-json"
             )
 
         self.assertFalse(tentativa.sucesso)
@@ -215,14 +214,12 @@ class ExecutarSimplesTest(unittest.TestCase):
 
     def test_falha_fatal_registra_e_propaga(self):
         erro = hanoi_eval.OllamaErro("offline", "erro_ollama", fatal=True)
-        with mock.patch(
-            "hanoi_eval.chamar_ollama", side_effect=erro
-        ), mock.patch(
-            "hanoi_eval.database.registrar_resultado"
-        ) as registrar, self.assertRaises(hanoi_eval.OllamaErro):
-            hanoi_eval.executar_tentativa_simples(
-                None, 1, 3, 1, "prompt", 1000, None
-            )
+        with (
+            mock.patch("hanoi_eval.chamar_ollama", side_effect=erro),
+            mock.patch("hanoi_eval.database.registrar_resultado") as registrar,
+            self.assertRaises(hanoi_eval.OllamaErro),
+        ):
+            hanoi_eval.executar_tentativa_simples(None, 1, 3, 1, "prompt", 1000, None)
 
         self.assertEqual(registrar.call_count, 1)
         self.assertEqual(registrar.call_args.kwargs["status"], "erro_ollama")
@@ -240,12 +237,8 @@ class ResumoTest(unittest.TestCase):
             hanoi_eval.Tentativa(False, True, 1.0, 0, 0, "A->C"),
             hanoi_eval.Tentativa(False, False, 0.0, 0, 0, None),
         ]
-        with mock.patch(
-            "sys.stdout", new_callable=io.StringIO
-        ) as saida:
-            resumo = hanoi_eval.resumir(
-                "baseline", 3, tentativas, repeticoes=3
-            )
+        with mock.patch("sys.stdout", new_callable=io.StringIO) as saida:
+            resumo = hanoi_eval.resumir("baseline", 3, tentativas, repeticoes=3)
 
         self.assertEqual(resumo["n_nominal"], 3)
         self.assertEqual(resumo["n_registradas"], 3)
@@ -259,18 +252,15 @@ class ResumoTest(unittest.TestCase):
 
 class ExecutarBlocosTest(unittest.TestCase):
     def test_compõe_blocos_com_estado_carregado(self):
-        respostas = iter(
-            ["A->C", "A->B", "C->B", "A->C", "B->A", "B->C", "A->C"]
-        )
-        with mock.patch(
-            "hanoi_eval.chamar_ollama",
-            side_effect=lambda *args, **kwargs: next(respostas),
-        ), mock.patch(
-            "hanoi_eval.database.registrar_resultado"
-        ) as registrar:
-            tentativa = hanoi_eval.executar_tentativa_blocos(
-                None, 1, 3, 1, 1000
-            )
+        respostas = iter(["A->C", "A->B", "C->B", "A->C", "B->A", "B->C", "A->C"])
+        with (
+            mock.patch(
+                "hanoi_eval.chamar_ollama",
+                side_effect=lambda *args, **kwargs: next(respostas),
+            ),
+            mock.patch("hanoi_eval.database.registrar_resultado") as registrar,
+        ):
+            tentativa = hanoi_eval.executar_tentativa_blocos(None, 1, 3, 1, 1000)
 
         self.assertTrue(tentativa.sucesso)
         self.assertTrue(tentativa.valida)
@@ -304,14 +294,11 @@ class ExecutarBlocosTest(unittest.TestCase):
         )
 
     def test_para_quando_movimento_e_ilegal(self):
-        with mock.patch(
-            "hanoi_eval.chamar_ollama", return_value="A->B"
-        ), mock.patch(
-            "hanoi_eval.database.registrar_resultado"
-        ) as registrar:
-            tentativa = hanoi_eval.executar_tentativa_blocos(
-                None, 1, 3, 1, 1000
-            )
+        with (
+            mock.patch("hanoi_eval.chamar_ollama", return_value="A->B"),
+            mock.patch("hanoi_eval.database.registrar_resultado") as registrar,
+        ):
+            tentativa = hanoi_eval.executar_tentativa_blocos(None, 1, 3, 1, 1000)
 
         self.assertFalse(tentativa.sucesso)
         self.assertTrue(tentativa.valida)
@@ -323,14 +310,11 @@ class ExecutarBlocosTest(unittest.TestCase):
 
     def test_falha_de_infraestrutura_no_bloco(self):
         erro = hanoi_eval.OllamaErro("timeout", "timeout")
-        with mock.patch(
-            "hanoi_eval.chamar_ollama", side_effect=erro
-        ), mock.patch(
-            "hanoi_eval.database.registrar_resultado"
-        ) as registrar:
-            tentativa = hanoi_eval.executar_tentativa_blocos(
-                None, 1, 3, 1, 1000
-            )
+        with (
+            mock.patch("hanoi_eval.chamar_ollama", side_effect=erro),
+            mock.patch("hanoi_eval.database.registrar_resultado") as registrar,
+        ):
+            tentativa = hanoi_eval.executar_tentativa_blocos(None, 1, 3, 1, 1000)
 
         self.assertFalse(tentativa.sucesso)
         self.assertFalse(tentativa.valida)
@@ -340,14 +324,11 @@ class ExecutarBlocosTest(unittest.TestCase):
         self.assertIsNone(registrar.call_args.kwargs["chunks"])
 
     def test_resposta_com_varios_movimentos_viola_contrato(self):
-        with mock.patch(
-            "hanoi_eval.chamar_ollama", return_value=SOLUCAO
-        ) as chamar, mock.patch(
-            "hanoi_eval.database.registrar_resultado"
-        ) as registrar:
-            tentativa = hanoi_eval.executar_tentativa_blocos(
-                None, 1, 3, 1, 1000
-            )
+        with (
+            mock.patch("hanoi_eval.chamar_ollama", return_value=SOLUCAO) as chamar,
+            mock.patch("hanoi_eval.database.registrar_resultado") as registrar,
+        ):
+            tentativa = hanoi_eval.executar_tentativa_blocos(None, 1, 3, 1, 1000)
 
         self.assertFalse(tentativa.sucesso)
         self.assertTrue(tentativa.valida)
@@ -364,9 +345,7 @@ class ExecutarBlocosTest(unittest.TestCase):
 
     def test_resumo_de_blocos_nao_afirma_bloco_concluido(self):
         tentativas = [hanoi_eval.Tentativa(True, True, 1.0, 7, 0)]
-        with mock.patch(
-            "sys.stdout", new_callable=io.StringIO
-        ) as saida:
+        with mock.patch("sys.stdout", new_callable=io.StringIO) as saida:
             hanoi_eval.resumir("blocos", 3, tentativas)
 
         texto = saida.getvalue()
@@ -376,15 +355,14 @@ class ExecutarBlocosTest(unittest.TestCase):
 
     def test_limite_de_chamadas_guarda_movimentos_e_resposta(self):
         respostas = iter(["A->C", "C->A", "A->C"])
-        with mock.patch(
-            "hanoi_eval.chamar_ollama",
-            side_effect=lambda *args, **kwargs: next(respostas),
-        ), mock.patch(
-            "hanoi_eval.database.registrar_resultado"
-        ) as registrar:
-            tentativa = hanoi_eval.executar_tentativa_blocos(
-                None, 1, 2, 1, 1000
-            )
+        with (
+            mock.patch(
+                "hanoi_eval.chamar_ollama",
+                side_effect=lambda *args, **kwargs: next(respostas),
+            ),
+            mock.patch("hanoi_eval.database.registrar_resultado") as registrar,
+        ):
+            tentativa = hanoi_eval.executar_tentativa_blocos(None, 1, 2, 1, 1000)
 
         self.assertFalse(tentativa.sucesso)
         self.assertEqual(tentativa.movimentos, 3)

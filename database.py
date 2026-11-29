@@ -147,9 +147,7 @@ def criar_tabelas(conn):
         if not _coluna_existe(conn, tabela, coluna):
             cursor = conn.cursor()
             try:
-                cursor.execute(
-                    f"ALTER TABLE {tabela} ADD COLUMN {coluna} {definicao}"
-                )
+                cursor.execute(f"ALTER TABLE {tabela} ADD COLUMN {coluna} {definicao}")
                 conn.commit()
             finally:
                 cursor.close()

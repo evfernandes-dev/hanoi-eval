@@ -13,9 +13,7 @@ import config
 VERSAO_DIVISAO = "v2"
 MAX_CARACTERES_TRECHO = 700
 
-DISCOS_SECAO = re.compile(
-    r"(?im)^#{1,6}\s+.*?\bpara\s+mover\s+(\d+)\s+discos\b"
-)
+DISCOS_SECAO = re.compile(r"(?im)^#{1,6}\s+.*?\bpara\s+mover\s+(\d+)\s+discos\b")
 DISCOS_EXPLICITO = re.compile(
     r"\b(?:mover|mova|resolver)\s+(\d+)\s+discos\b", re.IGNORECASE
 )
@@ -38,7 +36,6 @@ def discos_do_trecho(texto):
 def decomposicao_concreta(texto):
     """Indica se o trecho traz um plano concreto de blocos, não a regra geral."""
     return bool(DECOMPOSICAO_CONCRETA.search(texto or ""))
-
 
 
 def calcular_hash(texto):
@@ -141,11 +138,7 @@ def modelo_instalado(modelo):
     modelos = dados.get("models") if isinstance(dados, dict) else None
     if not isinstance(modelos, list):
         raise TypeError("O Ollama não retornou a lista de modelos.")
-    nomes = [
-        item.get("name", "")
-        for item in modelos
-        if isinstance(item, dict)
-    ]
+    nomes = [item.get("name", "") for item in modelos if isinstance(item, dict)]
     alvo = modelo.strip()
     if alvo in nomes:
         return True
@@ -360,9 +353,7 @@ def versao_corpus(pasta):
     documentos = carregar_documentos(pasta)
     if not documentos:
         return "vazio"
-    base = "\n".join(
-        f"{doc['documento']}:{doc['hash']}" for doc in documentos
-    )
+    base = "\n".join(f"{doc['documento']}:{doc['hash']}" for doc in documentos)
     return "k" + hashlib.sha256(base.encode("utf-8")).hexdigest()[:8]
 
 

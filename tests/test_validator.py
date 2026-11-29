@@ -57,9 +57,7 @@ class ValidatorTest(unittest.TestCase):
 
     def test_bullets(self):
         for marcador in ("-", "*", "•"):
-            texto = "\n".join(
-                f"{marcador} {mov}" for mov in SOLUCAO.splitlines()
-            )
+            texto = "\n".join(f"{marcador} {mov}" for mov in SOLUCAO.splitlines())
             self.assertTrue(validator.validar_torre(texto, 3).resolveu, marcador)
 
     def test_movimentos_inline(self):
@@ -70,8 +68,7 @@ class ValidatorTest(unittest.TestCase):
 
     def test_prefixo_passo(self):
         texto = "\n".join(
-            f"Passo {i}: {mov}"
-            for i, mov in enumerate(SOLUCAO.splitlines(), 1)
+            f"Passo {i}: {mov}" for i, mov in enumerate(SOLUCAO.splitlines(), 1)
         )
         resultado = validator.validar_torre(texto, 3)
         self.assertTrue(resultado.resolveu)
@@ -167,9 +164,7 @@ A->C"""
         self.assertEqual(resultado.movimentos, 7)
 
     def test_setas_com_espacos(self):
-        resultado = validator.validar_torre(
-            SOLUCAO.replace("->", " -> "), 3
-        )
+        resultado = validator.validar_torre(SOLUCAO.replace("->", " -> "), 3)
         self.assertTrue(resultado.resolveu)
         self.assertEqual(resultado.movimentos, 7)
 

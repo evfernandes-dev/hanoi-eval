@@ -126,9 +126,7 @@ class RanquearTest(unittest.TestCase):
                 "embedding": json.dumps([0.98, 0.02]),
             },
         ]
-        resultado = rag.ranquear(
-            [1, 0], trechos, 3, max_por_documento=1
-        )
+        resultado = rag.ranquear([1, 0], trechos, 3, max_por_documento=1)
         self.assertEqual([t["id"] for t in resultado], [1, 3])
 
     def test_exclui_decomposicao_concreta(self):
@@ -166,12 +164,8 @@ class BuscarTest(unittest.TestCase):
             ]
             conn = FakeConn(rows=linhas)
 
-            with mock.patch(
-                "rag.obter_embedding", return_value=[1.0, 0.0]
-            ):
-                resultado = rag.buscar(
-                    conn, "pergunta", "nomic-embed-text", pasta, 3
-                )
+            with mock.patch("rag.obter_embedding", return_value=[1.0, 0.0]):
+                resultado = rag.buscar(conn, "pergunta", "nomic-embed-text", pasta, 3)
 
             self.assertEqual(len(resultado), 1)
             self.assertEqual(resultado[0]["id"], 1)
@@ -183,12 +177,8 @@ class BuscarTest(unittest.TestCase):
             with open(caminho, "w", encoding="utf-8") as arquivo:
                 arquivo.write("# Regras\n\nTexto.\n")
             conn = FakeConn(rows=[])
-            with mock.patch(
-                "rag.obter_embedding", return_value=[1.0, 0.0]
-            ):
-                self.assertEqual(
-                    rag.buscar(conn, "pergunta", "nomic", pasta, 3), []
-                )
+            with mock.patch("rag.obter_embedding", return_value=[1.0, 0.0]):
+                self.assertEqual(rag.buscar(conn, "pergunta", "nomic", pasta, 3), [])
 
     def test_busca_filtra_por_digest_do_modelo(self):
         with tempfile.TemporaryDirectory() as pasta:
@@ -196,9 +186,7 @@ class BuscarTest(unittest.TestCase):
             with open(caminho, "w", encoding="utf-8") as arquivo:
                 arquivo.write("# Regras\n\nTexto.\n")
             conn = FakeConn(rows=[])
-            with mock.patch(
-                "rag.obter_embedding", return_value=[1.0, 0.0]
-            ):
+            with mock.patch("rag.obter_embedding", return_value=[1.0, 0.0]):
                 rag.buscar(
                     conn,
                     "pergunta",
@@ -220,9 +208,7 @@ class IndexarTest(unittest.TestCase):
             with open(caminho, "w", encoding="utf-8") as arquivo:
                 arquivo.write("# Regras\n\nTexto.\n")
             conn = FakeConn(count=0)
-            with mock.patch(
-                "rag.obter_embedding", return_value=[0.1, 0.2]
-            ) as embed:
+            with mock.patch("rag.obter_embedding", return_value=[0.1, 0.2]) as embed:
                 rag.indexar(conn, pasta, "nomic-embed-text")
 
             self.assertEqual(embed.call_count, 1)
@@ -247,22 +233,16 @@ class IndexarTest(unittest.TestCase):
             with open(caminho, "w", encoding="utf-8") as arquivo:
                 arquivo.write("# Regras\n\nTexto.\n")
             conn = FakeConn(count=0)
-            with mock.patch(
-                "rag.obter_embedding", return_value=[0.1, 0.2]
-            ):
+            with mock.patch("rag.obter_embedding", return_value=[0.1, 0.2]):
                 rag.indexar(conn, pasta, "nomic-embed-text", "digest-123")
 
             select_sql, select_params = next(
-                (sql, params)
-                for sql, params in conn.log
-                if "SELECT COUNT" in sql
+                (sql, params) for sql, params in conn.log if "SELECT COUNT" in sql
             )
             self.assertIn("modelo_digest", select_sql)
             self.assertEqual(select_params[3], "digest-123")
             insert_sql, insert_params = next(
-                (sql, params)
-                for sql, params in conn.log
-                if "INSERT" in sql
+                (sql, params) for sql, params in conn.log if "INSERT" in sql
             )
             self.assertIn("modelo_digest", insert_sql)
             self.assertEqual(insert_params[3], "digest-123")
@@ -307,15 +287,17 @@ class RespostaInvalida:
 
 class OllamaErroTest(unittest.TestCase):
     def test_embedding_json_invalido(self):
-        with mock.patch(
-            "rag.requests.post", return_value=RespostaInvalida()
-        ), self.assertRaisesRegex(RuntimeError, "JSON inválido"):
+        with (
+            mock.patch("rag.requests.post", return_value=RespostaInvalida()),
+            self.assertRaisesRegex(RuntimeError, "JSON inválido"),
+        ):
             rag.obter_embedding("texto", "nomic-embed-text")
 
     def test_modelo_instalado_json_invalido(self):
-        with mock.patch(
-            "rag.requests.get", return_value=RespostaInvalida()
-        ), self.assertRaisesRegex(RuntimeError, "JSON inválido"):
+        with (
+            mock.patch("rag.requests.get", return_value=RespostaInvalida()),
+            self.assertRaisesRegex(RuntimeError, "JSON inválido"),
+        ):
             rag.modelo_instalado("nomic-embed-text")
 
 
