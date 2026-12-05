@@ -33,7 +33,7 @@ Uma chamada com o prompt base. O modelo devolve a sequência completa. O validad
 
 Igual ao baseline, mas o prompt recebe os `TOP_K` trechos mais parecidos de `knowledge/`. A consulta é fixa por número de discos: “mover N discos da haste A para a haste C usando B como auxiliar”.
 
-O corpus novo tem apenas regras, estratégia recursiva genérica e composição. Não há gabaritos de 3 ou 4 discos, nem os planos concretos de bloco que o braço `blocos` recebe. A busca filtra trechos dedicados a outro número de discos e limita a um trecho por documento.
+O corpus tem regras, estratégia recursiva genérica, composição e um exemplo de resposta para 3 discos. O exemplo é a única solução literal do corpus: ele é recuperado nas perguntas de 3 discos e descartado nas de 4, porque a busca filtra trechos dedicados a outro número de discos. O acerto de 3 discos no braço `rag` mede reprodução do exemplo, não raciocínio.
 
 ### `blocos`
 

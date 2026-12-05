@@ -9,7 +9,7 @@ O projeto usa apenas Python, Ollama, `qwen2.5:3b`, `nomic-embed-text` e MySQL. N
 O laboratório compara três estratégias separadas. Os resultados de uma não são misturados com os das outras.
 
 1. **`baseline`** — uma chamada ao modelo, sem contexto externo.
-2. **`rag`** — uma chamada com os trechos mais relevantes de `knowledge/`.
+2. **`rag`** — uma chamada com os trechos mais relevantes de `knowledge/`. O corpus tem regras, estratégia recursiva, composição e um exemplo de resposta para 3 discos; o braço mede recuperação e reprodução.
 3. **`blocos`** — decomposição determinística em três etapas (bloco 1, disco maior, bloco 2). O modelo escolhe **um movimento por chamada** dentro de cada etapa; o estado é carregado, o alvo do bloco é conferido e a tentativa para no primeiro erro.
 
 O validador é Python puro e independente do modelo: ele simula cada movimento em três pinos e o laboratório só marca `resolveu` quando a torre inteira está em C, na ordem correta. O modelo nunca é acreditado pela própria resposta.
@@ -135,9 +135,15 @@ A execução #77 é uma execução adicional, separada dos 4/5 do protocolo v6 (
 
 Para visualizar: `python show_execucao.py 77`.
 
+### Exemplo de 3 discos no corpus (#78–#81)
+
+`knowledge/exemplo_3_discos.md` guarda um exemplo de pergunta e resposta para 3 discos. Com ele, o `rag` fez **10/10** em 3 discos (#79 e #80), sempre com a mesma sequência de 7 movimentos: o modelo reproduz o exemplo recuperado. Na #78, com o mesmo conteúdo em passos numerados, foram **0/5** — o formato do trecho decidiu o resultado.
+
+O exemplo é filtrado quando a pergunta é de 4 discos (`rag.discos_do_trecho`). A #81 recuperou só regras e composição e ficou em **0/3**. Ou seja: o acerto de 3 discos é cópia do exemplo, não raciocínio; 4 discos continua sem solução. Para voltar ao corpus procedural, apague o arquivo.
+
 ### Nota sobre o RAG
 
-Com regras gerais no contexto, o modelo errou. Na #33 (prompt v2, corpus antigo), o contexto trazia o procedimento concreto de 3 discos e o modelo repetiu a sequência de 7 movimentos em 10/10 tentativas.
+Com regras gerais no contexto, o modelo errou: 0/5 em 3 discos na #72 e 2/10 na #61, com apenas 4 respostas distintas. O que funcionou foi recuperar a resposta pronta — na #33, com o corpus antigo, e agora nas #79/#80. Recuperar regra não basta; recuperar exemplo acerta, mas mede cópia.
 
 ### Aprendizado sobre a demonstração
 
@@ -165,7 +171,7 @@ tests/               # testes automatizados
 - A temperatura 0,5 gera amostras diferentes, mas o n efetivo pode ser menor que 10; reporte respostas distintas.
 - Não há controle positivo com modelo maior ou solver determinístico.
 - 4 discos é o teste honesto; 3 discos é fácil e pode ser memorizado.
-- O RAG novo mede conhecimento procedural, não cópia de gabarito.
+- O RAG atual inclui um exemplo de 3 discos; os acertos de 3 discos medem cópia do exemplo recuperado. Em 4 discos o exemplo é filtrado e o braço continua em 0.
 
 ## Documentação
 

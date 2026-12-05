@@ -9,17 +9,17 @@ Contexto externo (RAG) e decomposição de tarefas ajudam um LLM local de 3B a r
 | Estratégia | Chamadas por tentativa | Contexto | Estado entre chamadas |
 |---|---|---:|---|
 | `baseline` | 1 | nenhum | não |
-| `rag` | 1 | regras + estratégia recursiva genérica + composição; 1 trecho por documento, sem plano concreto de blocos nem solução literal | não |
+| `rag` | 1 | regras + estratégia recursiva genérica + composição + exemplo de resposta para 3 discos; 1 trecho por documento | não |
 | `blocos` | variável (mínimo `2^N - 1`) | plano concreto da etapa (k, origem, destino, auxiliar) + estado atual; um movimento por chamada | sim |
 
 As três usam o mesmo modelo, temperatura, seeds, validador e banco. Os resultados são gravados em execuções separadas (`modo` diferente) e não devem ser misturados.
 
-O braço `rag` não recebe os planos concretos do tipo “mover 3 discos de A para B” nem gabaritos. O corpus mantém a regra recursiva genérica e a composição abstrata; a aplicação concreta aos 3 ou 4 discos é o que o braço `blocos` recebe pronto. A busca do RAG filtra trechos específicos de outro número de discos e limita a um trecho por documento, para não repetir o mesmo arquivo três vezes.
+O braço `rag` recebe regras e um exemplo de resposta para 3 discos, mas não os planos concretos de bloco. O exemplo é descartado nas perguntas de 4 discos pelo filtro de `discos_do_trecho`; a busca também limita a um trecho por documento.
 
 ## Controles
 
 - O validador é independente do modelo.
-- O corpus do RAG novo não contém gabaritos de 3 ou 4 discos.
+- O corpus do RAG inclui um exemplo de 3 discos; por isso o acerto de 3 discos no `rag` mede cópia, não raciocínio. Em 4 discos o exemplo é filtrado.
 - Na estratégia de blocos, o modelo não recebe os blocos prontos; ele escolhe um movimento por chamada, com o estado atual e o objetivo da etapa.
 - O estado-alvo de cada bloco é calculado pelo plano mínimo determinístico e conferido após a resposta.
 - Cada tentativa tem uma seed própria e é registrada com prompt e resposta brutos.
@@ -121,6 +121,21 @@ Em 3 discos, o v6 acertou 4/5 (média de 10,2 movimentos nos acertos; mínimo 7)
 Os `limites` de 1 (3D) e 5 (4D) são encerramentos por repetição da escolha rejeitada; o motivo fica em `erro_no_movimento`. Em #73, três status `fora_da_lista` foram gravados truncados como `fora_da_li` porque a coluna `status` é `VARCHAR(20)`; o código atual usa o status curto `fora_da_lista` e os registros antigos não foram alterados.
 
 Comparação com o v5b: blocos 3D saíram de 0/10 para 4/5, mas com seeds e n diferentes; não é uma comparação direta. Em 4 discos, o v6 continua 0/5 e o v5b era 0/10. O ganho é específico de 3 discos; o modelo ainda não sustenta a composição de 4 discos.
+
+## Exemplo no corpus (3 discos)
+
+Seeds 6000–6017, 5 tentativas por execução, temperatura 0,5, prompt `v5b`.
+
+| Execução | Corpus | Discos | Acertos | n efetivo | Observação |
+|---|---|---:|---:|---:|---|
+| #78 | exemplo em passos numerados | 3 | 0/5 | 5 | o modelo devolveu coisas como `3->B` e `1->C` |
+| #79 | exemplo em pergunta e resposta | 3 | **5/5** | 1 | 7 movimentos, sempre a mesma resposta |
+| #80 | idem | 3 | **5/5** | 1 | repetição com seeds novas |
+| #81 | idem, pergunta de 4 discos | 4 | 0/3 | 3 | exemplo filtrado; só regras no contexto |
+
+O corpus agora tem 4 documentos, versão `k88b7a4af` (#79–#81); a #78 usou a versão `k92bf9bd7`, com o exemplo em passos. Os resultados de #60–#77 foram obtidos sem exemplo no corpus e continuam válidos como medida de conhecimento procedural; não devem ser somados a estes.
+
+O achado útil não é o 10/10 — é a diferença entre #78 e #79: o mesmo conteúdo, mudando de passos numerados para pergunta e resposta, saiu de 0/5 para 5/5. Para um modelo de 3B, o formato do trecho pesa mais que a informação.
 
 ## Como interpretar
 
