@@ -29,6 +29,7 @@ validator.py   ->  simula os movimentos e decide se resolveu
 rag.py         ->  divide knowledge/, gera embeddings e busca por cosseno
 database.py    ->  cria as tabelas e grava execuções/resultados
 config.py      ->  modelo, discos, repetições, temperatura, seeds e URLs
+show_execucao.py -> lê uma execução no MySQL e imprime os movimentos
 ```
 
 Cada chamada ao modelo é registrada em `resultados`, inclusive timeout, modelo ausente e falha de conexão. O prompt, a resposta bruta, o estado final, a seed, a temperatura e os chunks recuperados ficam no banco.
@@ -76,6 +77,12 @@ Testes:
 python -m unittest discover -s tests -t . -v
 ```
 
+Para ver uma execução já gravada, sem rodar o modelo de novo:
+
+```bash
+python show_execucao.py 77
+```
+
 ## Resultados históricos (antes da simplificação)
 
 O banco preserva 47 execuções e 388 registros históricos (`v1` a `v4`, ids 1–47), além de cinco execuções de fumaça do código novo. O resumo honesto do laboratório anterior:
@@ -98,9 +105,43 @@ Os números antigos **não são diretamente comparáveis** com os novos: o labor
 
 Detalhes em [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
 
-## Resultado recente (v6)
+## Resultados recentes
 
-Com a lista de movimentos legais calculada pelo Python, o v6 global resolveu **4/5** tentativas de 3 discos (IC95% 38–96%), contra 0/5 do baseline e 0/5 do RAG nas mesmas seeds. Em 4 discos, o v6 ficou em **0/5**: o modelo chegou sempre a `A=[1] B=[4] C=[3,2]`, repetiu `A->C` e esgotou as tentativas. O v5b continua disponível para comparação; os resultados novos estão em `docs/EXPERIMENTOS.md` e não foram misturados ao histórico.
+### Protocolo v6
+
+Qwen2.5 3B, temperatura 0,5, 5 tentativas por condição (execuções #71 a #76):
+
+| Discos | baseline | RAG | blocos v6 |
+|---:|---:|---:|---:|
+| 3 | 0/5 | 0/5 | 4/5 |
+| 4 | 0/5 | 0/5 | 0/5 |
+
+### Protocolo v5b
+
+10 tentativas por condição (execuções #60 a #65):
+
+| Discos | baseline | RAG | blocos |
+|---:|---:|---:|---:|
+| 3 | 0/10 | 2/10 | 0/10 |
+| 4 | 0/10 | 0/10 | 0/10 |
+
+No RAG de 3 discos do v5b, foram 2 acertos em 10 tentativas, com apenas 4 respostas brutas distintas entre as 10 tentativas.
+
+Amostra pequena, sem significância estatística.
+
+### Execução #77 (separada)
+
+A execução #77 é uma execução adicional, separada dos 4/5 do protocolo v6 (#73). Ela tem 3 discos, 10 movimentos aplicados (o mínimo é 7) e 3 escolhas rejeitadas por formarem ciclo.
+
+Para visualizar: `python show_execucao.py 77`.
+
+### Nota sobre o RAG
+
+Com regras gerais no contexto, o modelo errou. Na #33 (prompt v2, corpus antigo), o contexto trazia o procedimento concreto de 3 discos e o modelo repetiu a sequência de 7 movimentos em 10/10 tentativas.
+
+### Aprendizado sobre a demonstração
+
+Uma demonstração manual de 4 discos, feita fora do repositório com uma lista fixa de movimentos, parecia sucesso, mas não passou pelo Ollama, pelo Qwen nem pelo validador. Ela não é resultado do modelo.
 
 > No PowerShell 5.1, acentos podem aparecer trocados no terminal. Use Windows Terminal ou `chcp 65001`; os textos no banco e nos arquivos estão em UTF-8.
 
@@ -112,6 +153,7 @@ validator.py         # parser + simulação determinística
 rag.py               # chunking, embeddings e busca por cosseno
 database.py          # conexão e persistência
 config.py            # configurações
+show_execucao.py     # leitura de uma execução no terminal
 knowledge/           # regras, estratégia recursiva e composição
 docs/                # arquitetura, experimentos e estudos
 tests/               # testes automatizados
