@@ -19,6 +19,7 @@ Nada acredita na resposta do modelo. A decisão de sucesso é sempre determinís
 | `rag.py` | leitura de `knowledge/`, chunking, embeddings e busca por cosseno |
 | `database.py` | conexão MySQL, criação aditiva das tabelas e persistência |
 | `config.py` | modelo, discos, repetições, temperatura, seeds, URLs e caminhos |
+| `show_execucao.py` | leitura de uma execução no terminal; não escreve no banco |
 | `knowledge/` | regras, estratégia recursiva e composição (sem gabaritos) |
 | `tests/` | testes de validador, RAG, banco e tratamento de falhas |
 
@@ -54,6 +55,8 @@ O estado-alvo é calculado com o plano mínimo determinístico. O modelo **não*
 A versão experimental `v6` mantém o estado verdadeiro no Python e calcula todos os movimentos legais a cada chamada. O prompt mostra o estado, o objetivo final, a lista legal e o mínimo `2^N - 1`; o modelo escolhe exatamente um movimento da lista. O Python valida a escolha, aplica e atualiza o estado, rejeita respostas com mais de um movimento e detecta ciclos. Uma escolha rejeitada não muda o estado; o mesmo estado permite no máximo três tentativas (a original e duas novas). Se esgotar, a tentativa termina com `limite_tentativas`.
 
 `v6` é global (um único objetivo: levar todos os discos de A para C, até `2 × (2^N - 1)` movimentos aplicados). `v6b` é a mesma mecânica, mas mantém a decomposição em blocos do `v5b`, com limite de `mínimo do bloco + 2` movimentos aplicados. O baseline e o RAG com `v6` reutilizam o texto do `v5b` e servem de controle.
+
+`v5` e `v6` usam o mesmo laço, `executar_tentativa_blocos`. A flag `modo_legal` liga a lista de movimentos, o retry e a detecção de ciclo; sem ela, o modelo recebe só o estado e o objetivo e a tentativa para no primeiro erro. Só o `v6` é global: os demais decompõem em blocos.
 
 ## Validador
 
