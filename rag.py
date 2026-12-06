@@ -13,6 +13,24 @@ import config
 VERSAO_DIVISAO = "v2"
 MAX_CARACTERES_TRECHO = 700
 
+SITUACAO_INICIO = "inicio"
+SITUACAO_DISCO_1 = "disco_1"
+SITUACAO_OUTRO_DISCO = "outro_disco"
+
+DOCUMENTO_SITUACAO_INICIO = "situacao_inicio.md"
+DOCUMENTO_SITUACAO_DISCO_1 = "situacao_disco_1.md"
+DOCUMENTO_SITUACAO_OUTRO_DISCO = "situacao_outro_disco.md"
+
+DOCUMENTO_POR_SITUACAO = {
+    SITUACAO_INICIO: DOCUMENTO_SITUACAO_INICIO,
+    SITUACAO_DISCO_1: DOCUMENTO_SITUACAO_DISCO_1,
+    SITUACAO_OUTRO_DISCO: DOCUMENTO_SITUACAO_OUTRO_DISCO,
+}
+SITUACAO_POR_DOCUMENTO = {
+    documento: situacao for situacao, documento in DOCUMENTO_POR_SITUACAO.items()
+}
+DOCUMENTOS_SITUACAO = tuple(DOCUMENTO_POR_SITUACAO.values())
+
 DISCOS_SECAO = re.compile(r"(?im)^#{1,6}\s+.*?\bpara\s+mover\s+(\d+)\s+discos\b")
 DISCOS_EXPLICITO = re.compile(
     r"\b(?:mover|mova|resolver)\s+(\d+)\s+discos\b", re.IGNORECASE
@@ -20,6 +38,26 @@ DISCOS_EXPLICITO = re.compile(
 DECOMPOSICAO_CONCRETA = re.compile(
     r"(?im)^\s*(?:[-*]\s*)?passo\s+1\s*:\s*mover\s+\d+\s+discos\b"
 )
+FRONTMATTER = re.compile(r"\A\ufeff?---\s*\r?\n.*?\r?\n---\s*(?:\r?\n|\Z)", re.DOTALL)
+WIKILINK = re.compile(r"(?<!!)\[\[([^\]\|#]+)(?:#[^\]\|]+)?(?:\|([^\]]+))?\]\]")
+
+
+def normalizar_markdown(texto):
+    """Remove frontmatter e troca wikilinks do Obsidian pelo texto visível."""
+    sem_frontmatter = FRONTMATTER.sub("", texto or "")
+    return WIKILINK.sub(
+        lambda achado: (achado.group(2) or achado.group(1)).strip(),
+        sem_frontmatter,
+    )
+
+
+def _listar_arquivos_markdown(pasta):
+    """Percorre a pasta recursivamente, ignorando diretórios ocultos."""
+    for raiz, subpastas, arquivos in os.walk(pasta):
+        subpastas[:] = sorted(nome for nome in subpastas if not nome.startswith("."))
+        for nome in sorted(arquivos):
+            if nome.lower().endswith(".md"):
+                yield os.path.join(raiz, nome)
 
 
 def discos_do_trecho(texto):
@@ -45,21 +83,22 @@ def calcular_hash(texto):
 
 
 def carregar_documentos(pasta):
-    """Lê os arquivos .md da pasta e devolve nome, hash e trechos."""
+    """Lê os .md da pasta (inclusive subpastas) e devolve nome, hash e trechos."""
     documentos = []
     if not os.path.isdir(pasta):
         return documentos
-    for nome in sorted(os.listdir(pasta)):
-        if not nome.lower().endswith(".md"):
-            continue
-        caminho = os.path.join(pasta, nome)
+    for caminho in _listar_arquivos_markdown(pasta):
         with open(caminho, "r", encoding="utf-8") as arquivo:
-            texto = arquivo.read()
+            texto = normalizar_markdown(arquivo.read())
+        trechos = dividir_em_trechos(texto)
+        if not trechos:
+            continue
+        nome = os.path.relpath(caminho, pasta).replace(os.sep, "/")
         documentos.append(
             {
                 "documento": nome,
                 "hash": calcular_hash(texto),
-                "trechos": dividir_em_trechos(texto),
+                "trechos": trechos,
             }
         )
     return documentos
@@ -253,11 +292,15 @@ def ranquear(
     discos=None,
     max_por_documento=None,
     excluir_decomposicao=True,
+    documentos=None,
 ):
     """Ordena por similaridade, filtrando discos e limitando por documento."""
+    permitidos = set(documentos) if documentos is not None else None
     pontuados = []
     for trecho in trechos:
         texto = trecho.get("texto", "")
+        if permitidos is not None and trecho.get("documento") not in permitidos:
+            continue
         if discos is not None:
             especifico = discos_do_trecho(texto)
             if especifico is not None and especifico != discos:
@@ -297,10 +340,13 @@ def buscar(
     discos=None,
     max_por_documento=None,
     modelo_digest=None,
+    documentos=None,
 ):
     """Gera o embedding da pergunta e busca os trechos mais parecidos."""
-    documentos = carregar_documentos(pasta)
-    hashes_atuais = {(doc["documento"], doc["hash"]) for doc in documentos}
+    documentos_atuais = carregar_documentos(pasta)
+    hashes_atuais = {
+        (doc["documento"], doc["hash"]) for doc in documentos_atuais
+    }
     consulta_vetor = obter_embedding(pergunta, modelo_embedding)
 
     sql = """
@@ -337,7 +383,131 @@ def buscar(
         limite,
         discos=discos,
         max_por_documento=max_por_documento,
+        documentos=documentos,
     )
+
+
+def situacao_esperada(ultimo_disco_movido):
+    """Classifica a situação: início, disco 1 por último, ou outro disco."""
+    if ultimo_disco_movido is None:
+        return SITUACAO_INICIO
+    if ultimo_disco_movido == 1:
+        return SITUACAO_DISCO_1
+    return SITUACAO_OUTRO_DISCO
+
+
+def documento_da_situacao(situacao):
+    """Nome do arquivo do corpus que responde a uma situação."""
+    try:
+        return DOCUMENTO_POR_SITUACAO[situacao]
+    except KeyError:
+        raise ValueError(f"situação desconhecida: {situacao!r}") from None
+
+
+def situacao_do_documento(documento):
+    """Situação associada a um documento do corpus (ou None)."""
+    return SITUACAO_POR_DOCUMENTO.get(documento)
+
+
+def _formatar_estado(estado):
+    return " ".join(
+        f"{pino}=[{','.join(str(disco) for disco in estado.get(pino, []))}]"
+        for pino in ("A", "B", "C")
+    )
+
+
+def _formatar_movimentos(movimentos_legais):
+    partes = []
+    for movimento in movimentos_legais or ():
+        if isinstance(movimento, str):
+            partes.append(movimento)
+        else:
+            origem, destino = movimento
+            partes.append(f"{origem}->{destino}")
+    return ", ".join(partes) if partes else "nenhum"
+
+
+def _cabecalho_situacao(ultimo_disco_movido):
+    if ultimo_disco_movido is None:
+        return "Situação inicial: nenhum disco foi movido."
+    if ultimo_disco_movido == 1:
+        return "Situação do disco pequeno: o disco 1 acabou de se mover."
+    return (
+        "Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover; "
+        f"o último foi o disco {ultimo_disco_movido}."
+    )
+
+
+def montar_texto_situacao(discos, estado, ultimo_disco_movido, movimentos_legais):
+    """Monta a consulta textual da situação atual, sem escolher a jogada.
+
+    O texto repete apenas o que o loop já sabe: número de discos e paridade,
+    estado, movimentos legais e último disco movido. Não calcula, filtra nem
+    sugere o próximo movimento. O cabeçalho abre e fecha a consulta para
+    ancorar a situação no mesmo vocabulário do trecho correspondente.
+    """
+    if discos < 1:
+        raise ValueError("discos deve ser maior que zero")
+    paridade = "ímpar" if discos % 2 else "par"
+    cabecalho = _cabecalho_situacao(ultimo_disco_movido)
+    if ultimo_disco_movido is None:
+        ultimo = "nenhum"
+    elif ultimo_disco_movido == 1:
+        ultimo = "disco 1"
+    else:
+        ultimo = f"disco {ultimo_disco_movido}"
+    return (
+        f"{cabecalho}\n"
+        f"Total de discos: {discos} (total {paridade}).\n"
+        f"Estado atual: {_formatar_estado(estado)}.\n"
+        f"Movimentos legais: {_formatar_movimentos(movimentos_legais)}.\n"
+        f"Último disco movido: {ultimo}.\n"
+        f"{cabecalho}"
+    )
+
+
+def buscar_situacao(
+    conn,
+    *,
+    discos,
+    estado,
+    ultimo_disco_movido,
+    movimentos_legais,
+    limite=1,
+    modelo_digest=None,
+    modelo_embedding=None,
+    pasta=None,
+):
+    """Busca o trecho da situação atual, restrito ao corpus de situações.
+
+    Usa o mesmo índice e a mesma busca por cosseno de `buscar`; o filtro por
+    `documentos` impede que as regras gerais compitam com os trechos de
+    situação. `buscar` já descarta trechos de versões antigas pelo hash do
+    documento atual, então apenas o corpus congelado é recuperado.
+    """
+    if limite < 1:
+        raise ValueError("limite deve ser maior que zero")
+    texto = montar_texto_situacao(
+        discos, estado, ultimo_disco_movido, movimentos_legais
+    )
+    trechos = buscar(
+        conn,
+        texto,
+        modelo_embedding or config.MODELO_EMBEDDING,
+        str(pasta or config.PASTA_CONHECIMENTO),
+        limite=limite,
+        documentos=DOCUMENTOS_SITUACAO,
+        modelo_digest=modelo_digest,
+    )
+    return [
+        {
+            "id": trecho.get("id"),
+            "documento": trecho["documento"],
+            "texto": trecho["texto"],
+            "score": trecho["score"],
+        }
+        for trecho in trechos
+    ]
 
 
 def montar_contexto(trechos):
