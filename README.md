@@ -6,23 +6,6 @@ estado entre jogadas ajuda um modelo de 3B a resolver o problema?
 
 Sem LangChain, agentes, API ou interface. Só Python, Ollama e MySQL.
 
-## Temperatura e modelo
-
-A estratégia de blocos (estado + lista legal, uma jogada por chamada) foi a
-única que respondeu bem. Varredura exploratória, 3 discos, n=10, seeds 7000–7009:
-
-| Modelo | Temperatura | Acertos |
-|---|---:|---:|
-| qwen2.5:3b | 0,0 | **10/10** |
-| qwen2.5:3b | 0,5 | **9/10** |
-| qwen2.5:3b | 1,0 | **10/10** |
-| llama3.2:1b | 0,5 | 0/10 |
-
-![Temperatura e modelo](docs/temperatura.svg)
-
-A temperatura não mudou o resultado nesta faixa; o tamanho do modelo, sim. O que
-resolve é o andaime (estado e movimentos legais a cada chamada), não a amostragem.
-
 ## Histórico curto
 
 | Protocolo | 3 discos (baseline / RAG / blocos) | 4 discos |
