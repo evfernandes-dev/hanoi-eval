@@ -72,6 +72,40 @@ def main():
                     print("FIM: 3 recusas")
                     break
                 continue
+            disco = estado[escolha[0]][-1]
+            if ultimo == 1 and disco == 1:
+                print(f"RECUSADO: move o disco 1 em S1 (escolha={escolha})")
+                recusas += 1
+                rejeicao = (
+                    "A escolha anterior foi rejeitada: em S1 o disco 1 fica "
+                    "parado. Escolha um movimento que não use o disco 1."
+                )
+                if recusas >= 3:
+                    print("FIM: 3 recusas")
+                    break
+                continue
+            if disco == 1:
+                ciclo = (
+                    {"A": "C", "C": "B", "B": "A"}
+                    if DISCOS % 2
+                    else {"A": "B", "B": "C", "C": "A"}
+                )
+                esperado = ciclo[escolha[0]]
+                if escolha[1] != esperado:
+                    print(
+                        f"RECUSADO: sentido errado do ciclo "
+                        f"({escolha[0]}->{escolha[1]}, esperado {esperado})"
+                    )
+                    recusas += 1
+                    rejeicao = (
+                        "A escolha anterior foi rejeitada: o próximo pino "
+                        f"depois de {escolha[0]} é {esperado}. "
+                        "Não mova o disco 1 no sentido contrário."
+                    )
+                    if recusas >= 3:
+                        print("FIM: 3 recusas")
+                        break
+                    continue
             aplicacao = validator.aplicar_movimento(estado, *escolha)
             nova = chave(aplicacao.estado)
             if nova in visitados:
