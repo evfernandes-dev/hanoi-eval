@@ -727,3 +727,6 @@ def jogar_rag_v2(temperatura, tentativas, seed_base=7000):
 ```
 
 ---
+## O que preciso
+
+Explique por que o qwen2.5:7b não completa a torre e proponha correções no corpus, na recuperação ou no prompt, sem colocar solução pronta, sem tabela de movimentos e sem o Python escolher a jogada. O Python só pode informar estado, movimentos legais e último disco.
