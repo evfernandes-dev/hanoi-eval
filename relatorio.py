@@ -121,7 +121,7 @@ def execucao_do_replay(conn):
         FROM resultados r
         JOIN execucoes e ON e.id = r.execucao_id
         WHERE r.resolveu = 1 AND e.discos = 3 AND e.id >= 95
-        ORDER BY decisoes, r.execucao_id
+        ORDER BY (e.modelo = 'sorteio'), decisoes, r.execucao_id
         LIMIT 1
         """,
     )

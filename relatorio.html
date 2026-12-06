@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hanoi AI Lab — resultados</title>
+<style>
+  :root { color-scheme: dark; --bg:#0e0e10; --card:#17171a; --borda:#2a2a2e;
+          --texto:#ececec; --fraco:#9a9a9a; --destaque:#e0a526; --ok:#3aa675; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--texto);
+         font:15px/1.55 system-ui,Segoe UI,Roboto,sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  h2 { font-size:1.05rem; margin:32px 0 12px; }
+  p.sub { color:var(--fraco); margin:0 0 24px; }
+  .cartoes { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+             gap:12px; margin:20px 0; }
+  .cartao { background:var(--card); border:1px solid var(--borda);
+            border-radius:10px; padding:14px 16px; }
+  .cartao .num { font-size:1.7rem; font-weight:700; }
+  .cartao .rot { color:var(--fraco); font-size:.8rem; }
+  table { width:100%; border-collapse:collapse; background:var(--card);
+          border:1px solid var(--borda); border-radius:10px; overflow:hidden; }
+  th,td { padding:9px 12px; text-align:left; border-bottom:1px solid var(--borda); }
+  th { color:var(--fraco); font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; }
+  tr:last-child td { border-bottom:0; }
+  .grafico { background:var(--card); border:1px solid var(--borda);
+             border-radius:10px; padding:8px; overflow:auto; }
+  .nota { background:var(--card); border-left:3px solid var(--destaque);
+          padding:12px 14px; border-radius:6px; color:var(--fraco); font-size:.9rem; }
+  /* tabuleiro */
+  .palco { display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
+           background:var(--card); border:1px solid var(--borda);
+           border-radius:10px; padding:18px 16px 10px; }
+  .pino { display:flex; flex-direction:column-reverse; align-items:center;
+          min-height:150px; border-bottom:4px solid #3a3a3f; padding-bottom:4px; }
+  .disco { height:16px; border-radius:4px; margin-top:3px; }
+  .letra { color:var(--fraco); font-size:.75rem; margin-top:6px; text-align:center; }
+  .controles { display:flex; align-items:center; gap:10px; margin-top:12px; flex-wrap:wrap; }
+  button { background:#26262b; color:var(--texto); border:1px solid var(--borda);
+           border-radius:6px; padding:7px 12px; cursor:pointer; font:inherit; }
+  button:hover { border-color:#55555c; }
+  #passo { color:var(--fraco); font-size:.86rem; }
+  .status { font-size:.8rem; padding:2px 8px; border-radius:999px; background:#26262b; }
+  .status.ok { color:var(--ok); }
+  .status.erro { color:#e07070; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hanoi AI Lab</h1>
+  <p class="sub">Resultado da medição com qwen2.5:3b, Torre de Hanói, n=30 por condição.</p>
+
+  <div class="cartoes">
+    <div class="cartao"><div class="rot">3 discos, rag-passo</div><div class="num">0/30</div></div>
+    <div class="cartao"><div class="rot">4 discos, rag-passo</div><div class="num">0/30</div></div>
+    <div class="cartao"><div class="rot">3 discos, sorteio</div><div class="num">3/30</div></div>
+    <div class="cartao"><div class="rot">4 discos, sorteio</div><div class="num">0/30</div></div>
+  </div>
+
+  <div class="nota">
+    O RAG por passo não ajudou: 0/30 em 3 e 4 discos, e o sorteio foi a única
+    condição a fechar uma torre. As tentativas com modelo morreram no limite de
+    três tentativas por estado, dominadas por ciclo.
+  </div>
+
+  <h2>Protocolo final</h2>
+  <table>
+    <thead><tr><th>Discos</th><th>Condição</th><th>Execução</th><th>Acertos</th><th>Taxa</th></tr></thead>
+    <tbody><tr><td>3</td><td>rag-passo</td><td>#97</td><td><b>0/30</b></td><td>0%</td></tr>
+<tr><td>3</td><td>sem contexto</td><td>#99</td><td><b>0/30</b></td><td>0%</td></tr>
+<tr><td>3</td><td>irrelevante</td><td>#101</td><td><b>0/30</b></td><td>0%</td></tr>
+<tr><td>3</td><td>sorteio</td><td>#95</td><td><b>3/30</b></td><td>10%</td></tr>
+<tr><td>4</td><td>rag-passo</td><td>#102</td><td><b>0/30</b></td><td>0%</td></tr>
+<tr><td>4</td><td>sem contexto</td><td>#103</td><td><b>0/30</b></td><td>0%</td></tr>
+<tr><td>4</td><td>irrelevante</td><td>#104</td><td><b>0/30</b></td><td>0%</td></tr>
+<tr><td>4</td><td>sorteio</td><td>#96</td><td><b>0/30</b></td><td>0%</td></tr></tbody>
+  </table>
+
+  <h2>Acertos por condição</h2>
+  <div class="grafico"><svg xmlns="http://www.w3.org/2000/svg" width="640" height="314" viewBox="0 0 640 314" font-family="system-ui,Segoe UI,Roboto,sans-serif">
+<text x="8" y="20" fill="#8a8a8a" font-size="13">acertos no protocolo final (n=30)</text>
+<text x="8" y="51" fill="#c9c9c9" font-size="12">3d rag-passo</text>
+<rect x="150" y="38" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<text x="632" y="51" fill="#c9c9c9" font-size="12" text-anchor="end">0/30</text>
+<text x="8" y="85" fill="#c9c9c9" font-size="12">3d sem contexto</text>
+<rect x="150" y="72" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<text x="632" y="85" fill="#c9c9c9" font-size="12" text-anchor="end">0/30</text>
+<text x="8" y="119" fill="#c9c9c9" font-size="12">3d irrelevante</text>
+<rect x="150" y="106" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<text x="632" y="119" fill="#c9c9c9" font-size="12" text-anchor="end">0/30</text>
+<text x="8" y="153" fill="#c9c9c9" font-size="12">3d sorteio</text>
+<rect x="150" y="140" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<rect x="150" y="140" width="40.4" height="16" rx="4" fill="#3aa675"/>
+<text x="632" y="153" fill="#c9c9c9" font-size="12" text-anchor="end">3/30</text>
+<text x="8" y="187" fill="#c9c9c9" font-size="12">4d rag-passo</text>
+<rect x="150" y="174" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<text x="632" y="187" fill="#c9c9c9" font-size="12" text-anchor="end">0/30</text>
+<text x="8" y="221" fill="#c9c9c9" font-size="12">4d sem contexto</text>
+<rect x="150" y="208" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<text x="632" y="221" fill="#c9c9c9" font-size="12" text-anchor="end">0/30</text>
+<text x="8" y="255" fill="#c9c9c9" font-size="12">4d irrelevante</text>
+<rect x="150" y="242" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<text x="632" y="255" fill="#c9c9c9" font-size="12" text-anchor="end">0/30</text>
+<text x="8" y="289" fill="#c9c9c9" font-size="12">4d sorteio</text>
+<rect x="150" y="276" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<text x="632" y="289" fill="#c9c9c9" font-size="12" text-anchor="end">0/30</text>
+</svg></div>
+
+  <h2>Temperatura e modelo</h2>
+  <div class="grafico"><svg xmlns="http://www.w3.org/2000/svg" width="640" height="178" viewBox="0 0 640 178" font-family="system-ui,Segoe UI,Roboto,sans-serif">
+<text x="8" y="20" fill="#8a8a8a" font-size="13">temperatura e modelo (3 discos, n=10)</text>
+<text x="8" y="51" fill="#c9c9c9" font-size="12">llama3.2:1b T=0.5</text>
+<rect x="150" y="38" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<text x="632" y="51" fill="#c9c9c9" font-size="12" text-anchor="end">0/10</text>
+<text x="8" y="85" fill="#c9c9c9" font-size="12">qwen2.5:3b T=0</text>
+<rect x="150" y="72" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<rect x="150" y="72" width="404.0" height="16" rx="4" fill="#e0a526"/>
+<text x="632" y="85" fill="#c9c9c9" font-size="12" text-anchor="end">10/10</text>
+<text x="8" y="119" fill="#c9c9c9" font-size="12">qwen2.5:3b T=0.5</text>
+<rect x="150" y="106" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<rect x="150" y="106" width="363.6" height="16" rx="4" fill="#e0a526"/>
+<text x="632" y="119" fill="#c9c9c9" font-size="12" text-anchor="end">9/10</text>
+<text x="8" y="153" fill="#c9c9c9" font-size="12">qwen2.5:3b T=1</text>
+<rect x="150" y="140" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<rect x="150" y="140" width="404.0" height="16" rx="4" fill="#e0a526"/>
+<text x="632" y="153" fill="#c9c9c9" font-size="12" text-anchor="end">10/10</text>
+</svg></div>
+  <p class="sub">Varredura exploratória na estratégia de blocos, 3 discos, n=10 por condição.</p>
+
+  <h2>Veja uma execução</h2>
+  <p class="sub" id="legenda"></p>
+  <div class="palco" id="palco"></div>
+  <div class="controles">
+    <button id="inicio">início</button>
+    <button id="anterior">&larr;</button>
+    <button id="proximo">&rarr;</button>
+    <button id="fim">fim</button>
+    <span id="passo"></span>
+    <span id="status" class="status"></span>
+  </div>
+</main>
+<script>
+const dados = {"execucao": 105, "tentativa": 1, "passos": [{"resposta": "A->C", "status": "ok", "estado": "{\"A\": [3, 2], \"B\": [], \"C\": [1]}"}, {"resposta": "A->B", "status": "ok", "estado": "{\"A\": [3], \"B\": [2], \"C\": [1]}"}, {"resposta": "C->B", "status": "ok", "estado": "{\"A\": [3], \"B\": [2, 1], \"C\": []}"}, {"resposta": "A->C", "status": "ok", "estado": "{\"A\": [], \"B\": [2, 1], \"C\": [3]}"}, {"resposta": "B->A", "status": "ok", "estado": "{\"A\": [1], \"B\": [2], \"C\": [3]}"}, {"resposta": "A->C", "status": "ok", "estado": "{\"A\": [], \"B\": [2], \"C\": [3, 1]}"}, {"resposta": "C->B", "status": "ciclo", "estado": "{\"A\": [], \"B\": [2], \"C\": [3, 1]}"}, {"resposta": "B->A", "status": "ok", "estado": "{\"A\": [2], \"B\": [], \"C\": [3, 1]}"}, {"resposta": "A->B", "status": "ciclo", "estado": "{\"A\": [2], \"B\": [], \"C\": [3, 1]}"}, {"resposta": "C->B", "status": "ok", "estado": "{\"A\": [2], \"B\": [1], \"C\": [3]}"}, {"resposta": "A->C", "status": "ok", "estado": "{\"A\": [], \"B\": [1], \"C\": [3, 2]}"}, {"resposta": "C->B", "status": "fora_da_lista", "estado": "{\"A\": [], \"B\": [1], \"C\": [3, 2]}"}, {"resposta": "B->C", "status": "ok", "estado": "{\"A\": [], \"B\": [], \"C\": [3, 2, 1]}"}]};
+const palco = document.getElementById("palco");
+const passo = document.getElementById("passo");
+const statusEl = document.getElementById("status");
+const inicial = {A:[3,2,1], B:[], C:[]};
+let i = 0, timer = null;
+
+function estadoEm(k) {
+  if (!dados || k === 0) return inicial;
+  try { return JSON.parse(dados.passos[k-1].estado); } catch (e) { return inicial; }
+}
+
+function largura(disco) { return 24 + disco * 16; }
+
+function desenhar() {
+  const estado = estadoEm(i);
+  palco.innerHTML = "";
+  for (const pino of ["A","B","C"]) {
+    const coluna = document.createElement("div");
+    const discos = document.createElement("div");
+    discos.className = "pino";
+    for (const disco of estado[pino]) {
+      const el = document.createElement("div");
+      el.className = "disco";
+      el.style.width = largura(disco) + "px";
+      el.style.background = disco % 2 ? "#e0a526" : "#5b8def";
+      discos.appendChild(el);
+    }
+    coluna.appendChild(discos);
+    const letra = document.createElement("div");
+    letra.className = "letra";
+    letra.textContent = pino;
+    coluna.appendChild(letra);
+    palco.appendChild(coluna);
+  }
+  passo.textContent = dados ? `${i} / ${dados.passos.length}` : "sem dados";
+  if (i === 0) {
+    statusEl.textContent = "início";
+    statusEl.className = "status";
+  } else {
+    const p = dados.passos[i-1];
+    statusEl.textContent = p.status;
+    statusEl.className = "status " + (p.status === "ok" ? "ok" : "erro");
+  }
+}
+
+function ir(k) {
+  if (!dados) return;
+  i = Math.max(0, Math.min(dados.passos.length, k));
+  desenhar();
+}
+
+function tocar() {
+  if (timer) { clearInterval(timer); timer = null; return; }
+  timer = setInterval(() => {
+    if (i >= dados.passos.length) { clearInterval(timer); timer = null; return; }
+    ir(i + 1);
+  }, 700);
+}
+
+document.getElementById("inicio").onclick = () => ir(0);
+document.getElementById("anterior").onclick = () => ir(i - 1);
+document.getElementById("proximo").onclick = () => ir(i + 1);
+document.getElementById("fim").onclick = () => ir(dados ? dados.passos.length : 0);
+
+if (dados) {
+  document.getElementById("legenda").textContent =
+    `Execução #${dados.execucao}, tentativa ${dados.tentativa}: ` +
+    "cada passo mostra o estado depois da decisão; ciclo e lance ilegal não mudam o tabuleiro.";
+}
+desenhar();
+</script>
+</body>
+</html>
