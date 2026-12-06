@@ -85,3 +85,22 @@ estado já visto; 14 movimentos no máximo; seed fixa por tentativa.
 - Em CPU, o 7B estoura timeout quando há mais de um jogo rodando; não é
   defeito do RAG, mas inviabiliza a demonstração concorrente.
 
+## 5. Evidência experimental
+
+| Experimento | Modelo | Resultado |
+|---|---|---|
+| `raga_v2` por estado (v9, corpus D) | 3B | 12/70; S1/S3/S5 = 0/10 |
+| BC (regra antiga + disco anotado) | 3B | 41/70 |
+| Recuperação v2 | — | 7/7 |
+| Experimento B, braço A (rag_v2) | 7B | 7/21 (33%) |
+| Experimento B, braço B (exemplos) | 7B | 7/21 |
+| Experimento B, braço C (exemplos+contraste) | 7B | 5/21 |
+| Sem RAG, 3 discos, jogo | 7B | resolveu 1 vez em 7 movimentos |
+| Sem RAG, 4 discos, jogo | 7B | **7 movimentos, torre incompleta** |
+
+O 4-discos sem RAG é a evidência mais forte: o modelo produziu exatamente os 7
+movimentos de 3 discos e parou. É memória da sequência, não raciocínio.
+
+Não há evidência controlada de que o corpus v2 melhore a decisão. O braço A do
+experimento B (7B, 21 chamadas) ficou em 33%, com S1/S3/S5 zerados.
+
