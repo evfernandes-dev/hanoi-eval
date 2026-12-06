@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="314" viewBox="0 0 640 314" font-family="system-ui,Segoe UI,Roboto,sans-serif">
+<text x="8" y="20" fill="#8a8a8a" font-size="13">acertos no protocolo final (n=30)</text>
+<text x="8" y="51" fill="#c9c9c9" font-size="12">3d rag-passo</text>
+<rect x="150" y="38" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<text x="632" y="51" fill="#c9c9c9" font-size="12" text-anchor="end">0/30</text>
+<text x="8" y="85" fill="#c9c9c9" font-size="12">3d sem contexto</text>
+<rect x="150" y="72" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<text x="632" y="85" fill="#c9c9c9" font-size="12" text-anchor="end">0/30</text>
+<text x="8" y="119" fill="#c9c9c9" font-size="12">3d irrelevante</text>
+<rect x="150" y="106" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<text x="632" y="119" fill="#c9c9c9" font-size="12" text-anchor="end">0/30</text>
+<text x="8" y="153" fill="#c9c9c9" font-size="12">3d sorteio</text>
+<rect x="150" y="140" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<rect x="150" y="140" width="40.4" height="16" rx="4" fill="#3aa675"/>
+<text x="632" y="153" fill="#c9c9c9" font-size="12" text-anchor="end">3/30</text>
+<text x="8" y="187" fill="#c9c9c9" font-size="12">4d rag-passo</text>
+<rect x="150" y="174" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<text x="632" y="187" fill="#c9c9c9" font-size="12" text-anchor="end">0/30</text>
+<text x="8" y="221" fill="#c9c9c9" font-size="12">4d sem contexto</text>
+<rect x="150" y="208" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<text x="632" y="221" fill="#c9c9c9" font-size="12" text-anchor="end">0/30</text>
+<text x="8" y="255" fill="#c9c9c9" font-size="12">4d irrelevante</text>
+<rect x="150" y="242" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<text x="632" y="255" fill="#c9c9c9" font-size="12" text-anchor="end">0/30</text>
+<text x="8" y="289" fill="#c9c9c9" font-size="12">4d sorteio</text>
+<rect x="150" y="276" width="404" height="16" rx="4" fill="#2a2a2a"/>
+<text x="632" y="289" fill="#c9c9c9" font-size="12" text-anchor="end">0/30</text>
+</svg>
