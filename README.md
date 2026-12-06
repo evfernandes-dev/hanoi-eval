@@ -6,33 +6,6 @@ estado entre jogadas ajuda um modelo de 3B a resolver o problema?
 
 Sem LangChain, agentes, API ou interface. Só Python, Ollama e MySQL.
 
-## Resultado da medição (2026-12-05) — negativo
-
-Protocolo congelado antes: temperatura 0,5, seeds 5000–5029, n=30, corpus
-`k70c83b90`, prompt `v7`. Critério: `rag-passo` ≥24/30 em 3 discos e ≥15/30 em
-4, e superior aos controles (McNemar exato unilateral, p<0,05).
-
-| Discos | rag-passo | sem-contexto | irrelevante | sorteio |
-|---:|---:|---:|---:|---:|
-| 3 | 0/30 | 0/30 | 0/30 | **3/30** |
-| 4 | 0/30 | 0/30 | 0/30 | 0/30 |
-
-![Acertos por condição](docs/resultado.svg)
-
-Nenhum item do critério foi cumprido: o McNemar deu b=0, c=0, p=1,0 nas quatro
-comparações, e o único acerto de 3 discos veio do sorteio. As tentativas com
-modelo terminaram no limite de três tentativas por estado; as falhas dominantes
-foram ciclo e escolha fora da lista legal (24 em 3D, 69 em 4D no `rag-passo`).
-O modelo variou as respostas (6 a 13 distintas), mas não converteu a regra em
-jogadas.
-
-Conclusão: recuperar a regra certa não bastou. As três regras do corpus
-determinam a solução ótima — o braço mede recuperação e aplicação de regra, não
-"raciocínio".
-
-Detalhes, falhas por status, execuções inválidas e McNemar:
-[docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
-
 ## Temperatura e modelo
 
 A estratégia de blocos (estado + lista legal, uma jogada por chamada) foi a
