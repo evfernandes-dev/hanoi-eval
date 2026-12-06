@@ -1,7 +1,7 @@
-"""Jogo de terminal: o qwen joga a Torre de Hanói com 3 discos.
+"""Jogo de terminal: o qwen joga a Torre de Hanói.
 
-Você escolhe RAG (com/sem), temperatura e número de tentativas, e vê o
-tabuleiro mudando a cada jogada.
+Você escolhe o número de discos (3 ou 4), RAG, temperatura e tentativas, e vê
+o tabuleiro mudando a cada jogada.
 
 Uso: hanoiplay  (ou python hanoiplay.py)
 """
@@ -24,7 +24,7 @@ DISCOS = 3
 PASTA_DEMO = config.BASE_DIR / "demo"
 PASTA_V2 = config.BASE_DIR / "rag_v2" / "corpus"
 LARGURA_COLUNA = 13
-CORES = {1: "\033[33m", 2: "\033[34m", 3: "\033[35m"}
+CORES = {1: "\033[33m", 2: "\033[34m", 3: "\033[35m", 4: "\033[36m"}
 RESET = "\033[0m"
 CINZA = "\033[90m"
 
@@ -69,7 +69,7 @@ def linha_tabuleiro(estado):
 def desenhar(cabecalho, contexto, estado, status, historico):
     limpar()
     print()
-    print(f"  {CINZA}HANÓI · {config.MODELO} · 3 discos{RESET}")
+    print(f"  {CINZA}HANÓI · {config.MODELO} · {DISCOS} discos{RESET}")
     print(f"  {CINZA}{'─' * 40}{RESET}")
     print(f"  {cabecalho}")
     print(f"  {CINZA}contexto: {contexto}{RESET}")
@@ -444,6 +444,11 @@ def perguntar(texto, padrao):
     return resposta or str(padrao)
 
 
+def escolher_discos():
+    valor = perguntar("discos (3 ou 4)", "3")
+    return 4 if valor.strip() == "4" else 3
+
+
 def escolher_rag():
     print()
     print("  RAG?")
@@ -512,8 +517,10 @@ def rodar(modo, temperatura, tentativas, seed_base=7000):
 
 
 def main(argv=None):
+    global DISCOS
     parser = argparse.ArgumentParser(description="Torre de Hanói com o qwen.")
     parser.add_argument("--modo", choices=("rag", "demo", "regras", "sem", "python"))
+    parser.add_argument("--discos", type=int, choices=(3, 4), default=None)
     parser.add_argument("--temperatura", type=float, default=None)
     parser.add_argument("--repeticoes", type=int, default=None)
     parser.add_argument("--seed-base", type=int, default=7000)
@@ -524,8 +531,14 @@ def main(argv=None):
     except Exception:
         pass
 
+    if args.discos:
+        DISCOS = args.discos
+
     if args.modo:
         modo = {"rag": "v2", "prompt": "sem"}.get(args.modo, args.modo)
+        if DISCOS != 3 and modo in ("v2", "demo", "regras"):
+            print("  esse modo só existe com 3 discos")
+            return 1
         temperatura = 0.5 if args.temperatura is None else args.temperatura
         tentativas = 1 if not args.repeticoes else args.repeticoes
         try:
@@ -539,7 +552,14 @@ def main(argv=None):
     limpar()
     print()
     print("  \033[1mHANÓI\033[0m · você escolhe, o qwen joga")
+    DISCOS = escolher_discos()
     modo = escolher_rag()
+    if DISCOS != 3 and modo in ("v2", "demo"):
+        print(
+            "\n  esse modo só existe com 3 discos. "
+            "Para 4 discos, use 3 (sem RAG) ou 4 (lógica Python)."
+        )
+        return main()
     temperatura = escolher_temperatura()
     tentativas = escolher_tentativas()
     try:
