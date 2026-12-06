@@ -19,6 +19,7 @@ import rag
 import validator
 
 DISCOS = 3
+PASTA_DEMO = config.BASE_DIR / "demo"
 LARGURA_COLUNA = 13
 CORES = {1: "\033[33m", 2: "\033[34m", 3: "\033[35m"}
 RESET = "\033[0m"
@@ -82,14 +83,14 @@ def desenhar(cabecalho, contexto, estado, status, historico):
     print()
 
 
-def preparar_contexto(discos):
+def preparar_contexto(discos, pasta):
     conn = database.conectar()
     try:
         with redirect_stdout(io.StringIO()):
             digest = rag.obter_digest_modelo(config.MODELO_EMBEDDING)
             rag.indexar(
                 conn,
-                config.PASTA_CONHECIMENTO,
+                pasta,
                 config.MODELO_EMBEDDING,
                 digest or "",
             )
@@ -97,7 +98,7 @@ def preparar_contexto(discos):
                 conn,
                 rag.pergunta_para_discos(discos),
                 config.MODELO_EMBEDDING,
-                config.PASTA_CONHECIMENTO,
+                pasta,
                 config.TOP_K,
                 discos=discos,
                 max_por_documento=config.MAX_TRECHOS_POR_DOCUMENTO,
@@ -108,14 +109,9 @@ def preparar_contexto(discos):
     return rag.montar_contexto(trechos), len(trechos)
 
 
-def jogar_uma(texto, temperatura, com_rag, numero):
+def jogar_uma(texto, temperatura, rotulo, contexto, numero):
     estado = validator.estado_inicial(DISCOS)
-    cabecalho = (
-        f"COM RAG · T={temperatura:g} · tentativa {numero}"
-        if com_rag
-        else f"SEM RAG · T={temperatura:g} · tentativa {numero}"
-    )
-    contexto = "3 trechos do corpus" if com_rag else "nenhum"
+    cabecalho = f"{rotulo} · T={temperatura:g} · tentativa {numero}"
     desenhar(cabecalho, contexto, estado, "consultando o modelo...", [])
 
     movimentos = [
@@ -174,9 +170,11 @@ def perguntar(texto, padrao):
 def escolher_rag():
     print()
     print("  RAG?")
-    print("    1) com RAG")
-    print("    2) sem RAG")
-    return perguntar("escolha", "1") == "1"
+    print("    1) RAG de regras (experimento)")
+    print("    2) RAG de solucao (demo, sempre resolve)")
+    print("    3) sem RAG")
+    escolha = perguntar("escolha", "1")
+    return {"2": "demo", "3": "sem"}.get(escolha, "regras")
 
 
 def escolher_temperatura():
@@ -208,19 +206,28 @@ def main():
     limpar()
     print()
     print("  \033[1mHANÓI\033[0m · você escolhe, o qwen joga")
-    com_rag = escolher_rag()
+    modo = escolher_rag()
     temperatura = escolher_temperatura()
     tentativas = escolher_tentativas()
 
-    if com_rag:
+    if modo != "sem":
+        pasta = PASTA_DEMO if modo == "demo" else config.PASTA_CONHECIMENTO
         try:
-            contexto, _ = preparar_contexto(DISCOS)
+            contexto, _ = preparar_contexto(DISCOS, pasta)
         except Exception as erro:  # noqa: BLE001 - aviso curto no jogo
             print(f"\n  não deu para preparar o RAG: {erro}")
             return 1
         prompt = hanoi_eval.montar_prompt_rag(DISCOS, contexto, "v5b")
+        if modo == "demo":
+            rotulo = "DEMO · solução no corpus"
+            contexto_txt = "solução de referência"
+        else:
+            rotulo = "RAG de regras"
+            contexto_txt = "3 trechos do corpus"
     else:
         prompt = hanoi_eval.montar_prompt_base(DISCOS, "v5b")
+        rotulo = "SEM RAG"
+        contexto_txt = "nenhum"
 
     acertos = 0
     for numero in range(1, tentativas + 1):
@@ -231,10 +238,15 @@ def main():
         except hanoi_eval.OllamaErro as erro:
             print(f"\n  falha no Ollama: {erro}")
             return 1
-        venceu, _, _ = jogar_uma(texto, temperatura, com_rag, numero)
+        venceu, _, _ = jogar_uma(texto, temperatura, rotulo, contexto_txt, numero)
         acertos += int(venceu)
         time.sleep(0.8)
 
+    if modo == "demo":
+        print(
+            "  \033[90mmodo demo: o corpus traz a solução pronta; isso mede cópia, "
+            "não raciocínio.\033[0m"
+        )
     try:
         input(f"\n  fim: {acertos}/{tentativas} · Enter para jogar de novo (ou Ctrl+C) ")
     except EOFError:
