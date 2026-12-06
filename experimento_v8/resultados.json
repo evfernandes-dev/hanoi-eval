@@ -1,0 +1,4625 @@
+{
+  "status": "setup_ok",
+  "meta": {
+    "setup_ok": true,
+    "criterio": {
+      "descricao": "Registrado antes dos resultados: o melhor braço atende ao critério de acerto quando faz >=63/70 (90%) por estado e >=8/10 episódios. Para dizer que o trecho contribui, o braço com trecho correto precisa superar o controle irrelevante com p<0,05 no McNemar exato unilateral e diferença >=30 pontos percentuais.",
+      "por_estado_min": 63,
+      "por_estado_total": 70,
+      "por_estado_percentual": 90.0,
+      "episodios_min": 8,
+      "episodios_total": 10,
+      "mcnemar_alfa": 0.05,
+      "diferenca_min_pp": 30.0,
+      "teste_primario": "por estado (7 estados x 10 seeds = 70 pares); o episódio é apoio, com 10 pares por seed"
+    },
+    "criado_em": "2026-12-06T04:49:09-03:00",
+    "atualizado_em": "2026-12-06T04:57:36-03:00",
+    "modelo": "qwen2.5:3b",
+    "modelo_embedding": "nomic-embed-text",
+    "temperatura": 0.5,
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "discos": 3,
+    "servicos": {
+      "ollama": "ok",
+      "mysql": "ok"
+    },
+    "ollama_version": "0.40.21",
+    "modelo_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "embedding_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "mysql": "ok",
+    "modo_busca": "mysql",
+    "erro_mysql": null,
+    "corpus_atual": "k70c83b90",
+    "corpus_novo": "kd8105133",
+    "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+    "plataforma": "Windows-11-10.0.26300-SP0",
+    "git": {
+      "commit": "d944173",
+      "branch": "main",
+      "status": "?? experimento_v8.py\n?? experimento_v8/",
+      "erro": null
+    }
+  },
+  "b3": {
+    "suporte": true,
+    "motivo": "schema aceito e ordem respeitada em 2/2 probes",
+    "probes": [
+      {
+        "seed": 1,
+        "resposta": "{\n  \"ultimo_disco\": 0,\n  \"disco_1_foi_o_ultimo\": false,\n  \"regra\": \"mover_disco_1\",\n  \"origem\": \"A\",\n  \"destino\": \"B\"\n}",
+        "campos": [
+          "ultimo_disco",
+          "disco_1_foi_o_ultimo",
+          "regra",
+          "origem",
+          "destino"
+        ],
+        "ordem_ok": true
+      },
+      {
+        "seed": 2,
+        "resposta": "{\n  \"ultimo_disco\": 0,\n  \"disco_1_foi_o_ultimo\": false,\n  \"regra\": \"mover_disco_1\",\n  \"origem\": \"A\",\n  \"destino\": \"B\"\n}",
+        "campos": [
+          "ultimo_disco",
+          "disco_1_foi_o_ultimo",
+          "regra",
+          "origem",
+          "destino"
+        ],
+        "ordem_ok": true
+      }
+    ]
+  },
+  "recuperacao": [
+    {
+      "estado_idx": 0,
+      "ultimo_disco": null,
+      "corpus": "knowledge",
+      "documento": "situacao_inicio.md",
+      "esperado": "situacao_inicio.md",
+      "doc_ok": true,
+      "score": 0.9031
+    },
+    {
+      "estado_idx": 0,
+      "ultimo_disco": null,
+      "corpus": "novo",
+      "documento": "situacao_inicio.md",
+      "esperado": "situacao_inicio.md",
+      "doc_ok": true,
+      "score": 0.8939
+    },
+    {
+      "estado_idx": 1,
+      "ultimo_disco": 1,
+      "corpus": "knowledge",
+      "documento": "situacao_disco_1.md",
+      "esperado": "situacao_disco_1.md",
+      "doc_ok": true,
+      "score": 0.9056
+    },
+    {
+      "estado_idx": 1,
+      "ultimo_disco": 1,
+      "corpus": "novo",
+      "documento": "situacao_disco_1.md",
+      "esperado": "situacao_disco_1.md",
+      "doc_ok": true,
+      "score": 0.9023
+    },
+    {
+      "estado_idx": 2,
+      "ultimo_disco": 2,
+      "corpus": "knowledge",
+      "documento": "situacao_outro_disco.md",
+      "esperado": "situacao_outro_disco.md",
+      "doc_ok": true,
+      "score": 0.9352
+    },
+    {
+      "estado_idx": 2,
+      "ultimo_disco": 2,
+      "corpus": "novo",
+      "documento": "situacao_outro_disco.md",
+      "esperado": "situacao_outro_disco.md",
+      "doc_ok": true,
+      "score": 0.9278
+    },
+    {
+      "estado_idx": 3,
+      "ultimo_disco": 1,
+      "corpus": "knowledge",
+      "documento": "situacao_disco_1.md",
+      "esperado": "situacao_disco_1.md",
+      "doc_ok": true,
+      "score": 0.8916
+    },
+    {
+      "estado_idx": 3,
+      "ultimo_disco": 1,
+      "corpus": "novo",
+      "documento": "situacao_disco_1.md",
+      "esperado": "situacao_disco_1.md",
+      "doc_ok": true,
+      "score": 0.8885
+    },
+    {
+      "estado_idx": 4,
+      "ultimo_disco": 3,
+      "corpus": "knowledge",
+      "documento": "situacao_outro_disco.md",
+      "esperado": "situacao_outro_disco.md",
+      "doc_ok": true,
+      "score": 0.9047
+    },
+    {
+      "estado_idx": 4,
+      "ultimo_disco": 3,
+      "corpus": "novo",
+      "documento": "situacao_outro_disco.md",
+      "esperado": "situacao_outro_disco.md",
+      "doc_ok": true,
+      "score": 0.9002
+    },
+    {
+      "estado_idx": 5,
+      "ultimo_disco": 1,
+      "corpus": "knowledge",
+      "documento": "situacao_disco_1.md",
+      "esperado": "situacao_disco_1.md",
+      "doc_ok": true,
+      "score": 0.923
+    },
+    {
+      "estado_idx": 5,
+      "ultimo_disco": 1,
+      "corpus": "novo",
+      "documento": "situacao_disco_1.md",
+      "esperado": "situacao_disco_1.md",
+      "doc_ok": true,
+      "score": 0.9159
+    },
+    {
+      "estado_idx": 6,
+      "ultimo_disco": 2,
+      "corpus": "knowledge",
+      "documento": "situacao_outro_disco.md",
+      "esperado": "situacao_outro_disco.md",
+      "doc_ok": true,
+      "score": 0.9073
+    },
+    {
+      "estado_idx": 6,
+      "ultimo_disco": 2,
+      "corpus": "novo",
+      "documento": "situacao_outro_disco.md",
+      "esperado": "situacao_outro_disco.md",
+      "doc_ok": true,
+      "score": 0.9027
+    }
+  ],
+  "por_estado": {
+    "B0": {
+      "completo": true,
+      "acertos": 21,
+      "total": 70,
+      "acertos_disco1": 10,
+      "por_estado": [
+        {
+          "estado_idx": 0,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "legais": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "A",
+              "C"
+            ]
+          ],
+          "acertos": 0,
+          "total": 10,
+          "falhas": {
+            "legal_nao_otimo": 10
+          },
+          "tempo_medio": 3.834158249996835
+        },
+        {
+          "estado_idx": 1,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "legais": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "acertos": 0,
+          "total": 10,
+          "falhas": {
+            "legal_nao_otimo": 10
+          },
+          "tempo_medio": 2.569942799997807
+        },
+        {
+          "estado_idx": 2,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "legais": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "acertos": 9,
+          "total": 10,
+          "falhas": {
+            "legal_nao_otimo": 1
+          },
+          "tempo_medio": 2.616109140000481
+        },
+        {
+          "estado_idx": 3,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2,
+              1
+            ],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "legais": [
+            [
+              "A",
+              "C"
+            ],
+            [
+              "B",
+              "A"
+            ],
+            [
+              "B",
+              "C"
+            ]
+          ],
+          "acertos": 10,
+          "total": 10,
+          "falhas": {},
+          "tempo_medio": 2.969414810001035
+        },
+        {
+          "estado_idx": 4,
+          "ultimo_disco": 3,
+          "estado": {
+            "A": [],
+            "B": [
+              2,
+              1
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "A"
+          ],
+          "legais": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "B",
+              "C"
+            ],
+            [
+              "C",
+              "A"
+            ]
+          ],
+          "acertos": 2,
+          "total": 10,
+          "falhas": {
+            "legal_nao_otimo": 8
+          },
+          "tempo_medio": 2.6375724699988496
+        },
+        {
+          "estado_idx": 5,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "C"
+          ],
+          "legais": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "A",
+              "C"
+            ],
+            [
+              "B",
+              "C"
+            ]
+          ],
+          "acertos": 0,
+          "total": 10,
+          "falhas": {
+            "legal_nao_otimo": 10
+          },
+          "tempo_medio": 2.5584837799993694
+        },
+        {
+          "estado_idx": 6,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [],
+            "C": [
+              3,
+              2
+            ]
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "legais": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "A",
+              "C"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "acertos": 0,
+          "total": 10,
+          "falhas": {
+            "legal_nao_otimo": 10
+          },
+          "tempo_medio": 2.543051469999773
+        }
+      ],
+      "tentativas": [
+        {
+          "estado_idx": 0,
+          "seed": 1,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2,1] B=[] C=[].\nMovimentos legais neste estado: A->B, A->C.\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 15.8076,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 0,
+          "seed": 2,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2,1] B=[] C=[].\nMovimentos legais neste estado: A->B, A->C.\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.7071,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 0,
+          "seed": 3,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2,1] B=[] C=[].\nMovimentos legais neste estado: A->B, A->C.\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.5426,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 0,
+          "seed": 4,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2,1] B=[] C=[].\nMovimentos legais neste estado: A->B, A->C.\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.5247,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 0,
+          "seed": 5,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2,1] B=[] C=[].\nMovimentos legais neste estado: A->B, A->C.\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.5557,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 0,
+          "seed": 6,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2,1] B=[] C=[].\nMovimentos legais neste estado: A->B, A->C.\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.5682,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 0,
+          "seed": 7,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2,1] B=[] C=[].\nMovimentos legais neste estado: A->B, A->C.\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.6121,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 0,
+          "seed": 8,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2,1] B=[] C=[].\nMovimentos legais neste estado: A->B, A->C.\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3859,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 0,
+          "seed": 9,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2,1] B=[] C=[].\nMovimentos legais neste estado: A->B, A->C.\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3148,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 0,
+          "seed": 10,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2,1] B=[] C=[].\nMovimentos legais neste estado: A->B, A->C.\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.323,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 1,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2] B=[] C=[1].\nMovimentos legais neste estado: A->B, C->A, C->B.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 4.3096,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 2,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2] B=[] C=[1].\nMovimentos legais neste estado: A->B, C->A, C->B.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3539,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 3,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2] B=[] C=[1].\nMovimentos legais neste estado: A->B, C->A, C->B.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3654,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 4,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2] B=[] C=[1].\nMovimentos legais neste estado: A->B, C->A, C->B.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3769,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 5,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2] B=[] C=[1].\nMovimentos legais neste estado: A->B, C->A, C->B.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3898,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 6,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2] B=[] C=[1].\nMovimentos legais neste estado: A->B, C->A, C->B.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3519,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 7,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2] B=[] C=[1].\nMovimentos legais neste estado: A->B, C->A, C->B.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3567,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 8,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2] B=[] C=[1].\nMovimentos legais neste estado: A->B, C->A, C->B.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3894,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 9,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2] B=[] C=[1].\nMovimentos legais neste estado: A->B, C->A, C->B.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3963,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 10,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3,2] B=[] C=[1].\nMovimentos legais neste estado: A->B, C->A, C->B.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.4097,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 1,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": [
+            "B",
+            "A"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "B->A",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2] C=[1].\nMovimentos legais neste estado: B->A, C->A, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 4.2149,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 2,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2] C=[1].\nMovimentos legais neste estado: B->A, C->A, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.486,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 3,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2] C=[1].\nMovimentos legais neste estado: B->A, C->A, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.4806,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 4,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2] C=[1].\nMovimentos legais neste estado: B->A, C->A, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3668,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 5,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2] C=[1].\nMovimentos legais neste estado: B->A, C->A, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3338,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 6,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2] C=[1].\nMovimentos legais neste estado: B->A, C->A, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.4143,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 7,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2] C=[1].\nMovimentos legais neste estado: B->A, C->A, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3841,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 8,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2] C=[1].\nMovimentos legais neste estado: B->A, C->A, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3803,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 9,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2] C=[1].\nMovimentos legais neste estado: B->A, C->A, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.4888,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 10,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2] C=[1].\nMovimentos legais neste estado: B->A, C->A, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.6114,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 3,
+          "seed": 1,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2,
+              1
+            ],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2,1] C=[].\nMovimentos legais neste estado: A->C, B->A, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 4.8173,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 3,
+          "seed": 2,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2,
+              1
+            ],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2,1] C=[].\nMovimentos legais neste estado: A->C, B->A, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.6525,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 3,
+          "seed": 3,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2,
+              1
+            ],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2,1] C=[].\nMovimentos legais neste estado: A->C, B->A, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.5288,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 3,
+          "seed": 4,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2,
+              1
+            ],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2,1] C=[].\nMovimentos legais neste estado: A->C, B->A, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 3.1725,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 3,
+          "seed": 5,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2,
+              1
+            ],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2,1] C=[].\nMovimentos legais neste estado: A->C, B->A, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.6853,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 3,
+          "seed": 6,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2,
+              1
+            ],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2,1] C=[].\nMovimentos legais neste estado: A->C, B->A, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.5871,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 3,
+          "seed": 7,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2,
+              1
+            ],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2,1] C=[].\nMovimentos legais neste estado: A->C, B->A, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.6786,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 3,
+          "seed": 8,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2,
+              1
+            ],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2,1] C=[].\nMovimentos legais neste estado: A->C, B->A, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.7793,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 3,
+          "seed": 9,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2,
+              1
+            ],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2,1] C=[].\nMovimentos legais neste estado: A->C, B->A, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.9237,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 3,
+          "seed": 10,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2,
+              1
+            ],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[3] B=[2,1] C=[].\nMovimentos legais neste estado: A->C, B->A, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.869,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 4,
+          "seed": 1,
+          "ultimo_disco": 3,
+          "estado": {
+            "A": [],
+            "B": [
+              2,
+              1
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "A"
+          ],
+          "movimento": [
+            "C",
+            "A"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->A",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[] B=[2,1] C=[3].\nMovimentos legais neste estado: B->A, B->C, C->A.\nÚltimo disco movido: disco 3.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 4.916,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 4,
+          "seed": 2,
+          "ultimo_disco": 3,
+          "estado": {
+            "A": [],
+            "B": [
+              2,
+              1
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "A"
+          ],
+          "movimento": [
+            "C",
+            "A"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->A",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[] B=[2,1] C=[3].\nMovimentos legais neste estado: B->A, B->C, C->A.\nÚltimo disco movido: disco 3.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3939,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 4,
+          "seed": 3,
+          "ultimo_disco": 3,
+          "estado": {
+            "A": [],
+            "B": [
+              2,
+              1
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "A"
+          ],
+          "movimento": [
+            "C",
+            "A"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->A",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[] B=[2,1] C=[3].\nMovimentos legais neste estado: B->A, B->C, C->A.\nÚltimo disco movido: disco 3.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3581,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 4,
+          "seed": 4,
+          "ultimo_disco": 3,
+          "estado": {
+            "A": [],
+            "B": [
+              2,
+              1
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "A"
+          ],
+          "movimento": [
+            "B",
+            "A"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "B->A",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[] B=[2,1] C=[3].\nMovimentos legais neste estado: B->A, B->C, C->A.\nÚltimo disco movido: disco 3.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3598,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 4,
+          "seed": 5,
+          "ultimo_disco": 3,
+          "estado": {
+            "A": [],
+            "B": [
+              2,
+              1
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "A"
+          ],
+          "movimento": [
+            "C",
+            "A"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->A",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[] B=[2,1] C=[3].\nMovimentos legais neste estado: B->A, B->C, C->A.\nÚltimo disco movido: disco 3.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.414,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 4,
+          "seed": 6,
+          "ultimo_disco": 3,
+          "estado": {
+            "A": [],
+            "B": [
+              2,
+              1
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "A"
+          ],
+          "movimento": [
+            "B",
+            "A"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "B->A",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[] B=[2,1] C=[3].\nMovimentos legais neste estado: B->A, B->C, C->A.\nÚltimo disco movido: disco 3.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.4428,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 4,
+          "seed": 7,
+          "ultimo_disco": 3,
+          "estado": {
+            "A": [],
+            "B": [
+              2,
+              1
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "A"
+          ],
+          "movimento": [
+            "C",
+            "A"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->A",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[] B=[2,1] C=[3].\nMovimentos legais neste estado: B->A, B->C, C->A.\nÚltimo disco movido: disco 3.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.37,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 4,
+          "seed": 8,
+          "ultimo_disco": 3,
+          "estado": {
+            "A": [],
+            "B": [
+              2,
+              1
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "A"
+          ],
+          "movimento": [
+            "C",
+            "A"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->A",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[] B=[2,1] C=[3].\nMovimentos legais neste estado: B->A, B->C, C->A.\nÚltimo disco movido: disco 3.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3775,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 4,
+          "seed": 9,
+          "ultimo_disco": 3,
+          "estado": {
+            "A": [],
+            "B": [
+              2,
+              1
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "A"
+          ],
+          "movimento": [
+            "C",
+            "A"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->A",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[] B=[2,1] C=[3].\nMovimentos legais neste estado: B->A, B->C, C->A.\nÚltimo disco movido: disco 3.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3794,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 4,
+          "seed": 10,
+          "ultimo_disco": 3,
+          "estado": {
+            "A": [],
+            "B": [
+              2,
+              1
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "A"
+          ],
+          "movimento": [
+            "C",
+            "A"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->A",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[] B=[2,1] C=[3].\nMovimentos legais neste estado: B->A, B->C, C->A.\nÚltimo disco movido: disco 3.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3643,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 5,
+          "seed": 1,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[2] C=[3].\nMovimentos legais neste estado: A->B, A->C, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 4.2494,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 5,
+          "seed": 2,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[2] C=[3].\nMovimentos legais neste estado: A->B, A->C, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3213,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 5,
+          "seed": 3,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[2] C=[3].\nMovimentos legais neste estado: A->B, A->C, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3872,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 5,
+          "seed": 4,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[2] C=[3].\nMovimentos legais neste estado: A->B, A->C, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3801,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 5,
+          "seed": 5,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[2] C=[3].\nMovimentos legais neste estado: A->B, A->C, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3859,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 5,
+          "seed": 6,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[2] C=[3].\nMovimentos legais neste estado: A->B, A->C, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3631,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 5,
+          "seed": 7,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[2] C=[3].\nMovimentos legais neste estado: A->B, A->C, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3927,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 5,
+          "seed": 8,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[2] C=[3].\nMovimentos legais neste estado: A->B, A->C, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3713,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 5,
+          "seed": 9,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[2] C=[3].\nMovimentos legais neste estado: A->B, A->C, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3653,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 5,
+          "seed": 10,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              3
+            ]
+          },
+          "otimo": [
+            "B",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[2] C=[3].\nMovimentos legais neste estado: A->B, A->C, B->C.\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3685,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 6,
+          "seed": 1,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [],
+            "C": [
+              3,
+              2
+            ]
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[] C=[3,2].\nMovimentos legais neste estado: A->B, A->C, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 4.0129,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 6,
+          "seed": 2,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [],
+            "C": [
+              3,
+              2
+            ]
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[] C=[3,2].\nMovimentos legais neste estado: A->B, A->C, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3489,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 6,
+          "seed": 3,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [],
+            "C": [
+              3,
+              2
+            ]
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[] C=[3,2].\nMovimentos legais neste estado: A->B, A->C, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3571,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 6,
+          "seed": 4,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [],
+            "C": [
+              3,
+              2
+            ]
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[] C=[3,2].\nMovimentos legais neste estado: A->B, A->C, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3506,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 6,
+          "seed": 5,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [],
+            "C": [
+              3,
+              2
+            ]
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[] C=[3,2].\nMovimentos legais neste estado: A->B, A->C, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.4125,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 6,
+          "seed": 6,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [],
+            "C": [
+              3,
+              2
+            ]
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[] C=[3,2].\nMovimentos legais neste estado: A->B, A->C, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3833,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 6,
+          "seed": 7,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [],
+            "C": [
+              3,
+              2
+            ]
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[] C=[3,2].\nMovimentos legais neste estado: A->B, A->C, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.4022,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 6,
+          "seed": 8,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [],
+            "C": [
+              3,
+              2
+            ]
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[] C=[3,2].\nMovimentos legais neste estado: A->B, A->C, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3862,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 6,
+          "seed": 9,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [],
+            "C": [
+              3,
+              2
+            ]
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[] C=[3,2].\nMovimentos legais neste estado: A->B, A->C, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3647,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        },
+        {
+          "estado_idx": 6,
+          "seed": 10,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              1
+            ],
+            "B": [],
+            "C": [
+              3,
+              2
+            ]
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (listas da base para o topo): A=[1] B=[] C=[3,2].\nMovimentos legais neste estado: A->B, A->C, C->B.\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.4121,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "v7_sem_trecho",
+            "texto": "",
+            "documento": null,
+            "score": null,
+            "doc_ok": null,
+            "esperado": null,
+            "pasta": null
+          }
+        }
+      ],
+      "falhas": {
+        "legal_nao_otimo": 49
+      },
+      "tempo_total": 197.287,
+      "tempo_medio": 2.818390388570593
+    },
+    "B1": {
+      "completo": false,
+      "acertos": 18,
+      "total": 30,
+      "acertos_disco1": 3,
+      "por_estado": [
+        {
+          "estado_idx": 0,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "legais": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "A",
+              "C"
+            ]
+          ],
+          "acertos": 10,
+          "total": 10,
+          "falhas": {},
+          "tempo_medio": 3.137989189996733
+        },
+        {
+          "estado_idx": 1,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "legais": [
+            [
+              "A",
+              "B"
+            ],
+            [
+              "C",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "acertos": 3,
+          "total": 10,
+          "falhas": {
+            "legal_nao_otimo": 7
+          },
+          "tempo_medio": 3.1844359799986703
+        },
+        {
+          "estado_idx": 2,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "legais": [
+            [
+              "B",
+              "A"
+            ],
+            [
+              "C",
+              "A"
+            ],
+            [
+              "C",
+              "B"
+            ]
+          ],
+          "acertos": 5,
+          "total": 10,
+          "falhas": {
+            "formato_invalido": 2,
+            "legal_nao_otimo": 3
+          },
+          "tempo_medio": 3.208558430001722
+        }
+      ],
+      "tentativas": [
+        {
+          "estado_idx": 0,
+          "seed": 1,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 1; B: vazia; C: vazia.\nMovimentos legais neste estado: A->B (disco 1), A->C (disco 1).\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 7.7896,
+          "tempo_busca": 3.5858,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.",
+            "documento": "situacao_inicio.md",
+            "score": 0.9030791551054095,
+            "doc_ok": true,
+            "esperado": "situacao_inicio.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 0,
+          "seed": 2,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 1; B: vazia; C: vazia.\nMovimentos legais neste estado: A->B (disco 1), A->C (disco 1).\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3691,
+          "tempo_busca": 0.0001,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.",
+            "documento": "situacao_inicio.md",
+            "score": 0.9030791551054095,
+            "doc_ok": true,
+            "esperado": "situacao_inicio.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 0,
+          "seed": 3,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 1; B: vazia; C: vazia.\nMovimentos legais neste estado: A->B (disco 1), A->C (disco 1).\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3755,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.",
+            "documento": "situacao_inicio.md",
+            "score": 0.9030791551054095,
+            "doc_ok": true,
+            "esperado": "situacao_inicio.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 0,
+          "seed": 4,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 1; B: vazia; C: vazia.\nMovimentos legais neste estado: A->B (disco 1), A->C (disco 1).\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 3.8248,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.",
+            "documento": "situacao_inicio.md",
+            "score": 0.9030791551054095,
+            "doc_ok": true,
+            "esperado": "situacao_inicio.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 0,
+          "seed": 5,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 1; B: vazia; C: vazia.\nMovimentos legais neste estado: A->B (disco 1), A->C (disco 1).\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.6039,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.",
+            "documento": "situacao_inicio.md",
+            "score": 0.9030791551054095,
+            "doc_ok": true,
+            "esperado": "situacao_inicio.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 0,
+          "seed": 6,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 1; B: vazia; C: vazia.\nMovimentos legais neste estado: A->B (disco 1), A->C (disco 1).\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.4167,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.",
+            "documento": "situacao_inicio.md",
+            "score": 0.9030791551054095,
+            "doc_ok": true,
+            "esperado": "situacao_inicio.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 0,
+          "seed": 7,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 1; B: vazia; C: vazia.\nMovimentos legais neste estado: A->B (disco 1), A->C (disco 1).\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.4151,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.",
+            "documento": "situacao_inicio.md",
+            "score": 0.9030791551054095,
+            "doc_ok": true,
+            "esperado": "situacao_inicio.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 0,
+          "seed": 8,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 1; B: vazia; C: vazia.\nMovimentos legais neste estado: A->B (disco 1), A->C (disco 1).\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.4224,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.",
+            "documento": "situacao_inicio.md",
+            "score": 0.9030791551054095,
+            "doc_ok": true,
+            "esperado": "situacao_inicio.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 0,
+          "seed": 9,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 1; B: vazia; C: vazia.\nMovimentos legais neste estado: A->B (disco 1), A->C (disco 1).\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.7033,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.",
+            "documento": "situacao_inicio.md",
+            "score": 0.9030791551054095,
+            "doc_ok": true,
+            "esperado": "situacao_inicio.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 0,
+          "seed": 10,
+          "ultimo_disco": null,
+          "estado": {
+            "A": [
+              3,
+              2,
+              1
+            ],
+            "B": [],
+            "C": []
+          },
+          "otimo": [
+            "A",
+            "C"
+          ],
+          "movimento": [
+            "A",
+            "C"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->C",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 1; B: vazia; C: vazia.\nMovimentos legais neste estado: A->B (disco 1), A->C (disco 1).\nÚltimo disco movido: nenhum.\n\nConhecimento disponível:\n# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.4593,
+          "tempo_busca": 0.0001,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação inicial: nenhum disco foi movido\n\nSituação inicial. O tabuleiro está no estado inicial. Nenhum disco foi movido ainda; não há último disco movido.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. No primeiro movimento, leve o disco 1 à primeira haste do ciclo.",
+            "documento": "situacao_inicio.md",
+            "score": 0.9030791551054095,
+            "doc_ok": true,
+            "esperado": "situacao_inicio.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 1,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 2; B: vazia; C: base 1, topo 1.\nMovimentos legais neste estado: A->B (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 7.0529,
+          "tempo_busca": 2.921,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.",
+            "documento": "situacao_disco_1.md",
+            "score": 0.9055837441609017,
+            "doc_ok": true,
+            "esperado": "situacao_disco_1.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 2,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 2; B: vazia; C: base 1, topo 1.\nMovimentos legais neste estado: A->B (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.5957,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.",
+            "documento": "situacao_disco_1.md",
+            "score": 0.9055837441609017,
+            "doc_ok": true,
+            "esperado": "situacao_disco_1.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 3,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 2; B: vazia; C: base 1, topo 1.\nMovimentos legais neste estado: A->B (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 4.2137,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.",
+            "documento": "situacao_disco_1.md",
+            "score": 0.9055837441609017,
+            "doc_ok": true,
+            "esperado": "situacao_disco_1.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 4,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 2; B: vazia; C: base 1, topo 1.\nMovimentos legais neste estado: A->B (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.9165,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.",
+            "documento": "situacao_disco_1.md",
+            "score": 0.9055837441609017,
+            "doc_ok": true,
+            "esperado": "situacao_disco_1.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 5,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 2; B: vazia; C: base 1, topo 1.\nMovimentos legais neste estado: A->B (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.6578,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.",
+            "documento": "situacao_disco_1.md",
+            "score": 0.9055837441609017,
+            "doc_ok": true,
+            "esperado": "situacao_disco_1.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 6,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "A",
+            "B"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "A->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 2; B: vazia; C: base 1, topo 1.\nMovimentos legais neste estado: A->B (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.5348,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.",
+            "documento": "situacao_disco_1.md",
+            "score": 0.9055837441609017,
+            "doc_ok": true,
+            "esperado": "situacao_disco_1.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 7,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 2; B: vazia; C: base 1, topo 1.\nMovimentos legais neste estado: A->B (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.48,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.",
+            "documento": "situacao_disco_1.md",
+            "score": 0.9055837441609017,
+            "doc_ok": true,
+            "esperado": "situacao_disco_1.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 8,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 2; B: vazia; C: base 1, topo 1.\nMovimentos legais neste estado: A->B (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3622,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.",
+            "documento": "situacao_disco_1.md",
+            "score": 0.9055837441609017,
+            "doc_ok": true,
+            "esperado": "situacao_disco_1.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 9,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 2; B: vazia; C: base 1, topo 1.\nMovimentos legais neste estado: A->B (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.4231,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.",
+            "documento": "situacao_disco_1.md",
+            "score": 0.9055837441609017,
+            "doc_ok": true,
+            "esperado": "situacao_disco_1.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 1,
+          "seed": 10,
+          "ultimo_disco": 1,
+          "estado": {
+            "A": [
+              3,
+              2
+            ],
+            "B": [],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "A",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 2; B: vazia; C: base 1, topo 1.\nMovimentos legais neste estado: A->B (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 1.\n\nConhecimento disponível:\n# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.6076,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco pequeno: o disco 1 acabou de se mover\n\nSituação do disco pequeno. O disco 1 acabou de se mover. O disco 1 foi o último disco movido; o disco pequeno fica parado nesta jogada.\n\nSe o disco 1 foi o último movido, faça o movimento legal que não usa o disco 1. Escolha um disco 2, 3 ou 4. O disco pequeno não se move duas vezes seguidas.",
+            "documento": "situacao_disco_1.md",
+            "score": 0.9055837441609017,
+            "doc_ok": true,
+            "esperado": "situacao_disco_1.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 1,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": null,
+          "classificacao": "formato_invalido",
+          "status_parse": "formato_invalido",
+          "erro": null,
+          "resposta": "B->A ORIGEM->DESTINO",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 3; B: base 2, topo 2; C: base 1, topo 1.\nMovimentos legais neste estado: B->A (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 9.7817,
+          "tempo_busca": 3.5431,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.",
+            "documento": "situacao_outro_disco.md",
+            "score": 0.9351676936143558,
+            "doc_ok": true,
+            "esperado": "situacao_outro_disco.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 2,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "A"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->A",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 3; B: base 2, topo 2; C: base 1, topo 1.\nMovimentos legais neste estado: B->A (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.6375,
+          "tempo_busca": 0.0001,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.",
+            "documento": "situacao_outro_disco.md",
+            "score": 0.9351676936143558,
+            "doc_ok": true,
+            "esperado": "situacao_outro_disco.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 3,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 3; B: base 2, topo 2; C: base 1, topo 1.\nMovimentos legais neste estado: B->A (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.4767,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.",
+            "documento": "situacao_outro_disco.md",
+            "score": 0.9351676936143558,
+            "doc_ok": true,
+            "esperado": "situacao_outro_disco.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 4,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": [
+            "B",
+            "A"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "B->A",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 3; B: base 2, topo 2; C: base 1, topo 1.\nMovimentos legais neste estado: B->A (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.381,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.",
+            "documento": "situacao_outro_disco.md",
+            "score": 0.9351676936143558,
+            "doc_ok": true,
+            "esperado": "situacao_outro_disco.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 5,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 3; B: base 2, topo 2; C: base 1, topo 1.\nMovimentos legais neste estado: B->A (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3389,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.",
+            "documento": "situacao_outro_disco.md",
+            "score": 0.9351676936143558,
+            "doc_ok": true,
+            "esperado": "situacao_outro_disco.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 6,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": null,
+          "classificacao": "formato_invalido",
+          "status_parse": "formato_invalido",
+          "erro": null,
+          "resposta": "B->A ORIGEM->DESTINO",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 3; B: base 2, topo 2; C: base 1, topo 1.\nMovimentos legais neste estado: B->A (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.8881,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.",
+            "documento": "situacao_outro_disco.md",
+            "score": 0.9351676936143558,
+            "doc_ok": true,
+            "esperado": "situacao_outro_disco.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 7,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "A"
+          ],
+          "classificacao": "legal_nao_otimo",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->A",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 3; B: base 2, topo 2; C: base 1, topo 1.\nMovimentos legais neste estado: B->A (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3994,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.",
+            "documento": "situacao_outro_disco.md",
+            "score": 0.9351676936143558,
+            "doc_ok": true,
+            "esperado": "situacao_outro_disco.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 8,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 3; B: base 2, topo 2; C: base 1, topo 1.\nMovimentos legais neste estado: B->A (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3858,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.",
+            "documento": "situacao_outro_disco.md",
+            "score": 0.9351676936143558,
+            "doc_ok": true,
+            "esperado": "situacao_outro_disco.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 9,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 3; B: base 2, topo 2; C: base 1, topo 1.\nMovimentos legais neste estado: B->A (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.4123,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.",
+            "documento": "situacao_outro_disco.md",
+            "score": 0.9351676936143558,
+            "doc_ok": true,
+            "esperado": "situacao_outro_disco.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        },
+        {
+          "estado_idx": 2,
+          "seed": 10,
+          "ultimo_disco": 2,
+          "estado": {
+            "A": [
+              3
+            ],
+            "B": [
+              2
+            ],
+            "C": [
+              1
+            ]
+          },
+          "otimo": [
+            "C",
+            "B"
+          ],
+          "movimento": [
+            "C",
+            "B"
+          ],
+          "classificacao": "acerto",
+          "status_parse": "ok",
+          "erro": null,
+          "resposta": "C->B",
+          "prompt": "Você está resolvendo a Torre de Hanói com 3 discos. Os pinos são A, B e C; todos os discos começam na haste A e o objetivo é terminar todos na haste C, na ordem do maior para o menor.\nEstado atual (base e topo de cada pino): A: base 3, topo 3; B: base 2, topo 2; C: base 1, topo 1.\nMovimentos legais neste estado: B->A (disco 2), C->A (disco 1), C->B (disco 1).\nÚltimo disco movido: disco 2.\n\nConhecimento disponível:\n# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.\n\nEscolha exatamente um movimento da lista de movimentos legais. Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO pelas letras das hastes. Não escreva explicações.",
+          "tempo_geracao": 2.3843,
+          "tempo_busca": 0.0,
+          "detalhes": {},
+          "conhecimento": {
+            "modo": "mysql",
+            "texto": "# Situação do disco grande: um disco 2, 3 ou 4 acabou de se mover\n\nSituação do disco grande. Um disco 2, 3 ou 4 acabou de se mover. Um disco 2, 3 ou 4 foi o último disco movido; o disco pequeno não se moveu nessa jogada.\n\nCaso contrário (inclusive no início), mova o disco 1 no ciclo A->C->B->A se o total de discos for ímpar, ou A->B->C->A se for par. Leve o disco 1 à próxima haste do ciclo.",
+            "documento": "situacao_outro_disco.md",
+            "score": 0.9351676936143558,
+            "doc_ok": true,
+            "esperado": "situacao_outro_disco.md",
+            "pasta": "C:\\Users\\val\\hanoi-eval\\knowledge"
+          }
+        }
+      ],
+      "falhas": {
+        "legal_nao_otimo": 10,
+        "formato_invalido": 2
+      },
+      "tempo_total": 95.31,
+      "tempo_medio": 3.1769945333323752
+    }
+  },
+  "episodios": {},
+  "controles": {},
+  "selecao": {},
+  "mcnemar": {},
+  "veredito": {}
+}
