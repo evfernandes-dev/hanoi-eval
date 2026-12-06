@@ -12,12 +12,14 @@ import math
 import sys
 import time
 from dataclasses import dataclass
+from pathlib import Path
 
 import mysql.connector
 import requests
 
 import config
 import database
+import loop_passos
 import rag
 import validator
 
@@ -165,6 +167,208 @@ def montar_prompt_rag(discos, contexto, versao="v5a"):
         "Conhecimentos recuperados sobre a Torre de Hanói:\n"
         f"{contexto}\n\n" + montar_prompt_base(discos, versao)
     )
+
+
+# Texto fixo do controle `irrelevante` (prompt v7). Não fica em knowledge/ e
+# não contém termos da Torre de Hanói. Com 364 caracteres, fica a +2,8% da
+# mediana dos trechos de situação do corpus congelado (354 caracteres).
+TEXTO_IRRELEVANTE = (
+    "A fotossíntese é o processo pelo qual plantas, algas e algumas bactérias "
+    "convertem energia luminosa em energia química. A clorofila absorve a luz do "
+    "sol e a usa para transformar gás carbônico e água em glicose, liberando "
+    "oxigênio. O processo ocorre nos cloroplastos e sustenta a cadeia alimentar. "
+    "Sua eficiência depende da luz, da temperatura e da água disponível."
+)
+
+MODOS_V7 = ("rag-passo", "sem-contexto", "irrelevante")
+
+
+def montar_prompt_v7(
+    discos,
+    estado,
+    movimentos_legais,
+    ultimo_disco_movido,
+    conhecimento,
+    rejeicao=None,
+):
+    """Monta o prompt v7, congelado para `rag-passo`, `sem-contexto` e `irrelevante`.
+
+    O esqueleto é idêntico nas três condições; a única diferença é o conteúdo
+    entre `Conhecimento disponível:` e a linha em branco seguinte. O Python só
+    informa o que o loop já sabe (discos, estado, movimentos legais e último
+    disco movido); não calcula, filtra nem sugere a jogada. `rejeicao` repete,
+    quando existe, o motivo da recusa anterior — a linha é a mesma nas três
+    condições.
+    """
+    if discos < 1:
+        raise ValueError("discos deve ser maior que zero")
+    lista = (
+        ", ".join(f"{origem}->{destino}" for origem, destino in movimentos_legais)
+        or "nenhum"
+    )
+    if ultimo_disco_movido is None:
+        ultimo = "nenhum"
+    elif ultimo_disco_movido == 1:
+        ultimo = "disco 1"
+    else:
+        ultimo = f"disco {ultimo_disco_movido}"
+    partes = [
+        (
+            f"Você está resolvendo a Torre de Hanói com {discos} discos. Os pinos "
+            "são A, B e C; todos os discos começam na haste A e o objetivo é "
+            "terminar todos na haste C, na ordem do maior para o menor."
+        ),
+        (
+            "Estado atual (listas da base para o topo): "
+            f"{validator.estado_para_texto(estado)}."
+        ),
+        f"Movimentos legais neste estado: {lista}.",
+        f"Último disco movido: {ultimo}.",
+        "",
+        "Conhecimento disponível:",
+    ]
+    if conhecimento:
+        partes.append(conhecimento)
+    if rejeicao:
+        partes.extend(
+            [
+                "",
+                (
+                    "A escolha anterior foi rejeitada: "
+                    f"{rejeicao}. Escolha outra opção da lista."
+                ),
+            ]
+        )
+    partes.extend(
+        [
+            "",
+            (
+                "Escolha exatamente um movimento da lista de movimentos legais. "
+                "Responda apenas com ORIGEM->DESTINO, substituindo ORIGEM e DESTINO "
+                "pelas letras das hastes. Não escreva explicações."
+            ),
+        ]
+    )
+    return "\n".join(partes)
+
+
+def _chunks_json(trechos):
+    """JSON gravado em `resultados.chunks` com os trechos usados na chamada."""
+    return json.dumps(
+        [
+            {
+                "id": trecho.get("id"),
+                "documento": trecho["documento"],
+                "score": round(trecho["score"], 4),
+                "texto": trecho["texto"],
+            }
+            for trecho in trechos
+        ],
+        ensure_ascii=False,
+    )
+
+
+def _decisao_de_erro_busca(erro, inicio):
+    """Traduz falhas da busca/embedding em uma Decisao de infraestrutura."""
+    if isinstance(erro, requests.exceptions.ReadTimeout):
+        status, fatal = "timeout", False
+    elif isinstance(erro, requests.exceptions.ConnectionError):
+        status, fatal = "erro_ollama", True
+    elif isinstance(erro, requests.exceptions.HTTPError):
+        status, fatal = "http_erro", False
+    elif isinstance(erro, requests.exceptions.RequestException):
+        status, fatal = "erro_ollama", False
+    else:
+        status, fatal = "erro_embedding", False
+    return loop_passos.Decisao(
+        status=status,
+        erro=f"falha ao buscar o contexto da situação: {erro}",
+        infraestrutura=True,
+        fatal=fatal,
+        tempo_segundos=time.perf_counter() - inicio,
+    )
+
+
+def criar_politica_v7(conn, modo, *, modelo_digest=None, temperatura=None):
+    """Cria a política de uma condição do prompt v7.
+
+    `rag-passo` busca o trecho da situação a cada decisão com
+    `rag.buscar_situacao` e grava `id`, `documento`, `score` e `texto` em
+    `chunks`. `sem-contexto` e `irrelevante` não chamam a busca: o bloco de
+    conhecimento fica vazio no primeiro e recebe `TEXTO_IRRELEVANTE` no
+    segundo; os dois gravam `chunks=NULL`. A política só monta o prompt e
+    chama o modelo; o loop valida e aplica o movimento.
+    """
+    if modo not in MODOS_V7:
+        raise ValueError(f"modo v7 desconhecido: {modo!r}")
+    temperatura = config.TEMPERATURA if temperatura is None else temperatura
+
+    def politica(contexto):
+        inicio = time.perf_counter()
+        chunks = None
+        if modo == "rag-passo":
+            try:
+                trechos = rag.buscar_situacao(
+                    conn,
+                    discos=contexto.discos,
+                    estado=contexto.estado,
+                    ultimo_disco_movido=contexto.ultimo_disco_movido,
+                    movimentos_legais=contexto.movimentos_legais,
+                    limite=1,
+                    modelo_digest=modelo_digest,
+                )
+            except (
+                requests.exceptions.RequestException,
+                RuntimeError,
+                TypeError,
+                ValueError,
+            ) as erro:
+                return _decisao_de_erro_busca(erro, inicio)
+            if not trechos:
+                return loop_passos.Decisao(
+                    status="contexto_vazio",
+                    erro="nenhum trecho de situação recuperado",
+                    infraestrutura=True,
+                    fatal=False,
+                    tempo_segundos=time.perf_counter() - inicio,
+                )
+            conhecimento = trechos[0]["texto"]
+            chunks = _chunks_json(trechos)
+        elif modo == "irrelevante":
+            conhecimento = TEXTO_IRRELEVANTE
+        else:
+            conhecimento = ""
+
+        prompt = montar_prompt_v7(
+            contexto.discos,
+            contexto.estado,
+            contexto.movimentos_legais,
+            contexto.ultimo_disco_movido,
+            conhecimento,
+            contexto.rejeicao_anterior,
+        )
+        try:
+            texto = chamar_ollama(
+                prompt, temperatura=temperatura, seed=contexto.seed
+            )
+        except OllamaErro as erro:
+            return loop_passos.Decisao(
+                prompt=prompt,
+                chunks=chunks,
+                status=erro.status,
+                erro=str(erro),
+                infraestrutura=True,
+                fatal=erro.fatal,
+                tempo_segundos=time.perf_counter() - inicio,
+            )
+        return loop_passos.Decisao(
+            resposta_bruta=texto,
+            prompt=prompt,
+            chunks=chunks,
+            tempo_segundos=time.perf_counter() - inicio,
+        )
+
+    return politica
 
 
 def _montar_prompt_bloco_v5a(
@@ -781,6 +985,13 @@ def intervalo_wilson(acertos, total, z=1.96):
 
 
 def resumir(estrategia, discos, tentativas, repeticoes=None, versao_prompt=None):
+    """Resumo secundário do runner: denominador = tentativas válidas.
+
+    A análise primária do pré-registro é ITT, com denominador nominal e falha
+    de infraestrutura contada como não acerto; ela é calculada por
+    ``analise.py`` a partir da tabela ``resultados``. Este resumo continua
+    sendo gravado no banco e não substitui a ITT.
+    """
     validas = [tentativa for tentativa in tentativas if tentativa.valida]
     sucessos = [tentativa for tentativa in validas if tentativa.sucesso]
     total = len(validas)
@@ -859,12 +1070,29 @@ def main(argv=None):
     )
     parser.add_argument(
         "--estrategia",
-        choices=("baseline", "rag", "blocos"),
+        choices=(
+            "baseline",
+            "rag",
+            "blocos",
+            "sorteio",
+            "rag-passo",
+            "sem-contexto",
+            "irrelevante",
+        ),
         required=True,
     )
     parser.add_argument("--discos", type=int, default=config.DISCOS_PADRAO)
     parser.add_argument("--repeticoes", type=int, default=config.REPETICOES_PADRAO)
     parser.add_argument("--seed-base", type=int, default=config.SEED_BASE)
+    parser.add_argument(
+        "--corpus",
+        type=Path,
+        default=None,
+        help=(
+            "Pasta com arquivos .md para o RAG legado (--estrategia rag); "
+            "as condições v7 não aceitam --corpus."
+        ),
+    )
     parser.add_argument(
         "--prompt-versao",
         choices=("v5a", "v5b", "v6", "v6b"),
@@ -876,8 +1104,29 @@ def main(argv=None):
         print("ERRO: discos e repetições devem ser maiores que zero.")
         return 1
 
+    if args.estrategia in MODOS_V7 and args.corpus is not None:
+        print(
+            "ERRO: as condições v7 usam sempre knowledge/ (rag-passo) ou "
+            "nenhum corpus (sem-contexto/irrelevante); remova --corpus "
+            f"(--estrategia {args.estrategia})."
+        )
+        return 1
+
     usar_rag = args.estrategia == "rag"
-    if not verificar_modelos(usar_rag):
+    usar_busca_passo = args.estrategia == "rag-passo"
+    usar_contexto = usar_rag or usar_busca_passo
+    if usar_busca_passo:
+        # O rag-passo usa sempre o corpus congelado; --corpus fica reservado ao
+        # braço `rag` e ao cofre do Obsidian.
+        pasta_corpus = config.PASTA_CONHECIMENTO
+    else:
+        pasta_corpus = (
+            args.corpus.expanduser() if args.corpus else config.PASTA_CONHECIMENTO
+        )
+    if usar_rag and not pasta_corpus.is_dir():
+        print(f"ERRO: corpus não encontrado: {pasta_corpus}")
+        return 1
+    if args.estrategia != "sorteio" and not verificar_modelos(usar_contexto):
         return 1
 
     try:
@@ -889,13 +1138,13 @@ def main(argv=None):
 
     try:
         database.criar_tabelas(conn)
-        digest = obter_digest_modelo()
+        digest = obter_digest_modelo() if args.estrategia != "sorteio" else None
         contexto = None
         chunks = None
         rag_versao = None
         digest_embedding = None
 
-        if usar_rag:
+        if usar_contexto:
             try:
                 digest_embedding = rag.obter_digest_modelo(config.MODELO_EMBEDDING)
                 if not digest_embedding:
@@ -904,15 +1153,28 @@ def main(argv=None):
                     )
                 rag.indexar(
                     conn,
-                    config.PASTA_CONHECIMENTO,
+                    pasta_corpus,
                     config.MODELO_EMBEDDING,
                     digest_embedding,
                 )
+            except (
+                requests.exceptions.RequestException,
+                RuntimeError,
+                TypeError,
+            ) as erro:
+                print(f"ERRO ao preparar o RAG: {erro}")
+                return 1
+            rag_versao = rag.versao_corpus(pasta_corpus)
+            if usar_busca_passo:
+                print(f"RAG: corpus {rag_versao} | {pasta_corpus}")
+
+        if usar_rag:
+            try:
                 trechos = rag.buscar(
                     conn,
                     rag.pergunta_para_discos(args.discos),
                     config.MODELO_EMBEDDING,
-                    config.PASTA_CONHECIMENTO,
+                    pasta_corpus,
                     config.TOP_K,
                     discos=args.discos,
                     max_por_documento=config.MAX_TRECHOS_POR_DOCUMENTO,
@@ -926,7 +1188,7 @@ def main(argv=None):
                 print(f"ERRO ao preparar o RAG: {erro}")
                 return 1
             if not trechos:
-                print("ERRO: nenhum trecho recuperado. Verifique knowledge/.")
+                print(f"ERRO: nenhum trecho recuperado em {pasta_corpus}.")
                 return 1
             contexto = rag.montar_contexto(trechos)
             chunks = json.dumps(
@@ -940,10 +1202,9 @@ def main(argv=None):
                 ],
                 ensure_ascii=False,
             )
-            rag_versao = rag.versao_corpus(config.PASTA_CONHECIMENTO)
             print(
                 f"RAG: {len(trechos)} trechos | corpus {rag_versao} | "
-                f"{len(contexto)} caracteres"
+                f"{len(contexto)} caracteres | {pasta_corpus}"
             )
             for trecho in trechos:
                 print(
@@ -951,21 +1212,31 @@ def main(argv=None):
                     f"score={trecho['score']:.4f}"
                 )
 
+        if args.estrategia == "sorteio":
+            prompt_versao = "sorteio"
+            modelo_execucao = "sorteio"
+        elif args.estrategia in MODOS_V7:
+            prompt_versao = "v7"
+            modelo_execucao = config.MODELO
+        else:
+            prompt_versao = args.prompt_versao
+            modelo_execucao = config.MODELO
+
         execucao_id = database.criar_execucao(
             conn,
-            modelo=config.MODELO,
+            modelo=modelo_execucao,
             discos=args.discos,
             repeticoes=args.repeticoes,
             modo=args.estrategia,
             modelo_digest=digest,
-            prompt_versao=args.prompt_versao,
+            prompt_versao=prompt_versao,
             rag_versao=rag_versao,
             embedding_digest=digest_embedding,
         )
         print(
-            f"=== execução #{execucao_id} | {config.MODELO} | "
+            f"=== execução #{execucao_id} | {modelo_execucao} | "
             f"{args.discos} discos | estratégia {args.estrategia} | "
-            f"prompt {args.prompt_versao} ==="
+            f"prompt {prompt_versao} ==="
         )
 
         prompt_simples = None
@@ -976,13 +1247,43 @@ def main(argv=None):
                 args.discos, contexto, args.prompt_versao
             )
 
+        politica_v7 = None
+        if args.estrategia in MODOS_V7:
+            politica_v7 = criar_politica_v7(
+                conn,
+                args.estrategia,
+                modelo_digest=digest_embedding,
+            )
+
         tentativas = []
         for numero, seed in enumerate(
             config.seeds(args.repeticoes, args.seed_base), start=1
         ):
             print(f"\ntentativa {numero}/{args.repeticoes} | seed {seed}")
             try:
-                if args.estrategia == "blocos":
+                if args.estrategia in MODOS_V7:
+                    tentativa = loop_passos.executar_tentativa_passos(
+                        conn,
+                        execucao_id,
+                        args.discos,
+                        numero,
+                        seed,
+                        politica_v7,
+                        modelo=config.MODELO,
+                        temperatura=config.TEMPERATURA,
+                    )
+                elif args.estrategia == "sorteio":
+                    tentativa = loop_passos.executar_tentativa_passos(
+                        conn,
+                        execucao_id,
+                        args.discos,
+                        numero,
+                        seed,
+                        loop_passos.criar_politica_sorteio(seed),
+                        modelo="sorteio",
+                        temperatura=None,
+                    )
+                elif args.estrategia == "blocos":
                     tentativa = executar_tentativa_blocos(
                         conn,
                         execucao_id,
@@ -1001,7 +1302,7 @@ def main(argv=None):
                         seed,
                         chunks,
                     )
-            except OllamaErro as erro:
+            except (OllamaErro, loop_passos.ErroPolitica) as erro:
                 print(f"\nERRO FATAL: {erro}")
                 tentativas.append(Tentativa(False, False, 0.0, 0))
                 break
@@ -1012,7 +1313,7 @@ def main(argv=None):
             args.discos,
             tentativas,
             repeticoes=args.repeticoes,
-            versao_prompt=args.prompt_versao,
+            versao_prompt=prompt_versao,
         )
         database.salvar_resumo(conn, execucao_id, resumo)
     except mysql.connector.Error as erro:
