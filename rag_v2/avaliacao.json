@@ -1,0 +1,314 @@
+{
+  "total": 7,
+  "antigo_ok": 7,
+  "novo_ok": 7,
+  "variantes_ok": {
+    "completa": 7,
+    "sem_estado": 7,
+    "sem_legais": 7,
+    "so_situacao": 7
+  },
+  "linhas": [
+    {
+      "estado": 0,
+      "ultimo": null,
+      "situacao": "S0",
+      "antigo_esperado": "situacao_inicio.md",
+      "antigo_doc": "situacao_inicio.md",
+      "antigo_score": 0.9031,
+      "antigo_ok": true,
+      "novo_esperado": "R-S0-S2",
+      "novo_doc": "R-S0-S2",
+      "novo_score": 0.8219,
+      "novo_ok": true,
+      "variantes": {
+        "completa": {
+          "doc_id": "R-S0-S2",
+          "documento": "regra_s0_s2_ciclo.md",
+          "score": 0.8219,
+          "consulta": "Situação S0: nenhum disco foi movido.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: nenhum.\nEstado atual: A=[3,2,1] B=[] C=[].\nMovimentos legais: A->B, A->C.\nRegra aplicável à situação S0.",
+          "acertou": true
+        },
+        "sem_estado": {
+          "doc_id": "R-S0-S2",
+          "documento": "regra_s0_s2_ciclo.md",
+          "score": 0.8384,
+          "consulta": "Situação S0: nenhum disco foi movido.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: nenhum.\nMovimentos legais: A->B, A->C.\nRegra aplicável à situação S0.",
+          "acertou": true
+        },
+        "sem_legais": {
+          "doc_id": "R-S0-S2",
+          "documento": "regra_s0_s2_ciclo.md",
+          "score": 0.8121,
+          "consulta": "Situação S0: nenhum disco foi movido.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: nenhum.\nEstado atual: A=[3,2,1] B=[] C=[].\nRegra aplicável à situação S0.",
+          "acertou": true
+        },
+        "so_situacao": {
+          "doc_id": "R-S0-S2",
+          "documento": "regra_s0_s2_ciclo.md",
+          "score": 0.8233,
+          "consulta": "Situação S0: nenhum disco foi movido.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: nenhum.\nRegra aplicável à situação S0.",
+          "acertou": true
+        }
+      }
+    },
+    {
+      "estado": 1,
+      "ultimo": 1,
+      "situacao": "S1",
+      "antigo_esperado": "situacao_disco_1.md",
+      "antigo_doc": "situacao_disco_1.md",
+      "antigo_score": 0.9056,
+      "antigo_ok": true,
+      "novo_esperado": "R-S1",
+      "novo_doc": "R-S1",
+      "novo_score": 0.8365,
+      "novo_ok": true,
+      "variantes": {
+        "completa": {
+          "doc_id": "R-S1",
+          "documento": "regra_s1_disco1_parado.md",
+          "score": 0.8365,
+          "consulta": "Situação S1: o disco 1 foi o último movido.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 1.\nEstado atual: A=[3,2] B=[] C=[1].\nMovimentos legais: A->B, C->A, C->B.\nRegra aplicável à situação S1.",
+          "acertou": true
+        },
+        "sem_estado": {
+          "doc_id": "R-S1",
+          "documento": "regra_s1_disco1_parado.md",
+          "score": 0.8767,
+          "consulta": "Situação S1: o disco 1 foi o último movido.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 1.\nMovimentos legais: A->B, C->A, C->B.\nRegra aplicável à situação S1.",
+          "acertou": true
+        },
+        "sem_legais": {
+          "doc_id": "R-S1",
+          "documento": "regra_s1_disco1_parado.md",
+          "score": 0.8322,
+          "consulta": "Situação S1: o disco 1 foi o último movido.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 1.\nEstado atual: A=[3,2] B=[] C=[1].\nRegra aplicável à situação S1.",
+          "acertou": true
+        },
+        "so_situacao": {
+          "doc_id": "R-S1",
+          "documento": "regra_s1_disco1_parado.md",
+          "score": 0.8771,
+          "consulta": "Situação S1: o disco 1 foi o último movido.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 1.\nRegra aplicável à situação S1.",
+          "acertou": true
+        }
+      }
+    },
+    {
+      "estado": 2,
+      "ultimo": 2,
+      "situacao": "S2",
+      "antigo_esperado": "situacao_outro_disco.md",
+      "antigo_doc": "situacao_outro_disco.md",
+      "antigo_score": 0.9352,
+      "antigo_ok": true,
+      "novo_esperado": "R-S0-S2",
+      "novo_doc": "R-S0-S2",
+      "novo_score": 0.8522,
+      "novo_ok": true,
+      "variantes": {
+        "completa": {
+          "doc_id": "R-S0-S2",
+          "documento": "regra_s0_s2_ciclo.md",
+          "score": 0.8522,
+          "consulta": "Situação S2: um disco maior que 1 foi o último movido; o último foi o disco 2.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 2.\nEstado atual: A=[3] B=[2] C=[1].\nMovimentos legais: B->A, C->A, C->B.\nRegra aplicável à situação S2.",
+          "acertou": true
+        },
+        "sem_estado": {
+          "doc_id": "R-S0-S2",
+          "documento": "regra_s0_s2_ciclo.md",
+          "score": 0.8464,
+          "consulta": "Situação S2: um disco maior que 1 foi o último movido; o último foi o disco 2.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 2.\nMovimentos legais: B->A, C->A, C->B.\nRegra aplicável à situação S2.",
+          "acertou": true
+        },
+        "sem_legais": {
+          "doc_id": "R-S0-S2",
+          "documento": "regra_s0_s2_ciclo.md",
+          "score": 0.8509,
+          "consulta": "Situação S2: um disco maior que 1 foi o último movido; o último foi o disco 2.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 2.\nEstado atual: A=[3] B=[2] C=[1].\nRegra aplicável à situação S2.",
+          "acertou": true
+        },
+        "so_situacao": {
+          "doc_id": "R-S0-S2",
+          "documento": "regra_s0_s2_ciclo.md",
+          "score": 0.8378,
+          "consulta": "Situação S2: um disco maior que 1 foi o último movido; o último foi o disco 2.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 2.\nRegra aplicável à situação S2.",
+          "acertou": true
+        }
+      }
+    },
+    {
+      "estado": 3,
+      "ultimo": 1,
+      "situacao": "S1",
+      "antigo_esperado": "situacao_disco_1.md",
+      "antigo_doc": "situacao_disco_1.md",
+      "antigo_score": 0.8916,
+      "antigo_ok": true,
+      "novo_esperado": "R-S1",
+      "novo_doc": "R-S1",
+      "novo_score": 0.8191,
+      "novo_ok": true,
+      "variantes": {
+        "completa": {
+          "doc_id": "R-S1",
+          "documento": "regra_s1_disco1_parado.md",
+          "score": 0.8191,
+          "consulta": "Situação S1: o disco 1 foi o último movido.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 1.\nEstado atual: A=[3] B=[2,1] C=[].\nMovimentos legais: A->C, B->A, B->C.\nRegra aplicável à situação S1.",
+          "acertou": true
+        },
+        "sem_estado": {
+          "doc_id": "R-S1",
+          "documento": "regra_s1_disco1_parado.md",
+          "score": 0.8772,
+          "consulta": "Situação S1: o disco 1 foi o último movido.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 1.\nMovimentos legais: A->C, B->A, B->C.\nRegra aplicável à situação S1.",
+          "acertou": true
+        },
+        "sem_legais": {
+          "doc_id": "R-S1",
+          "documento": "regra_s1_disco1_parado.md",
+          "score": 0.8133,
+          "consulta": "Situação S1: o disco 1 foi o último movido.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 1.\nEstado atual: A=[3] B=[2,1] C=[].\nRegra aplicável à situação S1.",
+          "acertou": true
+        },
+        "so_situacao": {
+          "doc_id": "R-S1",
+          "documento": "regra_s1_disco1_parado.md",
+          "score": 0.8771,
+          "consulta": "Situação S1: o disco 1 foi o último movido.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 1.\nRegra aplicável à situação S1.",
+          "acertou": true
+        }
+      }
+    },
+    {
+      "estado": 4,
+      "ultimo": 3,
+      "situacao": "S2",
+      "antigo_esperado": "situacao_outro_disco.md",
+      "antigo_doc": "situacao_outro_disco.md",
+      "antigo_score": 0.9047,
+      "antigo_ok": true,
+      "novo_esperado": "R-S0-S2",
+      "novo_doc": "R-S0-S2",
+      "novo_score": 0.8309,
+      "novo_ok": true,
+      "variantes": {
+        "completa": {
+          "doc_id": "R-S0-S2",
+          "documento": "regra_s0_s2_ciclo.md",
+          "score": 0.8309,
+          "consulta": "Situação S2: um disco maior que 1 foi o último movido; o último foi o disco 3.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 3.\nEstado atual: A=[] B=[2,1] C=[3].\nMovimentos legais: B->A, B->C, C->A.\nRegra aplicável à situação S2.",
+          "acertou": true
+        },
+        "sem_estado": {
+          "doc_id": "R-S0-S2",
+          "documento": "regra_s0_s2_ciclo.md",
+          "score": 0.8466,
+          "consulta": "Situação S2: um disco maior que 1 foi o último movido; o último foi o disco 3.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 3.\nMovimentos legais: B->A, B->C, C->A.\nRegra aplicável à situação S2.",
+          "acertou": true
+        },
+        "sem_legais": {
+          "doc_id": "R-S0-S2",
+          "documento": "regra_s0_s2_ciclo.md",
+          "score": 0.82,
+          "consulta": "Situação S2: um disco maior que 1 foi o último movido; o último foi o disco 3.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 3.\nEstado atual: A=[] B=[2,1] C=[3].\nRegra aplicável à situação S2.",
+          "acertou": true
+        },
+        "so_situacao": {
+          "doc_id": "R-S0-S2",
+          "documento": "regra_s0_s2_ciclo.md",
+          "score": 0.8365,
+          "consulta": "Situação S2: um disco maior que 1 foi o último movido; o último foi o disco 3.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 3.\nRegra aplicável à situação S2.",
+          "acertou": true
+        }
+      }
+    },
+    {
+      "estado": 5,
+      "ultimo": 1,
+      "situacao": "S1",
+      "antigo_esperado": "situacao_disco_1.md",
+      "antigo_doc": "situacao_disco_1.md",
+      "antigo_score": 0.923,
+      "antigo_ok": true,
+      "novo_esperado": "R-S1",
+      "novo_doc": "R-S1",
+      "novo_score": 0.8569,
+      "novo_ok": true,
+      "variantes": {
+        "completa": {
+          "doc_id": "R-S1",
+          "documento": "regra_s1_disco1_parado.md",
+          "score": 0.8569,
+          "consulta": "Situação S1: o disco 1 foi o último movido.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 1.\nEstado atual: A=[1] B=[2] C=[3].\nMovimentos legais: A->B, A->C, B->C.\nRegra aplicável à situação S1.",
+          "acertou": true
+        },
+        "sem_estado": {
+          "doc_id": "R-S1",
+          "documento": "regra_s1_disco1_parado.md",
+          "score": 0.8762,
+          "consulta": "Situação S1: o disco 1 foi o último movido.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 1.\nMovimentos legais: A->B, A->C, B->C.\nRegra aplicável à situação S1.",
+          "acertou": true
+        },
+        "sem_legais": {
+          "doc_id": "R-S1",
+          "documento": "regra_s1_disco1_parado.md",
+          "score": 0.8615,
+          "consulta": "Situação S1: o disco 1 foi o último movido.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 1.\nEstado atual: A=[1] B=[2] C=[3].\nRegra aplicável à situação S1.",
+          "acertou": true
+        },
+        "so_situacao": {
+          "doc_id": "R-S1",
+          "documento": "regra_s1_disco1_parado.md",
+          "score": 0.8771,
+          "consulta": "Situação S1: o disco 1 foi o último movido.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 1.\nRegra aplicável à situação S1.",
+          "acertou": true
+        }
+      }
+    },
+    {
+      "estado": 6,
+      "ultimo": 2,
+      "situacao": "S2",
+      "antigo_esperado": "situacao_outro_disco.md",
+      "antigo_doc": "situacao_outro_disco.md",
+      "antigo_score": 0.9073,
+      "antigo_ok": true,
+      "novo_esperado": "R-S0-S2",
+      "novo_doc": "R-S0-S2",
+      "novo_score": 0.8301,
+      "novo_ok": true,
+      "variantes": {
+        "completa": {
+          "doc_id": "R-S0-S2",
+          "documento": "regra_s0_s2_ciclo.md",
+          "score": 0.8301,
+          "consulta": "Situação S2: um disco maior que 1 foi o último movido; o último foi o disco 2.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 2.\nEstado atual: A=[1] B=[] C=[3,2].\nMovimentos legais: A->B, A->C, C->B.\nRegra aplicável à situação S2.",
+          "acertou": true
+        },
+        "sem_estado": {
+          "doc_id": "R-S0-S2",
+          "documento": "regra_s0_s2_ciclo.md",
+          "score": 0.8461,
+          "consulta": "Situação S2: um disco maior que 1 foi o último movido; o último foi o disco 2.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 2.\nMovimentos legais: A->B, A->C, C->B.\nRegra aplicável à situação S2.",
+          "acertou": true
+        },
+        "sem_legais": {
+          "doc_id": "R-S0-S2",
+          "documento": "regra_s0_s2_ciclo.md",
+          "score": 0.8224,
+          "consulta": "Situação S2: um disco maior que 1 foi o último movido; o último foi o disco 2.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 2.\nEstado atual: A=[1] B=[] C=[3,2].\nRegra aplicável à situação S2.",
+          "acertou": true
+        },
+        "so_situacao": {
+          "doc_id": "R-S0-S2",
+          "documento": "regra_s0_s2_ciclo.md",
+          "score": 0.8378,
+          "consulta": "Situação S2: um disco maior que 1 foi o último movido; o último foi o disco 2.\nTotal de discos: 3 (total ímpar).\nÚltimo disco movido: disco 2.\nRegra aplicável à situação S2.",
+          "acertou": true
+        }
+      }
+    }
+  ]
+}
