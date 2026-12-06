@@ -18,3 +18,60 @@ jogada.
   ITT, Wilson, McNemar exato pareado.
 - Jogo de terminal com modos: cópia, RAG, sem RAG, solver.
 
+## 3. Resultados medidos
+
+### 3.1 Medição principal (3B, n=30)
+
+| Condição | 3 discos | 4 discos |
+|---|---:|---:|
+| `rag-passo` (regra por passo) | 0/30 | 0/30 |
+| `sem-contexto` | 0/30 | 0/30 |
+| `irrelevante` | 0/30 | 0/30 |
+| `sorteio` | 3/30 | 0/30 |
+
+McNemar `rag-passo` vs controles: b=0, c=0, p=1,0. Nenhum ganho do RAG.
+
+### 3.2 Recuperação
+
+- Corpus antigo: 252/252 top-1 (todos os estados de 3 e 4 discos).
+- Corpus v2: 7/7 nos 7 estados; variantes sem estado/legais também 7/7.
+- Corpus v3 (documento por estado): 7/7 com filtro de estado; 5/7 só com
+  embedding — o filtro é que garante.
+
+Leitura: a recuperação nunca foi o gargalo. O cabeçalho da situação decide a
+busca; é seleção por situação, não descoberta semântica.
+
+### 3.3 Ablações de prompt (3B, 70 por braço)
+
+| Braço | Acertos | S1/S3/S5 |
+|---|---:|---|
+| P (base) | 17/70 | 0/0/0 |
+| A (topo explícito) | 27/70 | 0/0/0 |
+| B (disco anotado) | 9/70 | 0/0/0 |
+| C (trecho antigo) | 33/70 | 0/0/9 |
+| D (trecho afirmativo) | 12/70 | 0/0/1 |
+| G (moldura imperativa) | 21/70 | 0/0/1 |
+| E (saída rotulada) | 24/70 | 0/0/1 |
+| F (few-shot 2 discos) | 26/70 | 0/0/0 |
+| BC (anotado + antigo) | 41/70 | 1/7/10 |
+| BD (anotado + novo) | 28/70 | 1/2/0 |
+| D_irr (irrelevante) | 25/70 | 0/0/0 |
+
+Nenhum braço chega a 90%; S1 continua o ponto cego.
+
+### 3.4 7B
+
+- Instalado (4,7 GB) em CPU, 7,7 GB de RAM, sem GPU. Primeira resposta ~60 s.
+- Experimento B (7 estados × 3 seeds): regras v2 7/21; exemplos 7/21;
+  exemplos + contraste 5/21; recuperação 21/21.
+- Sem RAG, 3 discos: resolveu 1 vez em 7 movimentos.
+- Sem RAG, **4 discos: 7 movimentos e torre incompleta** — recitou a sequência
+  de 3 discos. Evidência forte de memória, não raciocínio.
+
+### 3.5 Modos que completam
+
+- **RAG v3** (documento por estado, resposta resolvida): 7/7 na recuperação;
+  jogo 1/1 em 7 movimentos. Mede cópia.
+- **Solver determinístico** (Python decide): 1/1 em 7 movimentos. Não é RAG.
+- **Cópia da solução** (demo): 5/5 em 7 movimentos. Também cópia.
+
