@@ -42,3 +42,7 @@ temperature and how many attempts; the board is drawn at every move, with the
 reason when a move is rejected.
 
 If the command is not found, run `python hanoiplay.py` from the project folder.
+
+Option 2 (`RAG de solucao`) retrieves a ready-made answer from `demo/` and
+always solves 3 discs. That is a lookup demo, not the experiment: the measured
+result (0/30 with the rule corpus) is in [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
