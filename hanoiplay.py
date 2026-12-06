@@ -762,7 +762,10 @@ def rodar(modo, temperatura, tentativas, seed_base=7000):
 def main(argv=None):
     global DISCOS
     parser = argparse.ArgumentParser(description="Torre de Hanói com o qwen.")
-    parser.add_argument("--modo", choices=("rag", "demo", "regras", "sem", "python"))
+    parser.add_argument(
+        "--modo",
+        choices=("rag", "prompt", "demo", "regras", "sem", "python", "solver"),
+    )
     parser.add_argument("--discos", type=int, choices=(3, 4), default=None)
     parser.add_argument("--temperatura", type=float, default=None)
     parser.add_argument("--repeticoes", type=int, default=None)
