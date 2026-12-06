@@ -109,3 +109,22 @@ Nenhum braço chega a 90%; S1 continua o ponto cego.
 - Repos: hanoi-eval até `e4512a5`; estoque-ia até `3784475`. Correções recentes
   (hash, corpus, solver, v3) estão locais, sem commit.
 
+## 7. Lições para o LinkedIn
+
+1. **RAG entrega conhecimento, não execução.** Recuperação 100% e decisão 0%
+   no mesmo experimento.
+2. **Medir recuperação e decisão separadamente** evita a conclusão errada de
+   que “o RAG funciona” porque o trecho certo chegou.
+3. **Controles importam:** contexto irrelevante e sorteio mostraram que o ganho
+   não vinha do conhecimento.
+4. **Modelo pequeno copia, não aplica.** A solução pronta no corpus acerta; a
+   regra abstrata não.
+5. **Memória ≠ raciocínio.** 3 discos “de cabeça” e 4 discos com 7 movimentos
+   entregam a diferença.
+6. **Resultado negativo com pré-registro vale mais que demo de 100%.** 0/30
+   com McNemar p=1 é evidência; 5/5 copiando não é.
+7. **Engenharia de RAG é engenharia de dados:** hash, versão, metadata,
+   chunking, contexto enxuto, validador.
+8. **Rotule a cópia.** RAG v2 (regra), v3 (resposta resolvida) e solver medem
+   coisas diferentes.
+
