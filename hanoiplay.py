@@ -174,7 +174,7 @@ def _chave(estado):
     return tuple((pino, tuple(estado[pino])) for pino in validator.PINOS)
 
 
-def jogar_python(temperatura, tentativas, seed_base=8400):
+def jogar_python(temperatura, tentativas, seed_base=7000):
     """Loop com estado + movimentos legais: o modelo escolhe, o Python valida."""
     acertos = 0
     for numero in range(1, tentativas + 1):
@@ -298,8 +298,9 @@ def escolher_rag():
     print("    1) RAG com solução")
     print("    2) RAG de regras")
     print("    3) sem RAG")
+    print("    4) lógica Python (estado + legais)")
     escolha = perguntar("escolha", "1")
-    return {"2": "regras", "3": "sem"}.get(escolha, "demo")
+    return {"2": "regras", "3": "sem", "4": "python"}.get(escolha, "demo")
 
 
 def escolher_temperatura():
@@ -323,7 +324,7 @@ def escolher_tentativas():
         print("  use um número de 1 a 5")
 
 
-def rodar(modo, temperatura, tentativas, seed_base=8400):
+def rodar(modo, temperatura, tentativas, seed_base=7000):
     if modo == "python":
         return jogar_python(temperatura, tentativas, seed_base)
 
@@ -361,7 +362,7 @@ def main(argv=None):
     parser.add_argument("--modo", choices=("rag", "demo", "regras", "sem", "python"))
     parser.add_argument("--temperatura", type=float, default=None)
     parser.add_argument("--repeticoes", type=int, default=None)
-    parser.add_argument("--seed-base", type=int, default=8400)
+    parser.add_argument("--seed-base", type=int, default=7000)
     args = parser.parse_args(argv)
 
     try:
