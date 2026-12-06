@@ -6,20 +6,6 @@ estado entre jogadas ajuda um modelo de 3B a resolver o problema?
 
 Sem LangChain, agentes, API ou interface. Só Python, Ollama e MySQL.
 
-## Estratégias
-
-| Estratégia | Chamadas | O que o modelo recebe |
-|---|---|---|
-| `baseline` | 1 | só o enunciado |
-| `rag` | 1 | enunciado + trechos de `knowledge/` |
-| `blocos` | 1 por jogada | estado + objetivo do bloco |
-| `rag-passo` | 1 por jogada | estado + trecho da situação |
-| `sorteio` | nenhuma | movimento legal ao acaso (controle) |
-
-O validador ([validator.py](validator.py)) simula cada movimento e só marca
-`resolveu` quando a torre inteira está em C. O modelo nunca é acreditado pela
-própria resposta.
-
 ## Resultado da medição (2026-12-05) — negativo
 
 Protocolo congelado antes: temperatura 0,5, seeds 5000–5029, n=30, corpus
