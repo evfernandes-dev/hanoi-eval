@@ -6,46 +6,6 @@ estado entre jogadas ajuda um modelo de 3B a resolver o problema?
 
 Sem LangChain, agentes, API ou interface. Só Python, Ollama e MySQL.
 
-## Como rodar
-
-Pré-requisitos: Python 3.10+, Ollama com `qwen2.5:3b` e `nomic-embed-text`,
-MySQL 8.
-
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-Crie o banco `hanoi` e copie `.env.example` para `.env` (usuário e senha).
-
-```bash
-python hanoi_eval.py --estrategia baseline --discos 3 --repeticoes 10
-python hanoi_eval.py --estrategia rag      --discos 3 --repeticoes 10
-python hanoi_eval.py --estrategia blocos   --discos 3 --repeticoes 10
-python hanoi_eval.py --estrategia sorteio  --discos 3 --repeticoes 10
-```
-
-`rag-passo` busca o trecho da situação a cada jogada (prompt `v7`). Os
-controles usam o mesmo prompt: `sem-contexto` (sem trecho) e `irrelevante`
-(texto fixo). Para medir como no protocolo: `--repeticoes 30 --seed-base 5000`.
-
-```bash
-python analise.py --execucoes 97,99,101,95 --discos 3 --n 30
-python show_execucao.py 97
-python relatorio.py            # gera relatorio.html e os gráficos
-python -m unittest discover -s tests -t .
-```
-
-A temperatura e o modelo podem ser trocados na linha de comando:
-
-```bash
-python hanoi_eval.py --estrategia blocos --prompt-versao v6 --discos 3 \
-  --repeticoes 10 --temperatura 0.0
-python hanoi_eval.py --estrategia blocos --prompt-versao v6 --discos 3 \
-  --repeticoes 10 --modelo llama3.2:1b
-```
-
 ## Estratégias
 
 | Estratégia | Chamadas | O que o modelo recebe |
