@@ -241,3 +241,16 @@ decidir”, o v3 não é puro; o v2 era, e falhou.
 9. **Solver determinístico:** 100%, mas o Python decide.
 10. **RAG v3 por estado:** 100% na cópia, não na aplicação.
 
+## 15. Anexo G — Repositórios e commits
+
+**hanoi-eval:** último commit `e4512a5` (“opcao de 3 ou 4 discos no jogo”).
+Commits anteriores: `1e64fff` (7B), `f727af9` (resultado v9), `ed09d4f`
+(jogo v2), `e70216d` (experimento B), `95dd0dd` (corpus B), `bce4795`
+(avaliação v2), `f4489e4` (rag v2), `1c90e3d` (corpus v2).
+
+**estoque-ia:** `3784475` (README 7B), `e4ae598` (modelo 7B).
+
+**Local, sem commit:** `rag_v2.py` (hash), `rag_v2/corpus/regra_s0_s2_ciclo.md`,
+`hanoiplay.py` (solver, v3, validações), `diagnostico_v2.py`, `rag_v3.py`,
+`rag_v3/`, `tests/test_rag_v2_hash.py`, `experimento_v3.py`, auditorias.
+
