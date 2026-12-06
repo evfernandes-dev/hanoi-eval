@@ -254,3 +254,12 @@ Commits anteriores: `1e64fff` (7B), `f727af9` (resultado v9), `ed09d4f`
 `hanoiplay.py` (solver, v3, validações), `diagnostico_v2.py`, `rag_v3.py`,
 `rag_v3/`, `tests/test_rag_v2_hash.py`, `experimento_v3.py`, auditorias.
 
+## 16. Anexo H — Próximos passos
+
+1. Commitar e subir as correções locais.
+2. Rodar o v3 em 7 estados × 3 seeds (21 chamadas) e reportar a taxa.
+3. Decidir o menu: v3 (cópia) como opção 2 e solver como opção 4; manter o v2
+   documentado como o braço de regra que falhou.
+4. Se quiser 4 discos no v3, criar o corpus por estado de 4 discos.
+5. Atualizar o README com o resultado negativo e a distinção v2/v3/solver.
+
