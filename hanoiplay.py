@@ -6,6 +6,7 @@ tabuleiro mudando a cada jogada.
 Uso: hanoiplay  (ou python hanoiplay.py)
 """
 
+import argparse
 import io
 import re
 import sys
@@ -159,6 +160,130 @@ def jogar_uma(texto, temperatura, rotulo, contexto, numero):
     return False, len(movimentos), "torre_incompleta"
 
 
+PROMPT_PASSO = (
+    "Você está resolvendo a Torre de Hanói com {discos} discos. "
+    "Estado atual (listas da base para o topo): {estado}.\n"
+    "Movimentos legais neste estado: {legais}.\n"
+    "{rejeicao}"
+    "Escolha exatamente um movimento da lista. "
+    "Responda apenas com ORIGEM->DESTINO, sem explicações."
+)
+
+
+def _chave(estado):
+    return tuple((pino, tuple(estado[pino])) for pino in validator.PINOS)
+
+
+def jogar_python(temperatura, tentativas, seed_base=8400):
+    """Loop com estado + movimentos legais: o modelo escolhe, o Python valida."""
+    acertos = 0
+    for numero in range(1, tentativas + 1):
+        estado = validator.estado_inicial(DISCOS)
+        visitados = {_chave(estado)}
+        historico = []
+        recusas = 0
+        rejeicao = ""
+        rotulo = f"LÓGICA PYTHON · T={temperatura:g} · tentativa {numero}"
+        desenhar(
+            rotulo,
+            "estado + movimentos legais",
+            estado,
+            "consultando o modelo...",
+            [],
+        )
+        venceu = False
+        movimentos_feitos = 0
+        for passo in range(1, 2 * (2**DISCOS - 1) + 1):
+            legais = validator.movimentos_legais(estado)
+            prompt = hanoi_eval._montar_prompt_bloco_v6(
+                DISCOS,
+                estado,
+                1,
+                1,
+                DISCOS,
+                "A",
+                "C",
+                "B",
+                movimentos_feitos,
+                legais,
+                movimentos_feitos,
+                rejeicao or None,
+            )
+            texto = hanoi_eval.chamar_ollama(
+                prompt,
+                temperatura=temperatura,
+                seed=seed_base + numero - 1,
+            )
+            movimentos = [
+                (origem, destino)
+                for origem, destino in validator.extrair_movimentos(texto)
+                if origem != destino
+            ]
+            escolha = movimentos[0] if len(movimentos) == 1 else None
+            if escolha not in legais:
+                recusas += 1
+                rejeicao = "escolha um movimento da lista legal"
+                if recusas >= 3:
+                    desenhar(
+                        rotulo,
+                        "estado + movimentos legais",
+                        estado,
+                        "\033[31mtrês escolhas fora da lista; tentativa encerrada\033[0m",
+                        historico,
+                    )
+                    time.sleep(1.0)
+                    break
+                continue
+            aplicacao = validator.aplicar_movimento(estado, *escolha)
+            nova = _chave(aplicacao.estado)
+            if nova in visitados:
+                recusas += 1
+                rejeicao = (
+                    f"o movimento {escolha[0]}->{escolha[1]} "
+                    "retorna a um estado já visitado"
+                )
+                if recusas >= 3:
+                    desenhar(
+                        rotulo,
+                        "estado + movimentos legais",
+                        estado,
+                        "\033[31mtrês escolhas em ciclo; tentativa encerrada\033[0m",
+                        historico,
+                    )
+                    time.sleep(1.0)
+                    break
+                continue
+            estado = aplicacao.estado
+            visitados.add(nova)
+            recusas = 0
+            rejeicao = ""
+            movimentos_feitos += 1
+            origem, destino = escolha
+            historico.append(f"lance {passo}: {origem}->{destino}  ok")
+            desenhar(
+                rotulo,
+                "estado + movimentos legais",
+                estado,
+                f"\033[32mlance {passo}: {origem}->{destino}\033[0m",
+                historico,
+            )
+            time.sleep(0.45)
+            if estado["C"] == list(range(DISCOS, 0, -1)):
+                venceu = True
+                break
+        if venceu:
+            desenhar(
+                rotulo,
+                "estado + movimentos legais",
+                estado,
+                f"\033[32mresolveu em {passo} movimentos\033[0m",
+                historico,
+            )
+        acertos += int(venceu)
+        time.sleep(0.8)
+    return acertos
+
+
 def perguntar(texto, padrao):
     try:
         resposta = input(f"  {texto} [{padrao}]: ").strip()
@@ -198,46 +323,27 @@ def escolher_tentativas():
         print("  use um número de 1 a 5")
 
 
-def main():
-    try:
-        sys.stdout.reconfigure(encoding="utf-8")
-    except Exception:
-        pass
-    limpar()
-    print()
-    print("  \033[1mHANÓI\033[0m · você escolhe, o qwen joga")
-    modo = escolher_rag()
-    temperatura = escolher_temperatura()
-    tentativas = escolher_tentativas()
+def rodar(modo, temperatura, tentativas, seed_base=8400):
+    if modo == "python":
+        return jogar_python(temperatura, tentativas, seed_base)
 
-    if modo != "sem":
+    if modo in ("regras", "demo"):
         pasta = PASTA_DEMO if modo == "demo" else config.PASTA_CONHECIMENTO
-        try:
-            contexto, _ = preparar_contexto(DISCOS, pasta)
-        except Exception as erro:  # noqa: BLE001 - aviso curto no jogo
-            print(f"\n  não deu para preparar o RAG: {erro}")
-            return 1
+        contexto, _ = preparar_contexto(DISCOS, pasta)
         prompt = hanoi_eval.montar_prompt_rag(DISCOS, contexto, "v5b")
         if modo == "demo":
-            rotulo = "DEMO · solução"
-            contexto_txt = "solução"
+            rotulo, contexto_txt = "DEMO · solução", "solução"
         else:
-            rotulo = "RAG · regras"
-            contexto_txt = "3 trechos"
+            rotulo, contexto_txt = "RAG · regras", "3 trechos"
     else:
         prompt = hanoi_eval.montar_prompt_base(DISCOS, "v5b")
-        rotulo = "SEM RAG"
-        contexto_txt = "nenhum"
+        rotulo, contexto_txt = "SEM RAG", "nenhum"
 
     acertos = 0
     for numero in range(1, tentativas + 1):
-        try:
-            texto = hanoi_eval.chamar_ollama(
-                prompt, temperatura=temperatura, seed=8400 + numero
-            )
-        except hanoi_eval.OllamaErro as erro:
-            print(f"\n  falha no Ollama: {erro}")
-            return 1
+        texto = hanoi_eval.chamar_ollama(
+            prompt, temperatura=temperatura, seed=seed_base + numero
+        )
         venceu, _, _ = jogar_uma(texto, temperatura, rotulo, contexto_txt, numero)
         acertos += int(venceu)
         time.sleep(0.8)
@@ -247,6 +353,45 @@ def main():
             "  \033[90mdemo: solução pronta no corpus; mede cópia, "
             "não raciocínio.\033[0m"
         )
+    return acertos
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Torre de Hanói com o qwen.")
+    parser.add_argument("--modo", choices=("rag", "demo", "regras", "sem", "python"))
+    parser.add_argument("--temperatura", type=float, default=None)
+    parser.add_argument("--repeticoes", type=int, default=None)
+    parser.add_argument("--seed-base", type=int, default=8400)
+    args = parser.parse_args(argv)
+
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
+
+    if args.modo:
+        modo = {"rag": "regras", "prompt": "sem"}.get(args.modo, args.modo)
+        temperatura = 0.5 if args.temperatura is None else args.temperatura
+        tentativas = 1 if not args.repeticoes else args.repeticoes
+        try:
+            acertos = rodar(modo, temperatura, tentativas, args.seed_base)
+        except Exception as erro:  # noqa: BLE001 - aviso curto no CLI
+            print(f"  erro: {erro}")
+            return 1
+        print(f"\n  fim: {acertos}/{tentativas}")
+        return 0
+
+    limpar()
+    print()
+    print("  \033[1mHANÓI\033[0m · você escolhe, o qwen joga")
+    modo = escolher_rag()
+    temperatura = escolher_temperatura()
+    tentativas = escolher_tentativas()
+    try:
+        acertos = rodar(modo, temperatura, tentativas)
+    except Exception as erro:  # noqa: BLE001 - aviso curto no jogo
+        print(f"\n  não deu para rodar: {erro}")
+        return 1
     try:
         input(f"\n  fim: {acertos}/{tentativas} · Enter para jogar de novo ")
     except EOFError:
