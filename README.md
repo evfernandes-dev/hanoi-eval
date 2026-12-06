@@ -6,14 +6,6 @@ estado entre jogadas ajuda um modelo de 3B a resolver o problema?
 
 Sem LangChain, agentes, API ou interface. Só Python, Ollama e MySQL.
 
-## Limitações
-
-- Um modelo de 3B, uma tarefa; 4 discos é o teste honesto, 3 discos é fácil.
-- n=30 dá IC largo: 0/30 ainda admite até ~11% no limite superior.
-- Sem controle positivo com modelo maior.
-- O corpus entrega a regra que resolve; o teste não isola raciocínio.
-- `--corpus` existe só para o `rag` legado; as condições v7 usam `knowledge/`.
-
 ## Arquivos
 
 ```
