@@ -1,4 +1,6 @@
-# Regras da Torre de Hanói
+# Regras gerais da Torre de Hanói
+
+Este corpus contém apenas regras gerais. Não há sequência pronta, gabarito nem plano concreto para um número fixo de discos. A decisão de cada movimento vem do trecho da situação atual, não deste documento.
 
 ## Objetivo
 
