@@ -104,3 +104,27 @@ movimentos de 3 discos e parou. É memória da sequência, não raciocínio.
 Não há evidência controlada de que o corpus v2 melhore a decisão. O braço A do
 experimento B (7B, 21 chamadas) ficou em 33%, com S1/S3/S5 zerados.
 
+## 6. Defeitos priorizados
+
+**P0**
+
+1. Busca sem filtro de hash: risco de recuperar trecho antigo.
+2. Nenhum ganho controlado do v2 sobre o v1; 7B em 7/21.
+3. S1/S3/S5 continuam 0: a regra “disco 1 parado” não é aplicada.
+
+**P1**
+
+4. Seleção por situação depende de metadata calculada pelo Python; chamar de
+   “RAG semântico” é impreciso.
+5. `R-S0-S2`/`C-PAR` com dois ciclos confunde o 3B/7B em 3 discos.
+6. A lista legal no fim não impede movimento ilegal.
+7. Rejeição genérica, sem o movimento recusado, e seed fixa.
+8. Sem corpus de 4 discos; opções 1/2 bloqueadas.
+
+**P2**
+
+9. Documentos gerais quase não usados.
+10. Sem hash da versão do corpus registrado por partida.
+11. Busca em Python sobre todas as linhas: ok em escala pequena, mas não escala.
+12. Timeout do 7B em CPU sob concorrência.
+
