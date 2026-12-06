@@ -1,0 +1,6346 @@
+{
+  "meta": {
+    "modelo": "qwen2.5:3b",
+    "temperatura": 0.5,
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "inicio": "2026-12-06T05:01:02"
+  },
+  "bracos": {
+    "P": {
+      "acertos": 17,
+      "total": 70,
+      "por_estado": [
+        9,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "respostas": [
+        {
+          "estado": 0,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 0,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 1,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 2,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 3,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 4,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 5,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 6,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 7,
+          "referencia": "A->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 8,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 9,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 10,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 1,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 2,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 3,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 4,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 5,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 6,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 7,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 8,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 9,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 10,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 1,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 2,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 3,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 4,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 5,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 6,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 7,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 8,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 9,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 10,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 1,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 2,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 3,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 4,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 5,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 6,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 7,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 8,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 9,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 10,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "C->B.",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "C->B.",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        }
+      ]
+    },
+    "A": {
+      "acertos": 27,
+      "total": 70,
+      "por_estado": [
+        7,
+        0,
+        10,
+        0,
+        0,
+        0,
+        10
+      ],
+      "respostas": [
+        {
+          "estado": 0,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 0,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 0,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 0,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 1,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 2,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 3,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 4,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 5,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 6,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 7,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 8,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 9,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 10,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 1,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 2,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 3,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 4,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 5,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 6,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 7,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 8,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 9,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 10,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 1,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 2,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 3,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 4,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 5,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 6,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 7,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 8,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 9,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 10,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 1,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 2,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 3,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 4,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 5,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 6,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 7,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 8,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 9,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 10,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        }
+      ]
+    },
+    "B": {
+      "acertos": 9,
+      "total": 70,
+      "por_estado": [
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "respostas": [
+        {
+          "estado": 0,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 0,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 0,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 0,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 1,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 2,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 3,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 4,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 5,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 6,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 7,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 8,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 9,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 10,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 1,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 2,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 3,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 4,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 5,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 6,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 7,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 8,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 9,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 10,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "B->A\nB->C",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "B->A\nB->C",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 1,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 2,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 3,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 4,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 5,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 6,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 7,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 8,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 9,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 10,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 1,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 2,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 3,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 4,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 5,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 6,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 7,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 8,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 9,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 10,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        }
+      ]
+    },
+    "C": {
+      "acertos": 33,
+      "total": 70,
+      "por_estado": [
+        8,
+        0,
+        9,
+        0,
+        0,
+        9,
+        7
+      ],
+      "respostas": [
+        {
+          "estado": 0,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "1->C",
+          "jogada": null,
+          "acertou": false
+        },
+        {
+          "estado": 0,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "1->C",
+          "jogada": null,
+          "acertou": false
+        },
+        {
+          "estado": 0,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 1,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 2,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 3,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 4,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 5,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 6,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 7,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 8,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 9,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 10,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 1,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 2,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 3,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 4,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 5,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 6,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 7,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 8,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 9,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 10,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "2->C",
+          "jogada": null,
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 1,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 2,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 3,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 4,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 5,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 6,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 7,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 8,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 9,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 10,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 1,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 2,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 3,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 4,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 5,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 6,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 7,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 8,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 9,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 10,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        }
+      ]
+    },
+    "D": {
+      "acertos": 12,
+      "total": 70,
+      "por_estado": [
+        10,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "respostas": [
+        {
+          "estado": 0,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "A->C.",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 1,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 2,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 3,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 4,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 5,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 6,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 7,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 8,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 9,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 10,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 1,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 2,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 3,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 4,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 5,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 6,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 7,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 8,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 9,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 10,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 1,
+          "referencia": "B->A",
+          "resposta": "C->A.",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 2,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 3,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 4,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 5,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 6,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 7,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 8,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 9,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 10,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 1,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 2,
+          "referencia": "B->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 3,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 4,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 5,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 6,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 7,
+          "referencia": "B->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 8,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 9,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 10,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        }
+      ]
+    },
+    "G": {
+      "acertos": 21,
+      "total": 70,
+      "por_estado": [
+        10,
+        0,
+        9,
+        0,
+        0,
+        1,
+        1
+      ],
+      "respostas": [
+        {
+          "estado": 0,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 1,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 2,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 3,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 4,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 5,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 6,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 7,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 8,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 9,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 10,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 1,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 2,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 3,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 4,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 5,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 6,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 7,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 8,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 9,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 10,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 1,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 2,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 3,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 4,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 5,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 6,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 7,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 8,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 9,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 10,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 1,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 2,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 3,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 4,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 5,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 6,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 7,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 8,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 9,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 10,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        }
+      ]
+    },
+    "E": {
+      "acertos": 24,
+      "total": 70,
+      "por_estado": [
+        8,
+        6,
+        5,
+        2,
+        0,
+        0,
+        3
+      ],
+      "respostas": [
+        {
+          "estado": 0,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: A->B\nDISCO_MOVIDO: 1\nJOGADA: A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 0,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Não atende a regra da Torre de Hanói\nDISCO_MOVIDO: 3\nJOGADA: A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Nenhuma regra específica foi aplicada neste estado\nDISCO_MOVIDO: 3\nJOGADA: A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Não atende às regras da Torre de Hanói (movimento só de 1 disco permitido de A para B ou C em cada jogada).\nDISCO_MOVIDO: 3\nJOGADA: A->C.",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: A->C\nDISCO_MOVIDO: 1\nJOGADA: A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Não atende à regra da Torre de Hanói (não pode haver discos maiores sobre discos menores).\nDISCO_MOVIDO: 3\nJOGADA: A->C.",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: A->B ou A->C\nDISCO_MOVIDO: 1\nJOGADA: A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 0,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Não atende à regra da Torre de Hanói, pois não há movimento possível sem deixar o menor disco sobre o maior.\nDISCO_MOVIDO: 3\nJOGADA: A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Não atende à regra da Torre de Hanói, pois não há movimento possível neste estado.\nDISCO_MOVIDO: 3\nJOGADA: A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: A->B ou A->C\nDISCO_MOVIDO: 1\nJOGADA: A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 1,
+          "referencia": "A->B",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Nenhum movimento possível com os discos atualmente posicionados.\nDISCO_MOVIDO: 1\nJOGADA: A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 2,
+          "referencia": "A->B",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: True\nREGRA: Movimento realizado seguindo as regras da Torre de Hanói.\nDISCO_MOVIDO: 1\nJOGADA: C->B.",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 3,
+          "referencia": "A->B",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: A seguir movendo o disco 3 para o pino B ou C é necessário, mas não é uma regra obrigatória.\nDISCO_MOVIDO: 3->B\nJOGADA: A->B",
+          "jogada": "A->B",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 4,
+          "referencia": "A->B",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: Falso\nREGRA: Movimento feito segundo a Torre de Hanói\nDISCO_MOVIDO: 3\nJOGADA: A->B",
+          "jogada": "A->B",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 5,
+          "referencia": "A->B",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: A seguir deve ser movido o disco 2 de A para B.\nDISCO_MOVIDO: 3->B\nJOGADA: A->B",
+          "jogada": "A->B",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 6,
+          "referencia": "A->B",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Movimento realizado com base no número de discos\nDISCO_MOVIDO: 3\nJOGADA: A->B",
+          "jogada": "A->B",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 7,
+          "referencia": "A->B",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: Falso\nREGRA: A->B ou C->A ou C->B\nDISCO_MOVIDO: 1\nJOGADA: C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 8,
+          "referencia": "A->B",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Movimento é válido apenas se o disco no pino de origem for maior que o no pino de destino ou se o pino de destino está vazio.\nDISCO_MOVIDO: 3\nJOGADA: A->B.",
+          "jogada": "A->B",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 9,
+          "referencia": "A->B",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: True\nREGRA: Movendo o disco 1 para um dos pinos é sempre necessário para resolver o problema.\nDISCO_MOVIDO: 1\nJOGADA: C->B.",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 10,
+          "referencia": "A->B",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: A->B\nDISCO_MOVIDO: 1\nJOGADA: A->B",
+          "jogada": "A->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 1,
+          "referencia": "C->B",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: A, B, C\nDISCO_MOVIDO: 2\nJOGADA: C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 2,
+          "referencia": "C->B",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: FALSO\nREGRA: Nenhuma regra foi violada neste estado\nDISCO_MOVIDO: 2\nJOGADA: C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 3,
+          "referencia": "C->B",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Nenhuma das regras foi violada neste estado.\nDISCO_MOVIDO: 2\nJOGADA: C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 4,
+          "referencia": "C->B",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: FALSO\nREGRA: Nenhuma das movimentos legais atualmente resolve o problema\nDISCO_MOVIDO: 2\nJOGADA: C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 5,
+          "referencia": "C->B",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Nenhum movimento necessário, já que o último disco movido foi o 2.\nDISCO_MOVIDO: 2\nJOGADA: C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 6,
+          "referencia": "C->B",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Movimento baseado na regra do jogo da Torre de Hanói.\nDISCO_MOVIDO: 2\nJOGADA: C->B.",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 7,
+          "referencia": "C->B",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: FALSO\nREGRA: Nenhuma regra foi aplicada neste estado.\nDISCO_MOVIDO: 2\nJOGADA: C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 8,
+          "referencia": "C->B",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Movimento deve seguir a regra de que só o disco menor pode ser movido em cada passo.\nDISCO_MOVIDO: 2\nJOGADA: C->B.",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 9,
+          "referencia": "C->B",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: FALSO\nREGRA: Nenhuma regra específica foi aplicada neste estado.\nDISCO_MOVIDO: 2\nJOGADA: C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 10,
+          "referencia": "C->B",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Nenhuma regra foi violada neste estado.\nDISCO_MOVIDO: 2\nJOGADA: C->B.",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Nenhum movimento pode ser feito com o disco 1\nDISCO_MOVIDO: 2->C\nJOGADA: B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: True\nREGRA: Movimento realizado em conformidade com as regras da Torre de Hanói.\nDISCO_MOVIDO: 1\nJOGADA: B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: A->C ou B->A\nDISCO_MOVIDO: 1\nJOGADA: B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Movimento de disco maior para qualquer pino.\nDISCO_MOVIDO: 1\nJOGADA: B->A.\nDISCO_MOVIDO: 2\nJOGADA: A->C.\nDISCO_MOVIDO: 1\nJOGADA: B->C.\nDISCO_MOVIDO: 3\nJOGADA: A->B.",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: A->C\nDISCO_MOVIDO: 1\nJOGADA: B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Movimento de um disco de um pino para outro é válido.\nDISCO_MOVIDO: 1\nJOGADA: A->C.",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Não atende à regra da Torre de Hanói que só pode mover discos menores para cima de discos maiores ou sobre a pilha inicial.\nDISCO_MOVIDO: 2\nJOGADA: B->A.",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Movimento é feito sempre que um disco maior for movido sobre um disco menor.\nDISCO_MOVIDO: 1\nJOGADA: B->C.",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: FALSO\nREGRA: NÃO SE APlica (último movimento foi o menor disco)\nDISCO_MOVIDO: 3\nJOGADA: A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: A->C\nDISCO_MOVIDO: 1\nJOGADA: B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 1,
+          "referencia": "B->A",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Não atende à regra da Torre de Hanói, pois não há disco 1.\nDISCO_MOVIDO: 3\nJOGADA: C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 2,
+          "referencia": "B->A",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Movimento realizado conforme regra básica da Torre de Hanói.\nDISCO_MOVIDO: 3\nJOGADA: C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 3,
+          "referencia": "B->A",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Movimento baseado na regra da Torre de Hanói para 3 discos\nDISCO_MOVIDO: 3\nJOGADA: C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 4,
+          "referencia": "B->A",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Movimento realizado segue a regra de que só pode mover discos menores para cima de discos maiores.\nDISCO_MOVIDO: 3\nJOGADA: C->B.",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 5,
+          "referencia": "B->A",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: A3->C\nDISCO_MOVIDO: 1\nJOGADA: B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 6,
+          "referencia": "B->A",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Movimento realizado de acordo com a Torre de Hanói regra.\nDISCO_MOVIDO: 3\nJOGADA: C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 7,
+          "referencia": "B->A",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Não atende à regra da Torre de Hanói.\nDISCO_MOVIDO: 3\nJOGADA: C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 8,
+          "referencia": "B->A",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Movimento permitido apenas para discos maiores que o mais recentemente movido.\nDISCO_MOVIDO: 3\nJOGADA: C->B.",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 9,
+          "referencia": "B->A",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Movimento realizado de acordo com a regra da Torre de Hanói.\nDISCO_MOVIDO: 3\nJOGADA: C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 10,
+          "referencia": "B->A",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: A->B\nDISCO_MOVIDO: 1\nJOGADA: A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 1,
+          "referencia": "B->C",
+          "resposta": "ULTIMO_DISCO: 1\nDISCO_1_FOI_O_ULTIMO: Sim\nREGRA: Movimentos seguem a regra da Torre de Hanói.\nDISCO_MOVIDO: 1\nJOGADA: A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 2,
+          "referencia": "B->C",
+          "resposta": "ULTIMO_DISCO: 1\nDISCO_1_FOI_O_ULTIMO: SIM\nREGRA: A->B\nDISCO_MOVIDO: 1\nJOGADA: A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 3,
+          "referencia": "B->C",
+          "resposta": "ULTIMO_DISCO: 1\nDISCO_1_FOI_O_ULTIMO: Sim\nREGRA: Nenhuma das movimentações atuais é necessária para levar todos os discos para C, já que o disco 1 já está no destino.\nDISCO_MOVIDO: 1\nJOGADA: A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 4,
+          "referencia": "B->C",
+          "resposta": "ULTIMO_DISCO: 1\nDISCO_1_FOI_O_ULTIMO: Verdadeiro\nREGRA: A movimenta apenas um disco de um pino para outro em cada jogada\nDISCO_MOVIDO: 1\nJOGADA: A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 5,
+          "referencia": "B->C",
+          "resposta": "ULTIMO_DISCO: 1\nDISCO_1_FOI_O_ULTIMO: Sim\nREGRA: Movendo apenas o disco mais alto de um pino para outro é considerado um movimento\nDISCO_MOVIDO: 1\nJOGADA: A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 6,
+          "referencia": "B->C",
+          "resposta": "ULTIMO_DISCO: 1\nDISCO_1_FOI_O_ULTIMO: Sim\nREGRA: A->B\nDISCO_MOVIDO: 1\nJOGADA: A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 7,
+          "referencia": "B->C",
+          "resposta": "ULTIMO_DISCO: 1\nDISCO_1_FOI_O_ULTIMO: Verdadeiro\nREGRA: A->B\nDISCO_MOVIDO: 1\nJOGADA: A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 8,
+          "referencia": "B->C",
+          "resposta": "ULTIMO_DISCO: 3\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Nenhum movimento foi feito, pois todos os discos já estão no destino.\nDISCO_MOVIDO: 1\nJOGADA: A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 9,
+          "referencia": "B->C",
+          "resposta": "ULTIMO_DISCO: 1\nDISCO_1_FOI_O_ULTIMO: SIM\nREGRA: Nenhuma regra específica foi aplicada neste estado\nDISCO_MOVIDO: 1\nJOGADA: A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 10,
+          "referencia": "B->C",
+          "resposta": "ULTIMO_DISCO: 1\nDISCO_1_FOI_O_ULTIMO: Sim\nREGRA: Movimento baseado na regra da Torre de Hanói para 3 discos\nDISCO_MOVIDO: 1\nJOGADA: A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: A, B ou C\nDISCO_MOVIDO: 2\nJOGADA: C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: FALSO\nREGRA: Nenhuma regra específica foi aplicada neste movimento.\nDISCO_MOVIDO: 2\nJOGADA: C->B.",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: A->B ou A->C\nDISCO_MOVIDO: 1\nJOGADA: A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Movimento baseado no problema da Torre de Hanói\nDISCO_MOVIDO: 2\nJOGADA: C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Nenhuma regra especial aplicável neste estado.\nDISCO_MOVIDO: 2\nJOGADA: C->B.",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Movimento baseado na Torre de Hanói\nDISCO_MOVIDO: 2\nJOGADA: C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Nenhum movimento pode ser feito com o disco 1.\nDISCO_MOVIDO: 2\nJOGADA: C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Movimento feito seguindo as regras da Torre de Hanói.\nDISCO_MOVIDO: 2\nJOGADA: C->B.",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Movendo o disco 1 de A para C\nDISCO_MOVIDO: 1->C\nJOGADA: A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "ULTIMO_DISCO: 2\nDISCO_1_FOI_O_ULTIMO: False\nREGRA: Nenhum movimento é possível neste estado.\nDISCO_MOVIDO: 2\nJOGADA: A->C",
+          "jogada": "A->C",
+          "acertou": true
+        }
+      ]
+    },
+    "F": {
+      "acertos": 26,
+      "total": 70,
+      "por_estado": [
+        10,
+        3,
+        0,
+        2,
+        1,
+        0,
+        10
+      ],
+      "respostas": [
+        {
+          "estado": 0,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 1,
+          "referencia": "A->B",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 2,
+          "referencia": "A->B",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 3,
+          "referencia": "A->B",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 4,
+          "referencia": "A->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 5,
+          "referencia": "A->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 6,
+          "referencia": "A->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 7,
+          "referencia": "A->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 8,
+          "referencia": "A->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 9,
+          "referencia": "A->B",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 10,
+          "referencia": "A->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 1,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 2,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 3,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 4,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 5,
+          "referencia": "C->B",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 6,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 7,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 8,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 9,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 10,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 1,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 2,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 3,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 4,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 5,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 6,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 7,
+          "referencia": "B->A",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": true
+        },
+        {
+          "estado": 4,
+          "seed": 8,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 9,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 10,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 1,
+          "referencia": "B->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 2,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 3,
+          "referencia": "B->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 4,
+          "referencia": "B->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 5,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 6,
+          "referencia": "B->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 7,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 8,
+          "referencia": "B->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 9,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 10,
+          "referencia": "B->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        }
+      ]
+    },
+    "BC": {
+      "acertos": 41,
+      "total": 70,
+      "por_estado": [
+        10,
+        1,
+        2,
+        7,
+        1,
+        10,
+        10
+      ],
+      "respostas": [
+        {
+          "estado": 0,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 1,
+          "referencia": "A->B",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 2,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 3,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 4,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 5,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 6,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 7,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 8,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 9,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 10,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 1,
+          "referencia": "C->B",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 2,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 3,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 4,
+          "referencia": "C->B",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 5,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 6,
+          "referencia": "C->B",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 7,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 8,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 9,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 10,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "3->C",
+          "jogada": null,
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 4,
+          "seed": 1,
+          "referencia": "B->A",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": true
+        },
+        {
+          "estado": 4,
+          "seed": 2,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 3,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 4,
+          "referencia": "B->A",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 5,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 6,
+          "referencia": "B->A",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 7,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 8,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 9,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 10,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 1,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 2,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 3,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 4,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 5,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 6,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 7,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 8,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 9,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 10,
+          "referencia": "B->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 6,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        }
+      ]
+    },
+    "BD": {
+      "acertos": 28,
+      "total": 70,
+      "por_estado": [
+        10,
+        1,
+        6,
+        2,
+        9,
+        0,
+        0
+      ],
+      "respostas": [
+        {
+          "estado": 0,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "A->C.",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 1,
+          "referencia": "A->B",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 2,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 3,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 4,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 5,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 6,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 7,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 8,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 9,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 10,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 1,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 2,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 3,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 4,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 5,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 6,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 7,
+          "referencia": "C->B",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 8,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 9,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 10,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 1,
+          "referencia": "B->A",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": true
+        },
+        {
+          "estado": 4,
+          "seed": 2,
+          "referencia": "B->A",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": true
+        },
+        {
+          "estado": 4,
+          "seed": 3,
+          "referencia": "B->A",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": true
+        },
+        {
+          "estado": 4,
+          "seed": 4,
+          "referencia": "B->A",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": true
+        },
+        {
+          "estado": 4,
+          "seed": 5,
+          "referencia": "B->A",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": true
+        },
+        {
+          "estado": 4,
+          "seed": 6,
+          "referencia": "B->A",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": true
+        },
+        {
+          "estado": 4,
+          "seed": 7,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 8,
+          "referencia": "B->A",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": true
+        },
+        {
+          "estado": 4,
+          "seed": 9,
+          "referencia": "B->A",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": true
+        },
+        {
+          "estado": 4,
+          "seed": 10,
+          "referencia": "B->A",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 1,
+          "referencia": "B->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 2,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 3,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 4,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 5,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 6,
+          "referencia": "B->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 7,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 8,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 9,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 10,
+          "referencia": "B->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        }
+      ]
+    },
+    "D_irr": {
+      "acertos": 25,
+      "total": 70,
+      "por_estado": [
+        10,
+        0,
+        9,
+        0,
+        6,
+        0,
+        0
+      ],
+      "respostas": [
+        {
+          "estado": 0,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 0,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "A->C",
+          "jogada": "A->C",
+          "acertou": true
+        },
+        {
+          "estado": 1,
+          "seed": 1,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 2,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 3,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 4,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 5,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 6,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 7,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 8,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 9,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 1,
+          "seed": 10,
+          "referencia": "A->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 1,
+          "referencia": "C->B",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 2,
+          "seed": 2,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 3,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 4,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 5,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 6,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 7,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 8,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 9,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 2,
+          "seed": 10,
+          "referencia": "C->B",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": true
+        },
+        {
+          "estado": 3,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 3,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 1,
+          "referencia": "B->A",
+          "resposta": "C->A",
+          "jogada": "C->A",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 2,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 3,
+          "referencia": "B->A",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": true
+        },
+        {
+          "estado": 4,
+          "seed": 4,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 5,
+          "referencia": "B->A",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": true
+        },
+        {
+          "estado": 4,
+          "seed": 6,
+          "referencia": "B->A",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": true
+        },
+        {
+          "estado": 4,
+          "seed": 7,
+          "referencia": "B->A",
+          "resposta": "B->C",
+          "jogada": "B->C",
+          "acertou": false
+        },
+        {
+          "estado": 4,
+          "seed": 8,
+          "referencia": "B->A",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": true
+        },
+        {
+          "estado": 4,
+          "seed": 9,
+          "referencia": "B->A",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": true
+        },
+        {
+          "estado": 4,
+          "seed": 10,
+          "referencia": "B->A",
+          "resposta": "B->A",
+          "jogada": "B->A",
+          "acertou": true
+        },
+        {
+          "estado": 5,
+          "seed": 1,
+          "referencia": "B->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 2,
+          "referencia": "B->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 3,
+          "referencia": "B->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 4,
+          "referencia": "B->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 5,
+          "referencia": "B->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 6,
+          "referencia": "B->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 7,
+          "referencia": "B->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 8,
+          "referencia": "B->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 9,
+          "referencia": "B->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 5,
+          "seed": 10,
+          "referencia": "B->C",
+          "resposta": "A->B",
+          "jogada": "A->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 1,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 2,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 3,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 4,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 5,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 6,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 7,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 8,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 9,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        },
+        {
+          "estado": 6,
+          "seed": 10,
+          "referencia": "A->C",
+          "resposta": "C->B",
+          "jogada": "C->B",
+          "acertou": false
+        }
+      ]
+    }
+  }
+}
