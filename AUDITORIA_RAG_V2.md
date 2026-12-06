@@ -143,3 +143,10 @@ experimento B (7B, 21 chamadas) ficou em 33%, com S1/S3/S5 zerados.
    semântico”.
 7. **Decidir 4 discos:** criar corpus e testes ou manter bloqueado.
 
+## 8. Veredito
+
+O v2 é um corpus mais limpo e um seletor correto (7/7), mas **não é a correção
+do problema**. A recuperação nunca foi o gargalo; a aplicação da regra
+continua falhando, inclusive no 7B (7/21). Antes de qualquer nova mudança,
+corrija o filtro de hash e rode o teste controlado com 7B. Sem isso, o v2 é
+uma melhoria de organização, não de resultado.
