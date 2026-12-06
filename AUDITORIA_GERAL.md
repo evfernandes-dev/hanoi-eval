@@ -86,3 +86,16 @@ Nenhum braço chega a 90%; S1 continua o ponto cego.
 6. O acerto de 3 discos sem RAG é memória; 4 discos expõe isso.
 7. Sem o Python escolher, não há garantia de 100%.
 
+## 5. Correções de engenharia
+
+- **P0 de hash:** `rag_v2.buscar` não filtrava pelo hash atual; versões antigas
+  podiam ser recuperadas. Corrigido com `(documento, hash)` atual; 7 testes
+  novos, 178 na suíte.
+- Corpus antigo: “caso contrário” solto, “disco 4”, “primeira haste do ciclo”,
+  negações, mistura de situações.
+- Corpus v2: 8 documentos autocontidos, metadata por situação.
+- Corpus v3: documento por estado exato, linha `JOGADA`, lista de proibidos.
+- Validador: legalidade, ciclo, S1, direção do ciclo; feedback específico.
+- Prompt: lista legal no fim, conclusão “a jogada é:”, chat com correção.
+- Modelo trocado para 7B; 3B apagado.
+
