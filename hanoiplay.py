@@ -1,4 +1,4 @@
-"""Jogo de terminal: o qwen2.5:3b joga a Torre de Hanói com 3 discos.
+"""Jogo de terminal: o qwen joga a Torre de Hanói com 3 discos.
 
 Você escolhe RAG (com/sem), temperatura e número de tentativas, e vê o
 tabuleiro mudando a cada jogada.
@@ -17,10 +17,12 @@ import config
 import database
 import hanoi_eval
 import rag
+import rag_v2
 import validator
 
 DISCOS = 3
 PASTA_DEMO = config.BASE_DIR / "demo"
+PASTA_V2 = config.BASE_DIR / "rag_v2" / "corpus"
 LARGURA_COLUNA = 13
 CORES = {1: "\033[33m", 2: "\033[34m", 3: "\033[35m"}
 RESET = "\033[0m"
@@ -67,7 +69,7 @@ def linha_tabuleiro(estado):
 def desenhar(cabecalho, contexto, estado, status, historico):
     limpar()
     print()
-    print(f"  {CINZA}HANÓI · qwen2.5:3b · 3 discos{RESET}")
+    print(f"  {CINZA}HANÓI · {config.MODELO} · 3 discos{RESET}")
     print(f"  {CINZA}{'─' * 40}{RESET}")
     print(f"  {cabecalho}")
     print(f"  {CINZA}contexto: {contexto}{RESET}")
@@ -284,6 +286,156 @@ def jogar_python(temperatura, tentativas, seed_base=7000):
     return acertos
 
 
+def _prompt_v2(estado, ultimo, legais, regra, rejeicao):
+    linhas = [
+        "Você está resolvendo a Torre de Hanói com 3 discos. "
+        "Os pinos são A, B e C. O objetivo é levar todos os discos para C.",
+        "Estado atual (do topo para a base):",
+    ]
+    for pino in validator.PINOS:
+        discos = estado[pino]
+        if discos:
+            linhas.append(f"{pino}: " + ", ".join(str(d) for d in reversed(discos)))
+        else:
+            linhas.append(f"{pino}: vazio")
+    linhas.append(
+        "Último disco movido: "
+        + ("nenhum" if ultimo is None else f"disco {ultimo}")
+        + "."
+    )
+    if regra:
+        linhas.append("Regra desta situação (aplique-a):")
+        linhas.append(regra)
+    if rejeicao:
+        linhas.append(rejeicao)
+    linhas.append(
+        "Movimentos legais neste estado (use somente um destes): "
+        + ", ".join(f"{origem}->{destino}" for origem, destino in legais)
+        + "."
+    )
+    linhas.append(
+        "Escolha exatamente um movimento da lista legal. "
+        "Responda apenas com ORIGEM->DESTINO."
+    )
+    return "\n".join(linhas)
+
+
+def jogar_rag_v2(temperatura, tentativas, seed_base=7000):
+    conn = database.conectar()
+    acertos = 0
+    try:
+        with redirect_stdout(io.StringIO()):
+            digest = rag.obter_digest_modelo(config.MODELO_EMBEDDING) or ""
+            rag_v2.indexar(conn, PASTA_V2, config.MODELO_EMBEDDING, digest)
+        for numero in range(1, tentativas + 1):
+            estado = validator.estado_inicial(DISCOS)
+            visitados = {_chave(estado)}
+            historico = []
+            recusas = 0
+            rejeicao = ""
+            ultimo = None
+            rotulo = f"RAG v2 · T={temperatura:g} · tentativa {numero}"
+            desenhar(
+                rotulo,
+                "regra da situação",
+                estado,
+                "consultando o modelo...",
+                [],
+            )
+            venceu = False
+            for passo in range(1, 2 * (2**DISCOS - 1) + 1):
+                legais = validator.movimentos_legais(estado)
+                trechos = rag_v2.buscar_situacao(
+                    conn,
+                    discos=DISCOS,
+                    estado=estado,
+                    ultimo_disco_movido=ultimo,
+                    movimentos_legais=legais,
+                    limite=1,
+                    modelo_embedding=config.MODELO_EMBEDDING,
+                    modelo_digest=digest,
+                )
+                regra = trechos[0]["texto"] if trechos else ""
+                prompt = _prompt_v2(estado, ultimo, legais, regra, rejeicao)
+                texto = hanoi_eval.chamar_ollama(
+                    prompt, temperatura=temperatura, seed=seed_base + numero - 1
+                )
+                movimentos = [
+                    (origem, destino)
+                    for origem, destino in validator.extrair_movimentos(texto)
+                    if origem != destino
+                ]
+                escolha = movimentos[0] if len(movimentos) == 1 else None
+                if escolha not in legais:
+                    recusas += 1
+                    rejeicao = (
+                        "A escolha anterior foi rejeitada: "
+                        "use um movimento da lista legal."
+                    )
+                    if recusas >= 3:
+                        desenhar(
+                            rotulo,
+                            "regra da situação",
+                            estado,
+                            "\033[31mtrês escolhas fora da lista\033[0m",
+                            historico,
+                        )
+                        time.sleep(1.0)
+                        break
+                    continue
+                disco = estado[escolha[0]][-1]
+                aplicacao = validator.aplicar_movimento(estado, *escolha)
+                nova = _chave(aplicacao.estado)
+                if nova in visitados:
+                    recusas += 1
+                    rejeicao = (
+                        "A escolha anterior foi rejeitada: "
+                        "ela volta a um estado já visto."
+                    )
+                    if recusas >= 3:
+                        desenhar(
+                            rotulo,
+                            "regra da situação",
+                            estado,
+                            "\033[31mtrês escolhas em ciclo\033[0m",
+                            historico,
+                        )
+                        time.sleep(1.0)
+                        break
+                    continue
+                estado = aplicacao.estado
+                visitados.add(nova)
+                ultimo = disco
+                recusas = 0
+                rejeicao = ""
+                origem, destino = escolha
+                historico.append(f"lance {passo}: {origem}->{destino}  ok")
+                desenhar(
+                    rotulo,
+                    "regra da situação",
+                    estado,
+                    f"\033[32mlance {passo}: {origem}->{destino}\033[0m",
+                    historico,
+                )
+                time.sleep(0.45)
+                if estado["C"] == list(range(DISCOS, 0, -1)):
+                    venceu = True
+                    break
+            if venceu:
+                desenhar(
+                    rotulo,
+                    "regra da situação",
+                    estado,
+                    f"\033[32mresolveu em {passo} movimentos\033[0m",
+                    historico,
+                )
+            acertos += int(venceu)
+            time.sleep(0.8)
+    finally:
+        conn.close()
+    return acertos
+
+
 def perguntar(texto, padrao):
     try:
         resposta = input(f"  {texto} [{padrao}]: ").strip()
@@ -296,11 +448,11 @@ def escolher_rag():
     print()
     print("  RAG?")
     print("    1) RAG com solução")
-    print("    2) RAG de regras")
+    print("    2) RAG de regras (v2)")
     print("    3) sem RAG")
     print("    4) lógica Python (estado + legais)")
     escolha = perguntar("escolha", "1")
-    return {"2": "regras", "3": "sem", "4": "python"}.get(escolha, "demo")
+    return {"2": "v2", "3": "sem", "4": "python"}.get(escolha, "demo")
 
 
 def escolher_temperatura():
@@ -325,6 +477,8 @@ def escolher_tentativas():
 
 
 def rodar(modo, temperatura, tentativas, seed_base=7000):
+    if modo == "v2":
+        return jogar_rag_v2(temperatura, tentativas, seed_base)
     if modo == "python":
         return jogar_python(temperatura, tentativas, seed_base)
 
@@ -371,7 +525,7 @@ def main(argv=None):
         pass
 
     if args.modo:
-        modo = {"rag": "regras", "prompt": "sem"}.get(args.modo, args.modo)
+        modo = {"rag": "v2", "prompt": "sem"}.get(args.modo, args.modo)
         temperatura = 0.5 if args.temperatura is None else args.temperatura
         tentativas = 1 if not args.repeticoes else args.repeticoes
         try:
