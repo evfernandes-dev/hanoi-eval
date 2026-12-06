@@ -10,6 +10,7 @@ import json
 import math
 import os
 import re
+from pathlib import Path
 
 import requests
 
@@ -18,6 +19,7 @@ import config
 VERSAO_DIVISAO = "v2"
 MAX_CARACTERES_TRECHO = 700
 TABELA = "rag_trechos_v2"
+PASTA_CORPUS = Path(__file__).resolve().parent / "rag_v2" / "corpus"
 
 FRONTMATTER = re.compile(r"\A\ufeff?---\s*\r?\n(.*?)\r?\n---\s*(?:\r?\n|\Z)", re.DOTALL)
 
@@ -292,11 +294,16 @@ def buscar(
     modelo_embedding=None,
     modelo_digest=None,
     limite=1,
+    pasta=None,
 ):
     modelo = modelo_embedding or config.MODELO_EMBEDDING
+    corpus = Path(pasta) if pasta is not None else PASTA_CORPUS
+    hashes_atuais = {
+        (doc["documento"], doc["hash"]) for doc in carregar_documentos(corpus)
+    }
     vetor = obter_embedding(consulta, modelo)
     sql = f"""
-        SELECT id, documento, doc_id, situacao, tipo, discos,
+        SELECT id, documento, hash_documento, doc_id, situacao, tipo, discos,
                texto, embedding
         FROM {TABELA}
         WHERE modelo_embedding = %s
@@ -313,7 +320,19 @@ def buscar(
         cursor.close()
 
     pontuados = []
-    for id_trecho, documento, doc_id, sit, tipo, discos_doc, texto, embedding in linhas:
+    for (
+        id_trecho,
+        documento,
+        hash_documento,
+        doc_id,
+        sit,
+        tipo,
+        discos_doc,
+        texto,
+        embedding,
+    ) in linhas:
+        if (documento, hash_documento) not in hashes_atuais:
+            continue
         if discos_doc and str(discos_doc) != str(discos):
             continue
         situacoes = [s.strip() for s in (sit or "").split(",") if s.strip()]
@@ -357,6 +376,7 @@ def buscar_situacao(
     limite=1,
     modelo_embedding=None,
     modelo_digest=None,
+    pasta=None,
 ):
     situacao = situacao_de(ultimo_disco_movido)
     consulta = montar_consulta(
@@ -370,6 +390,7 @@ def buscar_situacao(
         modelo_embedding=modelo_embedding,
         modelo_digest=modelo_digest,
         limite=limite,
+        pasta=pasta,
     )
 
 
