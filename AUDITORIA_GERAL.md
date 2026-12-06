@@ -128,3 +128,11 @@ Nenhum braço chega a 90%; S1 continua o ponto cego.
 8. **Rotule a cópia.** RAG v2 (regra), v3 (resposta resolvida) e solver medem
    coisas diferentes.
 
+## 8. O que eu faria diferente
+
+- Separar retrieval e decisão desde o primeiro dia.
+- Rodar 4 discos desde o início: é o teste que separa memória de regra.
+- Não gastar tantas rodadas em prompt/corpus depois de S1 zerar; o gargalo era
+  o modelo.
+- Medir o 7B antes de concluir que o problema era o RAG.
+- Commitar cada correção em vez de acumular mudanças locais.
