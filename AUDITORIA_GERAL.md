@@ -75,3 +75,14 @@ Nenhum braço chega a 90%; S1 continua o ponto cego.
 - **Solver determinístico** (Python decide): 1/1 em 7 movimentos. Não é RAG.
 - **Cópia da solução** (demo): 5/5 em 7 movimentos. Também cópia.
 
+## 4. Diagnóstico
+
+1. O RAG entrega o conhecimento certo; o modelo não aplica a regra.
+2. S1 (“disco 1 fica parado”) é o ponto cego: 0/10 em quase todos os braços.
+3. O 7B tem viés pelo ciclo alfabético A→B→C→A e inverte o ciclo ímpar
+   (C→A em vez de C→B).
+4. Feedback genérico, seed fixa e 3 recusas não mudam a escolha.
+5. Variar seed e usar chat com correção ajuda, mas não garante.
+6. O acerto de 3 discos sem RAG é memória; 4 discos expõe isso.
+7. Sem o Python escolher, não há garantia de 100%.
+
