@@ -190,3 +190,30 @@ temperatura; 3B vs 7B; cópia vs regra.
 Contagens: S1/S3/S5 = 0/10 em quase todos os braços do v9; o jogo para em
 3 recusas; o 4-discos sem RAG para em 7 movimentos.
 
+## 11. Anexo C — Análise da recuperação
+
+- Corpus antigo: scores 0,89–0,94.
+- Corpus v2: 0,82–0,86.
+- Corpus v3: 0,80–0,84.
+- v3 só com embedding: 5/7 top-1; com filtro de estado: 7/7.
+- Variantes sem estado, sem legais e só situação no v2: 7/7 em todas.
+
+Leitura: o cabeçalho da situação/estado decide a busca. Estado e legais não
+mudam o top-1. É **seleção por chave**, não descoberta semântica. O embedding
+é necessário para o rótulo “RAG”, mas o filtro é que garante a precisão.
+
+## 12. Anexo D — O que cada modo mede
+
+| Modo | Corpus | Quem decide | O que mede | Resultado |
+|---|---|---|---|---|
+| v2 | regra por situação | modelo | aplicação de regra | 0/30; S1 0/10 |
+| v3 | jogada por estado | modelo copia | recuperação + cópia | 7/7; 1/1 no jogo |
+| solver | nenhum | Python | algoritmo | 1/1, 7 movimentos |
+| demo | solução pronta | modelo copia | cópia | 5/5, 7 movimentos |
+| sem RAG | nenhum | modelo | memória/raciocínio | 0/5; 4 discos 7 movimentos |
+
+**v3 é RAG?** Arquiteturalmente sim: há recuperação, contexto e geração. Mas o
+documento contém a resposta resolvida do estado, então o modelo **copia**, não
+aplica uma regra. Se “RAG puro” significa “recuperar conhecimento e o modelo
+decidir”, o v3 não é puro; o v2 era, e falhou.
+
