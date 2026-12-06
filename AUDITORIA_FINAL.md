@@ -217,3 +217,27 @@ documento contém a resposta resolvida do estado, então o modelo **copia**, nã
 aplica uma regra. Se “RAG puro” significa “recuperar conhecimento e o modelo
 decidir”, o v3 não é puro; o v2 era, e falhou.
 
+## 13. Anexo E — Ameaças à validade
+
+- A medição principal tem n=30 e pré-registro; é a parte mais forte.
+- O v9 tem 70 por braço; o experimento B tem 21; são exploratórios.
+- O v3 tem 1/1 no jogo; não é uma taxa. Falta o teste de 21 chamadas.
+- O corpus mudou depois da medição principal; os 0/30 valem para o corpus
+  congelado `k70c83b90`.
+- O 7B em CPU varia com carga e concorrência; timeouts não são falha do RAG.
+- O validador é automático; não há avaliação humana das jogadas.
+- O v3 é uma tabela de respostas por estado; não permite afirmar raciocínio.
+
+## 14. Anexo F — Diário de decisões
+
+1. **Medir com pré-registro** em vez de demo: permitiu concluir 0/30 com p=1.
+2. **Separar recuperação de decisão:** mostrou 252/252 vs 0/30.
+3. **Testar blocos com lista legal:** 10/10 a T=0; provou que o formato importa.
+4. **Trocar 3B por 7B:** melhorou memória, não a aplicação; 7/21.
+5. **Testar 4 discos sem RAG:** expôs a memorização (7 movimentos).
+6. **Criar corpus v2:** clareza, metadata, hash; não resolveu S1.
+7. **Adicionar validações S1/ciclo:** corretas, mas o modelo repete e para.
+8. **Variar seed e usar chat:** não garantiu.
+9. **Solver determinístico:** 100%, mas o Python decide.
+10. **RAG v3 por estado:** 100% na cópia, não na aplicação.
+
