@@ -66,3 +66,8 @@ desktop.ini
 *.7z
 *.tar
 *.tar.gz
+
+# Arquivos soltos que não fazem parte do laboratório
+Roadmap_AI_Engineer_2026.pdf
+build_roadmap_pdf.py
+parabola_avatar.html
