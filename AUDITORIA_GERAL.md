@@ -99,3 +99,13 @@ Nenhum braço chega a 90%; S1 continua o ponto cego.
 - Prompt: lista legal no fim, conclusão “a jogada é:”, chat com correção.
 - Modelo trocado para 7B; 3B apagado.
 
+## 6. Estado atual
+
+- Opção 1: cópia da solução (5/5, 7 movimentos).
+- Opção 2: RAG v3 (documento por estado, cópia) — 1/1 no teste.
+- Opção 3: sem RAG (0/5; 4 discos recita 7 movimentos).
+- Opção 4: solver determinístico (1/1, 7 movimentos).
+- RAG v2 (regra abstrata) permanece no código para comparação; falha em S1.
+- Repos: hanoi-eval até `e4512a5`; estoque-ia até `3784475`. Correções recentes
+  (hash, corpus, solver, v3) estão locais, sem commit.
+
