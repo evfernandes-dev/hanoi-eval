@@ -71,6 +71,8 @@ Protocolo congelado antes: temperatura 0,5, seeds 5000–5029, n=30, corpus
 | 3 | 0/30 | 0/30 | 0/30 | **3/30** |
 | 4 | 0/30 | 0/30 | 0/30 | 0/30 |
 
+![Acertos por condição](docs/resultado.svg)
+
 Nenhum item do critério foi cumprido: o McNemar deu b=0, c=0, p=1,0 nas quatro
 comparações, e o único acerto de 3 discos veio do sorteio. As tentativas com
 modelo terminaram no limite de três tentativas por estado; as falhas dominantes
@@ -96,6 +98,8 @@ A estratégia de blocos (estado + lista legal, uma jogada por chamada) foi a
 | qwen2.5:3b | 0,5 | **9/10** |
 | qwen2.5:3b | 1,0 | **10/10** |
 | llama3.2:1b | 0,5 | 0/10 |
+
+![Temperatura e modelo](docs/temperatura.svg)
 
 A temperatura não mudou o resultado nesta faixa; o tamanho do modelo, sim. O que
 resolve é o andaime (estado e movimentos legais a cada chamada), não a amostragem.
