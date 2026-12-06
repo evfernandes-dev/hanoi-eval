@@ -33,10 +33,18 @@ controles usam o mesmo prompt: `sem-contexto` (sem trecho) e `irrelevante`
 ```bash
 python analise.py --execucoes 97,99,101,95 --discos 3 --n 30
 python show_execucao.py 97
+python relatorio.py            # gera relatorio.html e os gráficos
 python -m unittest discover -s tests -t .
 ```
 
-A temperatura fica em `config.py` (0,5 por padrão); mude lá para comparar.
+A temperatura e o modelo podem ser trocados na linha de comando:
+
+```bash
+python hanoi_eval.py --estrategia blocos --prompt-versao v6 --discos 3 \
+  --repeticoes 10 --temperatura 0.0
+python hanoi_eval.py --estrategia blocos --prompt-versao v6 --discos 3 \
+  --repeticoes 10 --modelo llama3.2:1b
+```
 
 ## Estratégias
 
@@ -77,6 +85,21 @@ determinam a solução ótima — o braço mede recuperação e aplicação de r
 Detalhes, falhas por status, execuções inválidas e McNemar:
 [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
 
+## Temperatura e modelo
+
+A estratégia de blocos (estado + lista legal, uma jogada por chamada) foi a
+única que respondeu bem. Varredura exploratória, 3 discos, n=10, seeds 7000–7009:
+
+| Modelo | Temperatura | Acertos |
+|---|---:|---:|
+| qwen2.5:3b | 0,0 | **10/10** |
+| qwen2.5:3b | 0,5 | **9/10** |
+| qwen2.5:3b | 1,0 | **10/10** |
+| llama3.2:1b | 0,5 | 0/10 |
+
+A temperatura não mudou o resultado nesta faixa; o tamanho do modelo, sim. O que
+resolve é o andaime (estado e movimentos legais a cada chamada), não a amostragem.
+
 ## Histórico curto
 
 | Protocolo | 3 discos (baseline / RAG / blocos) | 4 discos |
@@ -104,6 +127,7 @@ rag.py            # chunking, embeddings e busca por situação
 validator.py      # parser + simulação determinística
 loop_passos.py    # loop de um movimento por chamada + sorteio
 analise.py        # análise ITT e McNemar (só MySQL)
+relatorio.py      # gera o relatório HTML e os gráficos
 database.py       # conexão e persistência
 config.py         # modelo, temperatura, seeds e URLs
 show_execucao.py  # imprime uma execução do banco
