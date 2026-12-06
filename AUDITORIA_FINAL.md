@@ -133,3 +133,29 @@ Nenhum braço chega a 90%; S1 é o ponto cego.
 - `AUDITORIA_RAG_V2.md`, `AUDITORIA_GERAL.md` e este arquivo documentam a
   trilha.
 
+## 7. Lições para o LinkedIn
+
+1. **RAG entrega conhecimento, não execução.** Recuperação 100% e decisão 0%
+   no mesmo experimento.
+2. **Medir recuperação e decisão separadamente** evita concluir que “o RAG
+   funciona” só porque o trecho certo chegou.
+3. **Controles importam:** contexto irrelevante e sorteio mostraram que o ganho
+   não vinha do conhecimento.
+4. **Modelo pequeno copia, não aplica.** A solução pronta acerta; a regra
+   abstrata não.
+5. **Memória ≠ raciocínio.** 3 discos “de cabeça” e 4 discos com 7 movimentos
+   entregam a diferença.
+6. **Resultado negativo com pré-registro vale mais que demo de 100%.** 0/30
+   com McNemar p=1 é evidência; 5/5 copiando não é.
+7. **Engenharia de RAG é engenharia de dados:** hash, versão, metadata,
+   chunking, contexto enxuto, validador.
+8. **Rotule a cópia.** v2 (regra), v3 (resposta resolvida) e solver medem
+   coisas diferentes.
+
+## 8. Pendências
+
+- Commitar e subir as mudanças locais (hash, corpus, solver, v3).
+- Rodar o v3 em 7 estados × 3 seeds (21 chamadas) para confirmar além do 1/1.
+- Construir corpus v3 para 4 discos, se for testar.
+- Decidir se o modo 2 fica como v3 (cópia) ou se o v2 (regra) volta ao menu.
+
