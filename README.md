@@ -1,33 +1,45 @@
 # Hanoi AI Lab
 
-Can a small LLM solve the Tower of Hanoi with RAG? This lab measures retrieval
-and decision separately.
+This is a lab, not a demo of success.
 
-## Stack
+The goal is to understand how a small language model behaves when it has to
+solve the Tower of Hanoi with and without RAG. Getting it right is not the
+point — understanding why it gets it wrong is.
 
-`Python` · `Ollama` · `MySQL`
+## The question
 
-## What it shows
+Can a small model (`qwen2.5:3b`, later `7b`) solve the Tower of Hanoi with 3
+and 4 discs if we give it the rule?
 
-- **Retrieval worked:** the right rule came back in 252/252 states.
-- **The 3B model still failed:** `rag-passo` 0/30 in 3 and 4 discs, same as the
-  no-context and irrelevant controls; McNemar p=1.0.
-- **The 7B model did not fix it:** 7/21 in the per-state test, with S1/S3/S5
-  mostly zero. Without RAG it solved 3 discs from memory and, with 4 discs,
-  produced 7 moves and stopped — the 3-disc sequence.
-- **What completes the tower:** a state-keyed RAG (v3) that retrieves the
-  resolved move, and a deterministic Python solver. Both finish in 7 moves;
-  neither is evidence of the model reasoning. v3 copies, the solver decides.
+## How the test works
 
-## Result
+- Python holds the board and validates every move.
+- The model only chooses the move.
+- RAG retrieves the rule (or a resolved example) before the answer.
+- The main conditions run 30 times with fixed seeds.
+- Context controls: no context, irrelevant context, random moves.
 
-The measured result is negative: RAG did not make the model apply the rule.
-The block strategy (state + legal moves) solved 10/10 at temperature 0 with
-the 3B model, which shows the bottleneck was applying the rule, not retrieving
-it.
+## What happened
 
-Details in [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md) and
-[AUDITORIA_FINAL.md](AUDITORIA_FINAL.md).
+| What was tested | Result |
+|---|---|
+| Right rule retrieved | 252/252 |
+| 3B with the rule | 0/30 |
+| 3B without context | 0/30 |
+| 7B with the rule | 7/21 |
+| 4 discs, no RAG | 7 moves, incomplete |
+
+The 4-disc case is the clearest: it produced the 7 moves of the 3-disc
+solution and stopped. It memorized a sequence; it did not reason about 4 discs.
+
+## What I learned
+
+1. **RAG delivers knowledge, not execution.** The right text arrived; the model
+   still could not apply it.
+2. **A small model copies an answer but does not apply a rule.** A ready-made
+   solution works; an abstract rule does not.
+3. **A negative result is still a result.** With pre-registration and controls,
+   0/30 is evidence, not a failed demo.
 
 ## Run
 
@@ -41,27 +53,34 @@ pip install -r requirements.txt
 python hanoi_eval.py --estrategia blocos --discos 3 --repeticoes 10
 ```
 
+## Play
+
+Type `hanoiplay` (or `python hanoiplay.py`). It asks for 3 or 4 discs, the
+mode, the temperature and how many attempts.
+
+| Option | What it does | Who decides |
+|---|---|---|
+| 1 | copies a ready solution from `demo/` | copy |
+| 2 | RAG v3: retrieves the document for the exact state | copy |
+| 3 | no RAG: the model plays alone | model |
+| 4 | deterministic solver | Python |
+
+If you want to see the model **trying**, choose 3. If you want to see the
+tower **finished**, choose 1, 2 or 4.
+
+Headless version:
+
+```bash
+python hanoiplay.py --discos 3 --modo rag|sem|solver --temperatura 0.5 --repeticoes 1
+```
+
 ## Tests
 
 ```bash
 python -m unittest discover -s tests -t .
 ```
 
-## Game
+## Read more
 
-Type `hanoiplay` in a new terminal (or `python hanoiplay.py`). The menu asks
-the number of discs (3 or 4), the mode, the temperature and how many attempts.
-
-| Option | What it does |
-|---|---|
-| 1 | copies a ready-made solution from `demo/` (5/5, 7 moves) |
-| 2 | RAG v3: retrieves the document for the exact state and copies `JOGADA` (1/1, 7 moves) |
-| 3 | no RAG: the model plays alone (0/5; 4 discs recites the 3-disc sequence) |
-| 4 | Python solver: deterministic, does not call the model (1/1, 7 moves) |
-
-Options 1 and 2 are lookup/copy, not reasoning. Option 4 is Python deciding.
-Option 3 is the only one where the model plays alone.
-
-For a side-by-side demo, the same game runs headless:
-`python hanoiplay.py --discos 3 --modo rag|sem|solver --temperatura 0.5 --repeticoes 1`
-(`rag` = RAG v3 by state, `sem` = no context, `solver` = Python decides).
+- [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md) — protocol and measured results.
+- [AUDITORIA_FINAL.md](AUDITORIA_FINAL.md) — full audit, including what went wrong.
