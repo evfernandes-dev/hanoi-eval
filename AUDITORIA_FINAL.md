@@ -109,3 +109,27 @@ Nenhum braço chega a 90%; S1 é o ponto cego.
 5. Sem o Python escolher, não há garantia de 100%.
 6. O acerto de 3 discos sem RAG é memória; 4 discos expõe isso.
 
+## 5. Correções de engenharia
+
+- Corpus antigo: “caso contrário” solto, “disco 4”, “primeira haste do ciclo”,
+  negações e mistura de situações.
+- Corpus v2: documentos autocontidos, metadata por situação.
+- Corpus v3: documento por estado, `JOGADA`, `proibido`.
+- Hash: filtro por `(documento, hash)` atual.
+- Prompt: lista legal no fim, conclusão “a jogada é:”, chat com correção.
+- Modelo: 7B; 3B apagado.
+
+## 6. Estado final
+
+| Opção | O que faz | Resultado |
+|---|---|---|
+| 1 | cópia da solução no corpus | 5/5, 7 movimentos |
+| 2 | RAG v3 por estado (cópia) | 1/1, 7 movimentos |
+| 3 | sem RAG | 0/5; 4 discos recita 7 movimentos |
+| 4 | solver determinístico | 1/1, 7 movimentos |
+
+- Repos: `hanoi-eval` até `e4512a5`; `estoque-ia` até `3784475`.
+- Correções recentes (hash, corpus, solver, v3) estão locais, sem commit.
+- `AUDITORIA_RAG_V2.md`, `AUDITORIA_GERAL.md` e este arquivo documentam a
+  trilha.
+
