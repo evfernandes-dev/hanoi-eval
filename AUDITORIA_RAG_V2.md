@@ -128,3 +128,18 @@ experimento B (7B, 21 chamadas) ficou em 33%, com S1/S3/S5 zerados.
 11. Busca em Python sobre todas as linhas: ok em escala pequena, mas não escala.
 12. Timeout do 7B em CPU sob concorrência.
 
+## 7. Recomendações
+
+1. **Corrigir o P0:** filtrar por `hash_documento` atual, como em `rag.buscar`.
+2. **Rodar o teste controlado com 7B no corpus v2** (7 estados × 3 seeds =
+   21) e reportar; o jogo é anedótico.
+3. **Especializar o corpus em 3 discos:** um documento só com o ciclo ímpar,
+   outro para o par, se houver 4 discos.
+4. **Reescrever R-S1** como operação verificável: “identifique os dois pinos
+   sem o disco 1; mova o topo menor para o topo maior ou para o vazio”.
+5. **Feedback específico** na recusa (“o movimento A->C é ilegal porque...”) e
+   variar a seed.
+6. **Reposicionar o rótulo:** “seleção da regra por situação”, não “RAG
+   semântico”.
+7. **Decidir 4 discos:** criar corpus e testes ou manter bloqueado.
+
