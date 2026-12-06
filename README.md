@@ -8,9 +8,9 @@ Experiment to see whether a small model (`qwen2.5:3b`) can solve the Tower of Ha
 - Every move is validated in code — the model never grades itself
 - Saves runs to MySQL and generates a report
 
-## Result (2026-12-05, n=30)
+## Result
 
-No LLM strategy solved it. What worked was giving the state and the legal moves at every step (blocks: 10/10 at temperature 0).
+The RAG strategy missed all 30 runs. The block strategy — state + legal moves at every step — solved 10/10 at temperature 0.
 
 Details in [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
 
