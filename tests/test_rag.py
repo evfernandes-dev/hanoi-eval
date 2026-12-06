@@ -59,6 +59,50 @@ class DividirTest(unittest.TestCase):
         self.assertTrue(all(len(trecho) <= 200 for trecho in trechos))
 
 
+class CarregarDocumentosTest(unittest.TestCase):
+    def test_le_subpastas_e_usa_caminho_relativo(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            subpasta = os.path.join(pasta, "sub")
+            os.makedirs(subpasta)
+            for caminho, conteudo in (
+                (os.path.join(pasta, "raiz.md"), "# Raiz\n\nTexto.\n"),
+                (os.path.join(subpasta, "nota.md"), "# Nota\n\nTexto.\n"),
+            ):
+                with open(caminho, "w", encoding="utf-8") as arquivo:
+                    arquivo.write(conteudo)
+
+            documentos = rag.carregar_documentos(pasta)
+
+            self.assertEqual(
+                [doc["documento"] for doc in documentos],
+                ["raiz.md", "sub/nota.md"],
+            )
+
+    def test_ignora_pastas_ocultas_e_notas_sem_conteudo(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            oculta = os.path.join(pasta, ".obsidian")
+            os.makedirs(oculta)
+            with open(os.path.join(oculta, "config.md"), "w", encoding="utf-8") as f:
+                f.write("# Config\n\nTexto.\n")
+            with open(os.path.join(pasta, "vazia.md"), "w", encoding="utf-8") as f:
+                f.write("# So titulo\n")
+
+            self.assertEqual(rag.carregar_documentos(pasta), [])
+
+    def test_normaliza_frontmatter_e_wikilinks(self):
+        texto = (
+            "---\n"
+            "tags:\n"
+            "  - torre-de-hanoi\n"
+            "---\n"
+            "# Regras\n\n"
+            "Veja [[Regras]] e [[História|a história]].\n"
+        )
+        normalizado = rag.normalizar_markdown(texto)
+        self.assertNotIn("tags:", normalizado)
+        self.assertIn("Veja Regras e a história.", normalizado)
+
+
 class SimilaridadeTest(unittest.TestCase):
     def test_vetores_iguais(self):
         self.assertAlmostEqual(rag.similaridade_cosseno([1, 2], [1, 2]), 1.0)
@@ -147,6 +191,35 @@ class RanquearTest(unittest.TestCase):
         resultado = rag.ranquear([1, 0], trechos, 3)
         self.assertEqual([t["id"] for t in resultado], [2])
 
+    def test_limita_a_documentos_permitidos(self):
+        trechos = [
+            {
+                "id": 1,
+                "documento": "situacao_inicio.md",
+                "texto": "início",
+                "embedding": json.dumps([1, 0]),
+            },
+            {
+                "id": 2,
+                "documento": "regras.md",
+                "texto": "regras gerais",
+                "embedding": json.dumps([1, 0]),
+            },
+            {
+                "id": 3,
+                "documento": "situacao_disco_1.md",
+                "texto": "disco 1",
+                "embedding": json.dumps([0.8, 0.2]),
+            },
+        ]
+        resultado = rag.ranquear(
+            [1, 0],
+            trechos,
+            3,
+            documentos={"situacao_inicio.md", "situacao_disco_1.md"},
+        )
+        self.assertEqual([t["id"] for t in resultado], [1, 3])
+
 
 class BuscarTest(unittest.TestCase):
     def test_filtra_hashes_antigos_e_ordena(self):
@@ -179,6 +252,37 @@ class BuscarTest(unittest.TestCase):
             conn = FakeConn(rows=[])
             with mock.patch("rag.obter_embedding", return_value=[1.0, 0.0]):
                 self.assertEqual(rag.buscar(conn, "pergunta", "nomic", pasta, 3), [])
+
+    def test_busca_filtra_documentos_permitidos(self):
+        with tempfile.TemporaryDirectory() as pasta:
+            for nome, texto in (
+                ("a.md", "# A\n\nTexto A.\n"),
+                ("b.md", "# B\n\nTexto B.\n"),
+            ):
+                with open(os.path.join(pasta, nome), "w", encoding="utf-8") as f:
+                    f.write(texto)
+
+            hashes = {
+                doc["documento"]: doc["hash"]
+                for doc in rag.carregar_documentos(pasta)
+            }
+            linhas = [
+                (1, "a.md", hashes["a.md"], "A", json.dumps([1.0, 0.0])),
+                (2, "b.md", hashes["b.md"], "B", json.dumps([1.0, 0.0])),
+            ]
+            conn = FakeConn(rows=linhas)
+
+            with mock.patch("rag.obter_embedding", return_value=[1.0, 0.0]):
+                resultado = rag.buscar(
+                    conn,
+                    "pergunta",
+                    "nomic",
+                    pasta,
+                    3,
+                    documentos=("a.md",),
+                )
+
+            self.assertEqual([trecho["id"] for trecho in resultado], [1])
 
     def test_busca_filtra_por_digest_do_modelo(self):
         with tempfile.TemporaryDirectory() as pasta:
