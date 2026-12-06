@@ -30,3 +30,11 @@ python hanoi_eval.py --estrategia blocos --discos 3 --repeticoes 10
 ```bash
 python -m unittest discover -s tests -t .
 ```
+
+## Game
+
+Type `hanoiplay` in a new terminal. The menu asks for RAG on/off, the
+temperature and how many attempts; the board is drawn at every move, with the
+reason when a move is rejected.
+
+If the command is not found, run `python hanoiplay.py` from the project folder.
