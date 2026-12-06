@@ -6,17 +6,6 @@ estado entre jogadas ajuda um modelo de 3B a resolver o problema?
 
 Sem LangChain, agentes, API ou interface. Só Python, Ollama e MySQL.
 
-## Histórico curto
-
-| Protocolo | 3 discos (baseline / RAG / blocos) | 4 discos |
-|---|---|---|
-| v5b, n=10 | 0/10 / 2/10 / 0/10 | 0/10 / 0/10 / 0/10 |
-| v6, n=5 | 0/5 / 0/5 / **4/5** | 0/5 / 0/5 / 0/5 |
-| v7, n=30 (`rag-passo`) | 0/30 | 0/30 |
-
-Resultados antigos com gabarito no corpus (`rag` 10/10 em 3 discos, #79/#80)
-mediam cópia e ficam fora destes números.
-
 ## Limitações
 
 - Um modelo de 3B, uma tarefa; 4 discos é o teste honesto, 3 discos é fácil.
