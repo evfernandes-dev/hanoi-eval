@@ -170,8 +170,8 @@ def perguntar(texto, padrao):
 def escolher_rag():
     print()
     print("  RAG?")
-    print("    1) RAG com solucao (demo, resolve 7 movimentos)")
-    print("    2) RAG de regras (experimento)")
+    print("    1) RAG com solução")
+    print("    2) RAG de regras")
     print("    3) sem RAG")
     escolha = perguntar("escolha", "1")
     return {"2": "regras", "3": "sem"}.get(escolha, "demo")
@@ -219,11 +219,11 @@ def main():
             return 1
         prompt = hanoi_eval.montar_prompt_rag(DISCOS, contexto, "v5b")
         if modo == "demo":
-            rotulo = "DEMO · solução no corpus"
-            contexto_txt = "solução de referência"
+            rotulo = "DEMO · solução"
+            contexto_txt = "solução"
         else:
-            rotulo = "RAG de regras"
-            contexto_txt = "3 trechos do corpus"
+            rotulo = "RAG · regras"
+            contexto_txt = "3 trechos"
     else:
         prompt = hanoi_eval.montar_prompt_base(DISCOS, "v5b")
         rotulo = "SEM RAG"
@@ -244,11 +244,11 @@ def main():
 
     if modo == "demo":
         print(
-            "  \033[90mmodo demo: o corpus traz a solução pronta; isso mede cópia, "
+            "  \033[90mdemo: solução pronta no corpus; mede cópia, "
             "não raciocínio.\033[0m"
         )
     try:
-        input(f"\n  fim: {acertos}/{tentativas} · Enter para jogar de novo (ou Ctrl+C) ")
+        input(f"\n  fim: {acertos}/{tentativas} · Enter para jogar de novo ")
     except EOFError:
         return 0
     return main()
