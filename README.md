@@ -20,7 +20,8 @@ Details in [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
 
 ## Run
 
-Needs Ollama (`qwen2.5:3b`, `nomic-embed-text`) and MySQL 8.
+Needs Ollama (`qwen2.5:7b` for the game; the measured result above used
+`qwen2.5:3b`) and MySQL 8.
 
 ```bash
 python -m venv .venv

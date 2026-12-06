@@ -5,7 +5,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 
-MODELO = "qwen2.5:3b"
+MODELO = "qwen2.5:7b"
 MODELO_EMBEDDING = "nomic-embed-text"
 
 DISCOS_PADRAO = 3
