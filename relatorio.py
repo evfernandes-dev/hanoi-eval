@@ -158,7 +158,8 @@ def barras_svg(itens, largura=640, altura_barra=26, titulo=""):
     partes = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{largura}" '
         f'height="{altura}" viewBox="0 0 {largura} {altura}" '
-        'font-family="system-ui,Segoe UI,Roboto,sans-serif">'
+        'font-family="system-ui,Segoe UI,Roboto,sans-serif">',
+        f'<rect width="{largura}" height="{altura}" rx="10" fill="#151517"/>',
     ]
     if titulo:
         partes.append(
