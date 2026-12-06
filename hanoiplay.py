@@ -170,11 +170,11 @@ def perguntar(texto, padrao):
 def escolher_rag():
     print()
     print("  RAG?")
-    print("    1) RAG de regras (experimento)")
-    print("    2) RAG de solucao (demo, sempre resolve)")
+    print("    1) RAG com solucao (demo, resolve 7 movimentos)")
+    print("    2) RAG de regras (experimento)")
     print("    3) sem RAG")
     escolha = perguntar("escolha", "1")
-    return {"2": "demo", "3": "sem"}.get(escolha, "regras")
+    return {"2": "regras", "3": "sem"}.get(escolha, "demo")
 
 
 def escolher_temperatura():
