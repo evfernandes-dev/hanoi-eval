@@ -30,3 +30,82 @@ curta:
   controlados.
 - `tests/`: 178 testes, incluindo 7 do filtro de hash.
 
+## 3. Linha do tempo
+
+### Fase 1 — Protocolo e medição principal (3B)
+
+Pré-registro: seeds 5000–5029, n=30, T=0,5, 3 e 4 discos, ITT, Wilson,
+McNemar exato pareado.
+
+| Condição | 3 discos | 4 discos |
+|---|---:|---:|
+| `rag-passo` | 0/30 | 0/30 |
+| `sem-contexto` | 0/30 | 0/30 |
+| `irrelevante` | 0/30 | 0/30 |
+| `sorteio` | 3/30 | 0/30 |
+
+McNemar `rag-passo` vs controles: b=0, c=0, p=1,0. Nenhum ganho.
+
+### Fase 2 — Recuperação e scaffold
+
+- Recuperação: 252/252 top-1 (todos os estados de 3 e 4 discos).
+- Prompt v6 com estado + lista legal (sem RAG): 10/10 a T=0 com 3B; 9/10 a
+  0,5; 10/10 a 1,0.
+- Cópia da solução no corpus: 5/5 em 7 movimentos.
+- Leitura: o gargalo não era a recuperação; era a aplicação da regra.
+
+### Fase 3 — Ablações (3B, 70 por braço)
+
+| Braço | Acertos | S1/S3/S5 |
+|---|---:|---|
+| P (base) | 17/70 | 0/0/0 |
+| A (topo explícito) | 27/70 | 0/0/0 |
+| B (disco anotado) | 9/70 | 0/0/0 |
+| C (trecho antigo) | 33/70 | 0/0/9 |
+| D (trecho afirmativo) | 12/70 | 0/0/1 |
+| G (moldura imperativa) | 21/70 | 0/0/1 |
+| E (saída rotulada) | 24/70 | 0/0/1 |
+| F (few-shot 2 discos) | 26/70 | 0/0/0 |
+| BC (anotado + antigo) | 41/70 | 1/7/10 |
+| BD (anotado + novo) | 28/70 | 1/2/0 |
+| D_irr (irrelevante) | 25/70 | 0/0/0 |
+
+Nenhum braço chega a 90%; S1 é o ponto cego.
+
+### Fase 4 — 7B e o teste de memória
+
+- 7B instalado (4,7 GB), CPU, 7,7 GB de RAM; primeira resposta ~60 s.
+- Experimento B: regras 7/21; exemplos 7/21; contraste 5/21; recuperação 21/21.
+- Sem RAG, 3 discos: resolveu 1 vez em 7 movimentos.
+- Sem RAG, **4 discos: 7 movimentos e torre incompleta** — recitou a sequência
+  de 3 discos. Memória, não raciocínio.
+
+### Fase 5 — Corpus v2 e validações
+
+- Corpus v2: 8 documentos autocontidos, metadata, top-1, 7/7.
+- Hash P0: a busca não filtrava versão antiga; corrigido, 7 testes novos.
+- Validações: legalidade, ciclo, S1, direção do ciclo.
+- Resultado: o 7B repetia a jogada errada mesmo com feedback e seed variando;
+  o jogo parava em 3 recusas.
+
+### Fase 6 — O que deu certo
+
+- **RAG v3:** documento por estado exato, com `JOGADA` e `proibido`; prompt
+  termina em `JOGADA:`; 5 recusas em turnos de chat; seed varia.
+  - Recuperação: 7/7 com filtro de estado (5/7 só com embedding).
+  - Jogo: **1/1 em 7 movimentos**.
+  - Natureza: cópia da jogada resolvida.
+- **Solver determinístico:** o Python escolhe a jogada (ciclo/S1) e anima.
+  - Jogo: **1/1 em 7 movimentos**.
+  - Natureza: não é RAG; o Python decide.
+
+## 4. Por que o RAG puro não deu
+
+1. O modelo recupera a regra, mas não a converte em jogada.
+2. S1 (“disco 1 fica parado”) é o ponto cego: 0/10 em quase todos os braços.
+3. O 7B tem viés pelo ciclo alfabético A→B→C→A; inverte o ciclo ímpar
+   (C→A em vez de C→B).
+4. Feedback genérico, seed fixa e 3 recusas não mudam a escolha.
+5. Sem o Python escolher, não há garantia de 100%.
+6. O acerto de 3 discos sem RAG é memória; 4 discos expõe isso.
+
