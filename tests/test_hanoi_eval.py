@@ -6,6 +6,7 @@ from unittest import mock
 import requests
 
 import hanoi_eval
+import loop_passos
 import validator
 
 SOLUCAO = """A->C
@@ -128,6 +129,58 @@ class VerificarModelosTest(unittest.TestCase):
                 ),
                 1,
             )
+
+
+class SorteioCliTest(unittest.TestCase):
+    def test_sorteio_nao_consulta_ollama_e_grava_modo_correto(self):
+        conn = mock.MagicMock()
+        tentativa = loop_passos.TentativaPassos(
+            sucesso=True,
+            valida=True,
+            tempo=0.0,
+            movimentos=7,
+            etapas_ok=0,
+            resposta="A->C",
+        )
+        with (
+            mock.patch("hanoi_eval.verificar_modelos") as verificar,
+            mock.patch("hanoi_eval.obter_digest_modelo") as digest,
+            mock.patch("hanoi_eval.database.conectar", return_value=conn),
+            mock.patch("hanoi_eval.database.criar_tabelas"),
+            mock.patch(
+                "hanoi_eval.database.criar_execucao", return_value=99
+            ) as criar,
+            mock.patch("hanoi_eval.database.salvar_resumo"),
+            mock.patch("hanoi_eval.resumir", return_value={"discos": 3}),
+            mock.patch(
+                "hanoi_eval.loop_passos.executar_tentativa_passos",
+                return_value=tentativa,
+            ) as executar,
+        ):
+            codigo = hanoi_eval.main(
+                [
+                    "--estrategia",
+                    "sorteio",
+                    "--discos",
+                    "3",
+                    "--repeticoes",
+                    "1",
+                    "--seed-base",
+                    "5000",
+                ]
+            )
+
+        self.assertEqual(codigo, 0)
+        verificar.assert_not_called()
+        digest.assert_not_called()
+        parametros = criar.call_args.kwargs
+        self.assertEqual(parametros["modo"], "sorteio")
+        self.assertEqual(parametros["prompt_versao"], "sorteio")
+        self.assertEqual(parametros["modelo"], "sorteio")
+        self.assertIsNone(parametros["modelo_digest"])
+        self.assertEqual(executar.call_args.args[4], 5000)
+        self.assertEqual(executar.call_args.kwargs["modelo"], "sorteio")
+        self.assertIsNone(executar.call_args.kwargs["temperatura"])
 
 
 class DecomposicaoTest(unittest.TestCase):
