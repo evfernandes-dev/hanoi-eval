@@ -159,3 +159,34 @@ Nenhum braço chega a 90%; S1 é o ponto cego.
 - Construir corpus v3 para 4 discos, se for testar.
 - Decidir se o modo 2 fica como v3 (cópia) ou se o v2 (regra) volta ao menu.
 
+## 9. Anexo A — Pergunta, hipóteses e critérios
+
+**Pergunta:** o RAG por passo melhora a decisão do LLM pequeno na Torre de
+Hanói?
+
+**H1:** `rag-passo` supera `sem-contexto` e `irrelevante`.
+**H0:** não supera.
+
+**Critério pré-registrado:** ≥24/30 em 3 discos e ≥15/30 em 4 discos, com
+McNemar exato pareado p<0,05 contra os dois controles.
+
+**Resultado:** 0/30 em ambos; b=0, c=0, p=1,0. H1 rejeitada. O estudo é um
+resultado negativo, não uma falha de execução.
+
+**Secundários:** recuperação top-1; blocos com lista legal; efeito de
+temperatura; 3B vs 7B; cópia vs regra.
+
+## 10. Anexo B — Taxonomia de falhas
+
+| Falha | O que é | Exemplo |
+|---|---|---|
+| `fora_da_lista` | jogada ilegal | `A->C` com C tendo disco menor |
+| `ciclo` | volta a estado já visto | `B->A` em S1 |
+| `limite_tentativas` | 3 recusas no mesmo estado | modelo repete a mesma jogada |
+| `torre_incompleta` | jogadas legais, mas não fecha | 4 discos em 7 movimentos |
+| `timeout` | 7B em CPU/concorrência | 4 jogos ao mesmo tempo |
+| `formato` | resposta sem um único `X->Y` | texto com vários movimentos |
+
+Contagens: S1/S3/S5 = 0/10 em quase todos os braços do v9; o jogo para em
+3 recusas; o 4-discos sem RAG para em 7 movimentos.
+
