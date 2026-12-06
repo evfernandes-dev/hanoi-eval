@@ -2,6 +2,10 @@
 
 Experiment to see whether a small model (`qwen2.5:3b`) can solve the Tower of Hanoi with extra context and Python rules.
 
+## Stack
+
+`Python` · `Ollama` · `MySQL`
+
 ## How it works
 
 - Compares strategies: single prompt, RAG, state + legal moves, and random moves
