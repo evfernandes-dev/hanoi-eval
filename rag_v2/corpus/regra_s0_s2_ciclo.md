@@ -8,9 +8,9 @@ discos: 3
 
 Aplica-se em S0 e S2.
 
-Mova o disco 1 para o próximo pino do ciclo.
-Total ímpar: A->C, C->B, B->A.
-Total par: A->B, B->C, C->A.
 Com 3 discos (ímpar), o ciclo é A->C, C->B, B->A.
+Se o disco 1 está em A, o próximo pino é C.
+Se o disco 1 está em C, o próximo pino é B.
+Se o disco 1 está em B, o próximo pino é A.
 
-O destino é sempre legal: o disco 1 é o menor e pode ir para qualquer pino. Não mova outro disco nesta jogada.
+Não mova o disco 1 no sentido contrário. O destino é sempre legal.
