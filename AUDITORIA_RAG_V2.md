@@ -45,3 +45,43 @@ sequência de solução, com IDs e metadata.
   é pelo documento exato da situação.
 - Tudo é 3 discos (`discos: 3`); 4 discos não tem corpus.
 
+## 3. Recuperação
+
+**Consulta:** “Situação S1: o disco 1 foi o último movido. Total de discos: 3
+(ímpar). Último disco movido: disco 1. Estado atual: ... Movimentos legais: ...
+Regra aplicável à situação S1.”
+
+**Resultado medido** (`avaliar_rag_v2.py`, 7 estados):
+
+- Antigo (`knowledge/`): 7/7, scores 0,89–0,94.
+- Novo (`rag_v2/`): 7/7, scores 0,82–0,86.
+- Variantes sem estado, sem legais e só situação: 7/7 em todas.
+
+**Leitura:** o cabeçalho da situação decide a recuperação. Estado e legais não
+mudam o top-1. A busca é **seleção por chave de situação**, não descoberta
+semântica; o embedding é quase decorativo.
+
+**Defeito P0:** `rag_v2.buscar` não filtra pelo hash atual dos documentos. O
+`indexar` insere uma linha nova quando o documento muda, mas a busca lê todas
+as linhas daquele modelo. Versões antigas do mesmo arquivo continuam
+recuperáveis. O `rag.buscar` antigo faz esse filtro; o v2 não.
+
+## 4. Prompt e loop
+
+**Prompt:** estado, último disco, “Regra desta situação (aplique-a):”, texto
+recuperado, lista legal no fim, “escolha um”.
+
+**Loop:** 3 recusas por estado; recusa = movimento fora da lista ou retorno a
+estado já visto; 14 movimentos no máximo; seed fixa por tentativa.
+
+**Defeitos:**
+
+- O modelo ignora a lista legal mesmo com ela no fim: no estado
+  `A=[3] B=[2] C=[1]` escolheu `A->C` (ilegal) em vez de `B->A, C->A, C->B`.
+- A rejeição é genérica (“use um movimento da lista legal”) e não diz qual
+  movimento foi recusado nem por quê.
+- A seed não muda entre recusas; a única variação vem do texto da rejeição.
+- 3 recusas é pouco para um 7B lento; o jogo encerra a tentativa cedo.
+- Em CPU, o 7B estoura timeout quando há mais de um jogo rodando; não é
+  defeito do RAG, mas inviabiliza a demonstração concorrente.
+
