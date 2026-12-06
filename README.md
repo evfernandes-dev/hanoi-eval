@@ -43,6 +43,10 @@ reason when a move is rejected.
 
 If the command is not found, run `python hanoiplay.py` from the project folder.
 
+For a side-by-side demo, the same game runs headless:
+`python hanoiplay.py --modo rag|prompt|python --temperatura 0 --repeticoes 5`
+(prompt = no context; python = state + legal moves, one call per move).
+
 Option 1 (`RAG com solucao`) retrieves a ready-made answer from `demo/` and
 always solves 3 discs. That is a lookup demo, not the experiment: option 2 is
 the rule-based RAG, and its measured result (0/30) is in
