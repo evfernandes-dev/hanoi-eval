@@ -92,7 +92,10 @@ def mostrar(execucao_id):
     ultimo = registros[-1] if registros else None
 
     print()
-    print(f"Chamadas ao Ollama: {chamadas}")
+    if execucao["modo"] == "sorteio":
+        print(f"Decisões registradas (sem modelo): {chamadas}")
+    else:
+        print(f"Chamadas ao Ollama: {chamadas}")
     print(f"Movimentos aplicados: {aplicados}")
     print(f"Ciclos rejeitados: {ciclos}")
     if ultimo is None:
@@ -108,7 +111,13 @@ def mostrar(execucao_id):
         print(f"resolveu: {ultimo['resolveu']}")
     print()
     print("Fonte: MySQL, tabelas execucoes e resultados")
-    print("Execucao real do Qwen2.5 3B (v6). Fonte: MySQL")
+    if execucao["modo"] == "sorteio":
+        print("Controle por sorteio (sem modelo). Fonte: MySQL")
+    else:
+        print(
+            "Execucao real do Qwen2.5 3B "
+            f"(prompt {execucao['prompt_versao']}). Fonte: MySQL"
+        )
     return 0
 
 
