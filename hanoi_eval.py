@@ -1065,14 +1065,18 @@ def resumir(estrategia, discos, tentativas, repeticoes=None, versao_prompt=None)
 
 
 def aplicar_configuracoes(args):
-    """Aplica --temperatura ao config do processo.
+    """Aplica --temperatura e --modelo ao config do processo.
 
     Devolve uma mensagem de erro, ou None quando está tudo certo.
     """
-    if args.temperatura is not None:
-        if not 0.0 <= args.temperatura <= 2.0:
+    temperatura = getattr(args, "temperatura", None)
+    if temperatura is not None:
+        if not 0.0 <= temperatura <= 2.0:
             return "temperatura deve ficar entre 0 e 2"
-        config.TEMPERATURA = args.temperatura
+        config.TEMPERATURA = temperatura
+    modelo = getattr(args, "modelo", None)
+    if modelo:
+        config.MODELO = modelo.strip()
     return None
 
 
@@ -1115,6 +1119,11 @@ def main(argv=None):
         type=float,
         default=None,
         help="Temperatura de amostragem (padrão: config.py, 0,5).",
+    )
+    parser.add_argument(
+        "--modelo",
+        default=None,
+        help="Modelo do Ollama (padrão: config.py, qwen2.5:3b).",
     )
     args = parser.parse_args(argv)
 

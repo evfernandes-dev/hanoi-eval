@@ -673,6 +673,18 @@ class ConfiguracoesCliTest(unittest.TestCase):
             hanoi_eval.main(["--estrategia", "baseline", "--temperatura", "3"]), 1
         )
 
+    def test_modelo_vai_para_o_config(self):
+        original = config.MODELO
+        try:
+            self.assertIsNone(
+                hanoi_eval.aplicar_configuracoes(
+                    SimpleNamespace(temperatura=None, modelo="llama3.2:1b")
+                )
+            )
+            self.assertEqual(config.MODELO, "llama3.2:1b")
+        finally:
+            config.MODELO = original
+
 
 if __name__ == "__main__":
     unittest.main()
