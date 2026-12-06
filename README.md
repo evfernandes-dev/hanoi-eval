@@ -1,26 +1,37 @@
 # Hanoi AI Lab
 
-Experiment to see whether a small model (`qwen2.5:3b`) can solve the Tower of Hanoi with extra context and Python rules.
+Can a small LLM solve the Tower of Hanoi with RAG? This lab measures retrieval
+and decision separately.
 
 ## Stack
 
 `Python` · `Ollama` · `MySQL`
 
-## How it works
+## What it shows
 
-- Compares strategies: single prompt, RAG, state + legal moves, and random moves
-- Every move is validated in code — the model never grades itself
-- Saves runs to MySQL and generates a report
+- **Retrieval worked:** the right rule came back in 252/252 states.
+- **The 3B model still failed:** `rag-passo` 0/30 in 3 and 4 discs, same as the
+  no-context and irrelevant controls; McNemar p=1.0.
+- **The 7B model did not fix it:** 7/21 in the per-state test, with S1/S3/S5
+  mostly zero. Without RAG it solved 3 discs from memory and, with 4 discs,
+  produced 7 moves and stopped — the 3-disc sequence.
+- **What completes the tower:** a state-keyed RAG (v3) that retrieves the
+  resolved move, and a deterministic Python solver. Both finish in 7 moves;
+  neither is evidence of the model reasoning. v3 copies, the solver decides.
 
 ## Result
 
-The RAG strategy missed all 30 runs. The block strategy — state + legal moves at every step — solved 10/10 at temperature 0.
+The measured result is negative: RAG did not make the model apply the rule.
+The block strategy (state + legal moves) solved 10/10 at temperature 0 with
+the 3B model, which shows the bottleneck was applying the rule, not retrieving
+it.
 
-Details in [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
+Details in [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md) and
+[AUDITORIA_FINAL.md](AUDITORIA_FINAL.md).
 
 ## Run
 
-Needs Ollama (`qwen2.5:7b` for the game; the measured result above used
+Needs Ollama (`qwen2.5:7b` for the game; the measured result used
 `qwen2.5:3b`) and MySQL 8.
 
 ```bash
@@ -38,17 +49,19 @@ python -m unittest discover -s tests -t .
 
 ## Game
 
-Type `hanoiplay` in a new terminal. The menu asks for RAG on/off, the
-temperature and how many attempts; the board is drawn at every move, with the
-reason when a move is rejected.
+Type `hanoiplay` in a new terminal (or `python hanoiplay.py`). The menu asks
+the number of discs (3 or 4), the mode, the temperature and how many attempts.
 
-If the command is not found, run `python hanoiplay.py` from the project folder.
+| Option | What it does |
+|---|---|
+| 1 | copies a ready-made solution from `demo/` (5/5, 7 moves) |
+| 2 | RAG v3: retrieves the document for the exact state and copies `JOGADA` (1/1, 7 moves) |
+| 3 | no RAG: the model plays alone (0/5; 4 discs recites the 3-disc sequence) |
+| 4 | Python solver: deterministic, does not call the model (1/1, 7 moves) |
+
+Options 1 and 2 are lookup/copy, not reasoning. Option 4 is Python deciding.
+Option 3 is the only one where the model plays alone.
 
 For a side-by-side demo, the same game runs headless:
-`python hanoiplay.py --modo rag|prompt|python --temperatura 0 --repeticoes 5`
-(prompt = no context; python = state + legal moves, one call per move).
-
-Option 1 (`RAG com solucao`) retrieves a ready-made answer from `demo/` and
-always solves 3 discs. That is a lookup demo, not the experiment: option 2 is
-the rule-based RAG, and its measured result (0/30) is in
-[docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
+`python hanoiplay.py --discos 3 --modo rag|sem|solver --temperatura 0.5 --repeticoes 1`
+(`rag` = RAG v3 by state, `sem` = no context, `solver` = Python decides).
