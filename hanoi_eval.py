@@ -1064,6 +1064,18 @@ def resumir(estrategia, discos, tentativas, repeticoes=None, versao_prompt=None)
     }
 
 
+def aplicar_configuracoes(args):
+    """Aplica --temperatura ao config do processo.
+
+    Devolve uma mensagem de erro, ou None quando está tudo certo.
+    """
+    if args.temperatura is not None:
+        if not 0.0 <= args.temperatura <= 2.0:
+            return "temperatura deve ficar entre 0 e 2"
+        config.TEMPERATURA = args.temperatura
+    return None
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Laboratório Torre de Hanói com LLM local."
@@ -1098,7 +1110,18 @@ def main(argv=None):
         choices=("v5a", "v5b", "v6", "v6b"),
         default=config.VERSAO_PROMPT,
     )
+    parser.add_argument(
+        "--temperatura",
+        type=float,
+        default=None,
+        help="Temperatura de amostragem (padrão: config.py, 0,5).",
+    )
     args = parser.parse_args(argv)
+
+    erro_config = aplicar_configuracoes(args)
+    if erro_config:
+        print(f"ERRO: {erro_config}.")
+        return 1
 
     if args.discos < 1 or args.repeticoes < 1:
         print("ERRO: discos e repetições devem ser maiores que zero.")

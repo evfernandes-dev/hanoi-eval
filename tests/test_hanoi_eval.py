@@ -1,10 +1,12 @@
 import io
 import json
 import unittest
+from types import SimpleNamespace
 from unittest import mock
 
 import requests
 
+import config
 import hanoi_eval
 import loop_passos
 import validator
@@ -653,6 +655,23 @@ class ExecutarBlocosV6Test(unittest.TestCase):
 
         status = [chamada.kwargs["status"] for chamada in registrar.call_args_list]
         self.assertIn("ciclo", status)
+
+
+class ConfiguracoesCliTest(unittest.TestCase):
+    def test_temperatura_valida_vai_para_o_config(self):
+        original = config.TEMPERATURA
+        try:
+            self.assertIsNone(
+                hanoi_eval.aplicar_configuracoes(SimpleNamespace(temperatura=0.9))
+            )
+            self.assertEqual(config.TEMPERATURA, 0.9)
+        finally:
+            config.TEMPERATURA = original
+
+    def test_temperatura_fora_da_faixa_recusa(self):
+        self.assertEqual(
+            hanoi_eval.main(["--estrategia", "baseline", "--temperatura", "3"]), 1
+        )
 
 
 if __name__ == "__main__":
