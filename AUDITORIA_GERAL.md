@@ -1,5 +1,10 @@
 # Auditoria geral — Hanoi AI Lab
 
+> **Atualização (HEAD `30060bc`):** o "1 sucesso" e o "0/5" do 7B sem RAG são
+> de modos diferentes (jogo com scaffold vs solução inteira); não são a mesma
+> medida. As correções recentes já estão commitadas. Ver
+> [RESULTADOS.md](RESULTADOS.md).
+
 ## 1. Objetivo
 
 Testar se um LLM pequeno (qwen2.5:3b, depois 7b) resolve a Torre de Hanói
@@ -64,7 +69,8 @@ Nenhum braço chega a 90%; S1 continua o ponto cego.
 - Instalado (4,7 GB) em CPU, 7,7 GB de RAM, sem GPU. Primeira resposta ~60 s.
 - Experimento B (7 estados × 3 seeds): regras v2 7/21; exemplos 7/21;
   exemplos + contraste 5/21; recuperação 21/21.
-- Sem RAG, 3 discos: resolveu 1 vez em 7 movimentos.
+- Sem RAG, 3 discos: no modo jogo (scaffold), resolveu 1 vez em 7 movimentos;
+  no modo solução inteira, 0/5.
 - Sem RAG, **4 discos: 7 movimentos e torre incompleta** — recitou a sequência
   de 3 discos. Evidência forte de memória, não raciocínio.
 
@@ -103,11 +109,13 @@ Nenhum braço chega a 90%; S1 continua o ponto cego.
 
 - Opção 1: cópia da solução (5/5, 7 movimentos).
 - Opção 2: RAG v3 (documento por estado, cópia) — 1/1 no teste.
-- Opção 3: sem RAG (0/5; 4 discos recita 7 movimentos).
+- Opção 3: sem RAG, modo solução inteira (0/5); o modo jogo com scaffold
+  resolveu 1 vez em 7 movimentos. 4 discos: recita 7 movimentos.
 - Opção 4: solver determinístico (1/1, 7 movimentos).
 - RAG v2 (regra abstrata) permanece no código para comparação; falha em S1.
-- Repos: hanoi-eval até `e4512a5`; estoque-ia até `3784475`. Correções recentes
-  (hash, corpus, solver, v3) estão locais, sem commit.
+- Repos: hanoi-eval até `e4512a5` na época; HEAD atual `e96f401`;
+  estoque-ia até `3784475`. Correções recentes (hash, corpus, solver, v3)
+  estão commitadas.
 
 ## 7. Lições para o LinkedIn
 
