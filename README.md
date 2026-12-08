@@ -18,28 +18,45 @@ and 4 discs if we give it the rule?
 - RAG retrieves the rule (or a resolved example) before the answer.
 - The main conditions run 30 times with fixed seeds.
 - Context controls: no context, irrelevant context, random moves.
+- The main result is per episode; the ablations also report per decision.
 
 ## What happened
 
-| What was tested | Result |
-|---|---|
-| Right rule retrieved | 252/252 |
-| 3B with the rule | 0/30 |
-| 3B without context | 0/30 |
-| 7B with the rule | 7/21 |
-| 4 discs, no RAG | 7 moves, incomplete |
+The unit matters. `0/30` is 30 complete episodes; `7/21` is 21 isolated
+decisions. Do not compare the two directly.
 
-The 4-disc case is the clearest: it produced the 7 moves of the 3-disc
-solution and stopped. It memorized a sequence; it did not reason about 4 discs.
+| What was tested | Unit | Result |
+|---|---|---|
+| Right rule retrieved (3 situation docs) | top-1 | 252/252 |
+| 3B, v7, with the rule | 30 episodes | 0/30 |
+| 3B, v7, no context | 30 episodes | 0/30 |
+| 3B, v7, irrelevant context | 30 episodes | 0/30 |
+| 3B, v7, random policy | 30 episodes | 3/30 |
+| 3B, v6 procedural prompt, no RAG | 10 episodes | 9/10 |
+| 7B, experiment B, rule | 21 decisions | 7/21 |
+| 4 discs, no RAG (7B) | 1 episode | 7 moves, incomplete |
+
+The 4-disc main conditions were 0/30 in all four arms (rule, no context,
+irrelevant, random). The 0/30 is real for the v7 prompt. It is not the
+model's ceiling: the v6 procedural prompt made 9/10 in a 10-episode pilot.
+The 7B `7/21` is a per-decision rate, not seven wins. The 3/30 random result
+is not statistically different from 0/30 (Fisher one-sided ≈ 0.12); it is
+noise.
+
+The 4-disc case is the clearest anecdote: it produced the 7 moves of the
+3-disc solution and stopped. It memorized a sequence; it did not reason about
+4 discs. That is one episode, not a rate.
 
 ## What I learned
 
-1. **RAG delivers knowledge, not execution.** The right text arrived; the model
-   still could not apply it.
+1. **RAG delivers knowledge, not execution.** The right text arrived; the
+   model still could not apply it.
 2. **A small model copies an answer but does not apply a rule.** A ready-made
    solution works; an abstract rule does not.
-3. **A negative result is still a result.** With pre-registration and controls,
-   0/30 is evidence, not a failed demo.
+3. **The prompt is a variable, not a detail.** A procedural prompt (v6) made
+   9/10; the rule prompt (v7) made 0/30. The format was the biggest lever.
+4. **A negative result is still a result.** With pre-registration and controls,
+   0/30 is evidence, not a failed demo — as long as the unit is stated.
 
 ## Run
 
