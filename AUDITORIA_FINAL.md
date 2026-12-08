@@ -133,8 +133,10 @@ Nenhum braço chega a 90%; S1 é o ponto cego.
 | 3 | sem RAG | 0/5; 4 discos recita 7 movimentos |
 | 4 | solver determinístico | 1/1, 7 movimentos |
 
-- Repos: `hanoi-eval` até `e4512a5`; `estoque-ia` até `3784475`.
-- Correções recentes (hash, corpus, solver, v3) estão locais, sem commit.
+- Repos: `hanoi-eval` até `e4512a5` na época; HEAD atual `e96f401`;
+  `estoque-ia` até `3784475`.
+- Correções recentes (hash, corpus, solver, v3) estão commitadas no HEAD
+  `e96f401`.
 - `AUDITORIA_RAG_V2.md`, `AUDITORIA_GERAL.md` e este arquivo documentam a
   trilha.
 
