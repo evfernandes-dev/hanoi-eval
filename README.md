@@ -2,6 +2,16 @@
 
 This is a lab, not a demo of success.
 
+> **For AI engineering reviewers:** this is a reproducible lab, not a success
+> demo. It compares retrieval architectures under a deterministic validator,
+> keeps negative results, and ships 210 tests. The headline finding is
+> deliberately uncomfortable: the right context can arrive and the small model
+> still fail to execute it.
+
+**Latest addition (commit `19c200e`):** a terminal game with four RAG retrieval
+architectures, 18 new tests, and a retrieval check that exposes where dense
+embeddings fail on structured state.
+
 The goal is to understand how a small language model behaves when it has to
 solve the Tower of Hanoi with and without RAG. Getting it right is not the
 point — understanding why it gets it wrong is.
@@ -58,10 +68,84 @@ The 4-disc case is the clearest anecdote: it produced the 7 moves of the
 4. **A negative result is still a result.** With pre-registration and controls,
    0/30 is evidence, not a failed demo — as long as the unit is stated.
 
+## RAG v4: four retrieval architectures
+
+The terminal game adds a second, controlled experiment. The corpus is synthetic:
+every legal state for 3 or 4 discs (27/81 documents), each with the optimal move
+to C computed by BFS. All four styles share the same corpus, prompt, model and
+validator; only the retrieval path changes. Because the document contains the
+move, the unit is **retrieval + copy**, not abstract reasoning.
+
+| Style | Technical name | Mechanism | Top-1 on optimal path (3 / 4) |
+|---|---|---|---|
+| Hybrid | Hybrid Retrieval (dense + sparse) | cosine + BM25, min-max, 0.85 lexical | 7/7 · 15/15 |
+| Multi-query | Multi-Query Retrieval (query expansion) | 4 rewrites, top-3 each, RRF | 7/7 · 15/15 |
+| Hierarchical | Hierarchical / parent-child retrieval | route by largest-disk group, then hybrid in children | 7/7 · 15/15 |
+| Corrective | Corrective RAG (CRAG) | dense → verify state → lexical/hybrid fallback | 7/7 · 15/15 |
+
+Top-1 is measured on the 7/15 states of the optimal path, not on all 27/81
+states. The corpus check does cover every state.
+
+The implementations are composable: multi-query and hierarchical reuse the
+hybrid retriever, and corrective reuses the lexical fallback. They are
+orchestration variants, not four independent code paths.
+
+### The finding that shaped the design
+
+`nomic-embed-text` ranked the exact state document **0/7** on the 3-disc path;
+in 4 discs it fell as low as **76th**. The states are permutations of pins, and
+dense embeddings treat them as similar. BM25 with an atomic `a=[3,2]` token
+(pin + contents) fixed the ranking: **7/7** and **15/15**. The hybrid keeps both
+signals; multi-query and hierarchical reuse that fusion; corrective adds a
+deterministic verifier and falls back when dense top-1 is wrong.
+
+### Engineering decisions
+
+- **Exact identifiers need exact tokens.** Tokenizing `pin=[disks]` as one unit
+  is the difference between a lexical retriever that works and one that cannot
+  distinguish `A=[3,2] B=[] C=[1]` from `A=[] B=[1] C=[3,2]`.
+- **Fusion is a design choice, not a detail.** The hybrid uses weighted min-max
+  (0.85 lexical); multi-query uses RRF (k=60) because the four rankings have
+  different score scales.
+- **Retrieval and verification are separate.** Corrective RAG checks
+  `doc.estado == current state`; the verifier is deterministic and does not ask
+  the model to grade itself.
+- **Tested without network.** 210 tests; the retrieval/corpus tests use a fake
+  embedder and do not require Ollama.
+
+### What I would defend in an interview
+
+- Dense retrieval is not a default answer for structured identifiers.
+- The negative result (0/7 dense) motivated the hybrid; it was not a preference.
+- The corpus contains the answer, so the experiment measures retrieval + copy.
+  It does **not** claim the model learned to solve the puzzle.
+- The sample is small (7/15 path states); the numbers are demonstrative, not a
+  powered benchmark.
+
+Run the retrieval check without the chat model:
+
+```bash
+python rag_v4.py --verificar --discos 3
+python rag_v4.py --verificar --discos 4
+```
+
+### Engineering signal (for reviewers)
+
+| Area | Evidence |
+|---|---|
+| Retrieval architecture | Hybrid, multi-query, hierarchical and corrective RAG on one corpus |
+| Evaluation | Top-1 exact-state retrieval separated from move accuracy |
+| Diagnosis | Dense failure on structured identifiers; BM25 fix; weighted fusion |
+| Software quality | 210 tests; deterministic validator; no LangChain/vector DB |
+| Local LLM stack | Ollama, `qwen2.5:7b`, `nomic-embed-text`, reproducible seeds |
+
+Code: [rag_v4.py](rag_v4.py) and [tests/test_rag_v4.py](tests/test_rag_v4.py).
+
 ## Run
 
 Needs Ollama (`qwen2.5:7b` for the game; the measured result used
-`qwen2.5:3b`) and MySQL 8.
+`qwen2.5:3b`) and MySQL 8 for the historical runner. The v4 game needs only
+Ollama; its corpus is built in memory.
 
 ```bash
 python -m venv .venv
@@ -101,6 +185,17 @@ every legal state and the optimal move to C, so they measure retrieval + copy,
 not abstract rule application. The history line after each move shows what the
 retriever did: dense/lexical ranks, the four queries, the group route, or
 whether the corrective pass fired.
+
+Example diagnostics (3 discs, hybrid):
+
+```text
+lance 1: A->C  ok [E-AAA · denso #4, lexical #1]
+lance 2: A->B  ok [E-AAC · denso #9, lexical #1]
+lance 3: C->B  ok [E-ABC · denso #12, lexical #1]
+...
+lance 7: A->C  ok [E-CCA · denso #12, lexical #1]
+resolveu em 7 movimentos
+```
 
 If you want to see the model **trying step by step with the legal list**, use
 the hidden CLI mode: `python hanoiplay.py --discos 3 --modo python`. If you
