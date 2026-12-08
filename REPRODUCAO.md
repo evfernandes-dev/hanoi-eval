@@ -51,13 +51,29 @@ python experimento_v9.py --etapa por-estado --seeds 10
 
 O JSON bruto fica em `experimento_v9/resultados.json`.
 
+## Jogo v4 (3 ou 4 discos, quatro estilos)
+
+```bash
+python rag_v4.py --verificar --discos 3
+python rag_v4.py --verificar --discos 4 --estilo corretivo
+
+python hanoiplay.py --modo v4 --estilo hibrido --discos 3 --temperatura 0.5
+python hanoiplay.py --modo v4 --estilo multi_query --discos 4
+python hanoiplay.py --modo v4 --estilo hierarquico --discos 4
+python hanoiplay.py --modo v4 --estilo corretivo --discos 3
+```
+
+A verificação usa o Ollama só para os embeddings (`nomic-embed-text`); não
+chama o modelo de chat. O corpus é sintético (27/81 estados) e o detalhe dos
+estilos está em [RAG_V4.md](RAG_V4.md).
+
 ## Testes
 
 ```bash
 python -m unittest discover -s tests -t .
 ```
 
-192 testes; os de integração pulam sem Ollama/MySQL.
+210 testes; os de integração pulam sem Ollama/MySQL.
 
 ## O que esperar
 

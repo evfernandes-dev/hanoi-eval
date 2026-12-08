@@ -19,6 +19,7 @@ import hanoi_eval
 import rag
 import rag_v2
 import rag_v3
+import rag_v4
 import validator
 
 DISCOS = 3
@@ -677,6 +678,116 @@ def jogar_rag_v3(temperatura, tentativas, seed_base=7000):
     return acertos
 
 
+def jogar_rag_v4(estilo, temperatura, tentativas, seed_base=7000):
+    """RAG v4: quatro estilos de recuperação; o modelo copia a JOGADA."""
+    print(f"  indexando {3 ** DISCOS} estados para o RAG v4 ({estilo})...")
+    indice = rag_v4.Indice(DISCOS)
+    acertos = 0
+    nome = rag_v4.NOMES[estilo]
+    contexto = rag_v4.DESCRICOES[estilo]
+    for numero in range(1, tentativas + 1):
+        estado = validator.estado_inicial(DISCOS)
+        ultimo = None
+        visitados = {_chave(estado)}
+        historico = []
+        rotulo = f"RAG v4 · {nome} · T={temperatura:g} · tentativa {numero}"
+        desenhar(rotulo, contexto, estado, "consultando o modelo...", [])
+        venceu = False
+        for passo in range(1, 2 * (2**DISCOS - 1) + 1):
+            legais = validator.movimentos_legais(estado)
+            rec = rag_v4.recuperar(indice, estilo, estado, ultimo, legais)
+            if rec.doc is None or not rec.doc.jogada:
+                desenhar(
+                    rotulo,
+                    contexto,
+                    estado,
+                    "\033[31msem documento para este estado\033[0m",
+                    historico,
+                )
+                break
+            mensagens = [
+                {"role": "system", "content": rag_v4.SISTEMA},
+                {
+                    "role": "user",
+                    "content": rag_v4.montar_prompt(
+                        estado, rec.doc, legais, rec.resumo
+                    ),
+                },
+            ]
+            aceito = None
+            for recusa in range(rag_v4.MAX_RECUSAS):
+                seed = seed_base + (numero - 1) * 100 + passo * 10 + recusa
+                resposta = rag_v4.chat(
+                    mensagens, seed, temperatura, config.MODELO
+                )
+                jogada = rag_v4.extrair_jogada(resposta)
+                erro = rag_v4.validar(estado, ultimo, jogada, legais, visitados)
+                if erro is None:
+                    aceito = jogada
+                    break
+                desenhar(
+                    rotulo,
+                    contexto,
+                    estado,
+                    f"\033[33mrejeitada ({recusa + 1}/{rag_v4.MAX_RECUSAS}): "
+                    f"{erro}\033[0m",
+                    historico,
+                )
+                mensagens.append(
+                    {"role": "assistant", "content": (resposta or "").strip()}
+                )
+                mensagens.append(
+                    {
+                        "role": "user",
+                        "content": (
+                            f"Rejeitada: {erro}. Releia a linha JOGADA do "
+                            f"documento ({rec.doc.jogada}) e copie "
+                            "exatamente.\nJOGADA:"
+                        ),
+                    }
+                )
+            if aceito is None:
+                desenhar(
+                    rotulo,
+                    contexto,
+                    estado,
+                    f"\033[31m{rag_v4.MAX_RECUSAS} recusas no mesmo "
+                    "estado\033[0m",
+                    historico,
+                )
+                time.sleep(1.0)
+                break
+            estado, disco = rag_v4.aplicar_jogada(estado, aceito)
+            ultimo = disco
+            visitados.add(_chave(estado))
+            detalhe = rag_v4.detalhe_recuperacao(rec, estilo)
+            historico.append(
+                f"lance {passo}: {aceito}  ok [{rec.doc.id} · {detalhe}]"
+            )
+            desenhar(
+                rotulo,
+                contexto,
+                estado,
+                f"\033[32mlance {passo}: {aceito}\033[0m",
+                historico,
+            )
+            time.sleep(0.45)
+            if estado["C"] == list(range(DISCOS, 0, -1)):
+                venceu = True
+                break
+        if venceu:
+            desenhar(
+                rotulo,
+                contexto,
+                estado,
+                f"\033[32mresolveu em {passo} movimentos\033[0m",
+                historico,
+            )
+        acertos += int(venceu)
+        time.sleep(0.8)
+    return acertos
+
+
 def perguntar(texto, padrao):
     try:
         resposta = input(f"  {texto} [{padrao}]: ").strip()
@@ -693,12 +804,25 @@ def escolher_discos():
 def escolher_rag():
     print()
     print("  RAG?")
-    print("    1) RAG com solução")
-    print("    2) RAG v3 (documento por estado)")
-    print("    3) sem RAG")
-    print("    4) lógica Python (solver)")
+    print("    1) v4 híbrido        (embedding + palavra exata)")
+    print("    2) v4 multi-query    (4 reescritas da pergunta)")
+    print("    3) v4 hierárquico    (resumo do grupo -> estado)")
+    print("    4) v4 corretivo      (avalia o documento e busca de novo)")
+    print("    5) v3                (documento por estado)")
+    print("    6) solução pronta    (demo)")
+    print("    7) sem RAG")
+    print("    8) lógica Python     (solver)")
     escolha = perguntar("escolha", "1")
-    return {"2": "v2", "3": "sem", "4": "solver"}.get(escolha, "demo")
+    return {
+        "1": ("v4", "hibrido"),
+        "2": ("v4", "multi_query"),
+        "3": ("v4", "hierarquico"),
+        "4": ("v4", "corretivo"),
+        "5": ("v2", "hibrido"),
+        "6": ("demo", "hibrido"),
+        "7": ("sem", "hibrido"),
+        "8": ("solver", "hibrido"),
+    }.get(escolha, ("v4", "hibrido"))
 
 
 def escolher_temperatura():
@@ -722,9 +846,11 @@ def escolher_tentativas():
         print("  use um número de 1 a 5")
 
 
-def rodar(modo, temperatura, tentativas, seed_base=7000):
+def rodar(modo, temperatura, tentativas, seed_base=7000, estilo="hibrido"):
     if modo == "solver":
         return jogar_solver(temperatura, tentativas, seed_base)
+    if modo == "v4":
+        return jogar_rag_v4(estilo, temperatura, tentativas, seed_base)
     if modo == "v2":
         return jogar_rag_v3(temperatura, tentativas, seed_base)
     if modo == "python":
@@ -764,11 +890,24 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Torre de Hanói com o qwen.")
     parser.add_argument(
         "--modo",
-        choices=("rag", "prompt", "demo", "regras", "sem", "python", "solver"),
+        choices=(
+            "rag",
+            "prompt",
+            "demo",
+            "regras",
+            "sem",
+            "python",
+            "solver",
+            "v4",
+        ),
+    )
+    parser.add_argument(
+        "--estilo", choices=rag_v4.ESTILOS, default="hibrido"
     )
     parser.add_argument("--discos", type=int, choices=(3, 4), default=None)
     parser.add_argument("--temperatura", type=float, default=None)
     parser.add_argument("--repeticoes", type=int, default=None)
+    parser.add_argument("--modelo", default=None)
     parser.add_argument("--seed-base", type=int, default=7000)
     args = parser.parse_args(argv)
 
@@ -776,6 +915,9 @@ def main(argv=None):
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
         pass
+
+    if args.modelo:
+        config.MODELO = args.modelo.strip()
 
     if args.discos:
         DISCOS = args.discos
@@ -788,7 +930,13 @@ def main(argv=None):
         temperatura = 0.5 if args.temperatura is None else args.temperatura
         tentativas = 1 if not args.repeticoes else args.repeticoes
         try:
-            acertos = rodar(modo, temperatura, tentativas, args.seed_base)
+            acertos = rodar(
+                modo,
+                temperatura,
+                tentativas,
+                args.seed_base,
+                args.estilo,
+            )
         except Exception as erro:  # noqa: BLE001 - aviso curto no CLI
             print(f"  erro: {erro}")
             return 1
@@ -799,17 +947,20 @@ def main(argv=None):
     print()
     print("  \033[1mHANÓI\033[0m · você escolhe, o qwen joga")
     DISCOS = escolher_discos()
-    modo = escolher_rag()
+    modo, estilo = escolher_rag()
     if DISCOS != 3 and modo in ("v2", "demo"):
         print(
             "\n  esse modo só existe com 3 discos. "
-            "Para 4 discos, use 3 (sem RAG) ou 4 (lógica Python)."
+            "Para 4 discos, use um estilo do RAG v4, sem RAG "
+            "ou a lógica Python."
         )
         return main()
     temperatura = escolher_temperatura()
     tentativas = escolher_tentativas()
     try:
-        acertos = rodar(modo, temperatura, tentativas)
+        acertos = rodar(
+            modo, temperatura, tentativas, estilo=estilo
+        )
     except Exception as erro:  # noqa: BLE001 - aviso curto no jogo
         print(f"\n  não deu para rodar: {erro}")
         return 1

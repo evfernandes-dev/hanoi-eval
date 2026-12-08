@@ -83,28 +83,42 @@ control arms are in [REPRODUCAO.md](REPRODUCAO.md).
 ## Play
 
 Type `hanoiplay` (or `python hanoiplay.py`). It asks for 3 or 4 discs, the
-mode, the temperature and how many attempts.
+RAG style, the temperature and how many attempts.
 
 | Option | What it does | Who decides |
 |---|---|---|
-| 1 | copies a ready solution from `demo/` | copy |
-| 2 | RAG v3: retrieves the document for the exact state | copy |
-| 3 | no RAG: the model plays alone (open loop) | model |
-| 4 | deterministic solver | Python |
+| 1 | RAG v4 hybrid: embedding + exact word, fused | copy |
+| 2 | RAG v4 multi-query: 4 rewrites, results fused | copy |
+| 3 | RAG v4 hierarchical: group summary, then the state | copy |
+| 4 | RAG v4 corrective: grades the doc and searches again | copy |
+| 5 | RAG v3: retrieves the document for the exact state | copy |
+| 6 | copies a ready solution from `demo/` | copy |
+| 7 | no RAG: the model plays alone (open loop) | model |
+| 8 | deterministic solver | Python |
+
+The four v4 styles work with 3 and 4 discs. They use a synthetic corpus with
+every legal state and the optimal move to C, so they measure retrieval + copy,
+not abstract rule application. The history line after each move shows what the
+retriever did: dense/lexical ranks, the four queries, the group route, or
+whether the corrective pass fired.
 
 If you want to see the model **trying step by step with the legal list**, use
 the hidden CLI mode: `python hanoiplay.py --discos 3 --modo python`. If you
-want to see the tower **finished**, choose 1, 2 or 4.
+want to see the tower **finished**, choose 1, 2, 3, 4, 5, 6 or 8.
 
 Headless version:
 
 ```bash
-python hanoiplay.py --discos 3 --modo rag|sem|solver|python --temperatura 0.5 --repeticoes 1
+python hanoiplay.py --discos 3 --modo v4 --estilo corretivo --temperatura 0.5
+python hanoiplay.py --discos 4 --modo v4 --estilo multi_query --repeticoes 1
 ```
+
+`--estilo` accepts `hibrido`, `multi_query`, `hierarquico` and `corretivo`.
+`--modelo` overrides `config.py` (default `qwen2.5:7b`).
 
 ## Tests
 
-192 tests; the integration ones skip when Ollama/MySQL are unavailable.
+210 tests; the integration ones skip when Ollama/MySQL are unavailable.
 
 ```bash
 python -m unittest discover -s tests -t .
@@ -112,6 +126,7 @@ python -m unittest discover -s tests -t .
 
 ## Read more
 
+- [RAG_V4.md](RAG_V4.md) — the four retrieval styles, corpus and diagnostics.
 - [RESULTADOS.md](RESULTADOS.md) — canonical table, units and caveats.
 - [REPRODUCAO.md](REPRODUCAO.md) — exact commands, models and data gaps.
 - [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md) — protocol and measured results.
