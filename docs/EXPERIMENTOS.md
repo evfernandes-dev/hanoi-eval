@@ -47,8 +47,9 @@ no McNemar.
 
 ## Execuções fora da análise
 
-- Inválidas: #92 (23/30, sessão interrompida), #94 (28/30, MySQL caiu), #98
-  (3/30, processo morto), #100 (1/30, processo e `llama-server` mortos).
+- Inválidas: #92 (23 de 30 tentativas registradas; sessão interrompida), #94
+  (28 de 30 tentativas; MySQL caiu), #98 (3 de 30; processo morto), #100
+  (1 de 30; processo e `llama-server` mortos).
 - Fumaça e piloto (`repeticoes=1`): #85–#87 (seed 6100), #88–#91 (seed 6200) e
   #93 (seed 6300).
 - Nenhuma linha foi apagada ou editada; as inválidas permanecem no banco.
