@@ -67,8 +67,18 @@ Needs Ollama (`qwen2.5:7b` for the game; the measured result used
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
-python hanoi_eval.py --estrategia blocos --discos 3 --repeticoes 10
+
+# main experiment: v7, 3B, 30 seeds (once per condition)
+python hanoi_eval.py --estrategia rag-passo --discos 3 --repeticoes 30 --seed-base 5000 --modelo qwen2.5:3b
+
+# positive control: v6 procedural prompt, no RAG
+python hanoi_eval.py --estrategia blocos --prompt-versao v6 --discos 3 --repeticoes 10 --modelo qwen2.5:3b
 ```
+
+`config.py` defaults to `qwen2.5:7b` for the game; pass
+`--modelo qwen2.5:3b` to reproduce the 3B table. The primary analysis is
+`analise.py` (ITT), not the runner's summary. All commands and the 4-disc /
+control arms are in [REPRODUCAO.md](REPRODUCAO.md).
 
 ## Play
 
