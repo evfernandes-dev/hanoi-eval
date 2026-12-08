@@ -89,19 +89,22 @@ mode, the temperature and how many attempts.
 |---|---|---|
 | 1 | copies a ready solution from `demo/` | copy |
 | 2 | RAG v3: retrieves the document for the exact state | copy |
-| 3 | no RAG: the model plays alone | model |
+| 3 | no RAG: the model plays alone (open loop) | model |
 | 4 | deterministic solver | Python |
 
-If you want to see the model **trying**, choose 3. If you want to see the
-tower **finished**, choose 1, 2 or 4.
+If you want to see the model **trying step by step with the legal list**, use
+the hidden CLI mode: `python hanoiplay.py --discos 3 --modo python`. If you
+want to see the tower **finished**, choose 1, 2 or 4.
 
 Headless version:
 
 ```bash
-python hanoiplay.py --discos 3 --modo rag|sem|solver --temperatura 0.5 --repeticoes 1
+python hanoiplay.py --discos 3 --modo rag|sem|solver|python --temperatura 0.5 --repeticoes 1
 ```
 
 ## Tests
+
+192 tests; the integration ones skip when Ollama/MySQL are unavailable.
 
 ```bash
 python -m unittest discover -s tests -t .
@@ -109,5 +112,7 @@ python -m unittest discover -s tests -t .
 
 ## Read more
 
+- [RESULTADOS.md](RESULTADOS.md) — canonical table, units and caveats.
+- [REPRODUCAO.md](REPRODUCAO.md) — exact commands, models and data gaps.
 - [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md) — protocol and measured results.
 - [AUDITORIA_FINAL.md](AUDITORIA_FINAL.md) — full audit, including what went wrong.
