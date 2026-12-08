@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it."
+title: "Hanoi AI Lab: evaluating small LLMs on the Tower of Hanoi with RAG"
+abstract: "A pre-registered evaluation of whether a small local LLM can apply Tower of Hanoi rules with and without retrieval, including controls, ablations and a documented negative result."
+authors:
+  - family-names: "Fernandes Nascimento"
+    given-names: "Emanuel Vitor"
+    alias: "evfernandes-dev"
+date-released: 2026-12-06
+url: "https://github.com/evfernandes-dev/hanoi-eval"
+license: MIT
