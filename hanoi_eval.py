@@ -1123,7 +1123,7 @@ def main(argv=None):
     parser.add_argument(
         "--modelo",
         default=None,
-        help="Modelo do Ollama (padrão: config.py, qwen2.5:3b).",
+        help="Modelo do Ollama (padrão: config.py, qwen2.5:7b; use 3b para o medido).",
     )
     args = parser.parse_args(argv)
 
