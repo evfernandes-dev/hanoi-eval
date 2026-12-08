@@ -1,5 +1,10 @@
 # Auditoria final — Hanoi AI Lab
 
+> **Atualização (HEAD `e96f401`):** este documento foi escrito quando o HEAD
+> era `e4512a5`. As correções de hash/solver/v3 já estão commitadas; a suíte
+> tem 192 funções de teste, não 178. Onde houver divergência, vale
+> [RESULTADOS.md](RESULTADOS.md).
+
 ## 1. Sumário executivo
 
 O projeto testou se um LLM pequeno resolve a Torre de Hanói com RAG. A resposta
@@ -28,7 +33,7 @@ curta:
 - `validator.py`: legalidade independente; o modelo nunca se autoavalia.
 - `experimento_v9.py`, `experimento_b.py`, `experimento_v3.py`: experimentos
   controlados.
-- `tests/`: 178 testes, incluindo 7 do filtro de hash.
+- `tests/`: 192 testes, incluindo 7 do filtro de hash.
 
 ## 3. Linha do tempo
 
