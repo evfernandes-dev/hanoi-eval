@@ -16,6 +16,17 @@ chegar e o modelo ainda falhar em executar**. O valor do projeto está no métod
 — pré-registro, controles, validador determinístico e testes — não em "ganhar
 o jogo".
 
+## O que os números dizem
+
+- **0/30** com RAG (3 e 4 discos, qwen2.5:3b).
+- **0/30** sem RAG.
+- **3/30** com movimentos aleatórios (3 discos).
+- **9/10** com o prompt procedural v6, num piloto de 10 episódios.
+
+O 0/30 é do prompt v7, não o teto do modelo. As unidades importam: 0/30 é por
+episódio; 7/21 é por decisão. Leia [RESULTADOS.md](RESULTADOS.md) antes de
+comparar números.
+
 ## O que este laboratório é
 
 - Um estudo reproduzível sobre LLM local + RAG.
