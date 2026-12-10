@@ -38,6 +38,20 @@ o jogo".
 - Avaliação com ITT, IC de Wilson, McNemar e controles.
 - Como um resultado negativo vira evidência.
 
+## Como funciona (em 4 passos)
+
+1. O Python monta o tabuleiro e calcula os movimentos legais.
+2. O RAG busca a regra ou o estado parecido no corpus.
+3. O modelo escolhe **um** movimento no formato `A->C`.
+4. O validador determinístico confere a jogada e atualiza o estado.
+
+```text
+estado -> RAG -> prompt -> LLM -> validador -> novo estado
+```
+
+O modelo nunca decide se acertou: quem valida é o Python. Isso separa erro de
+recuperação de erro de decisão.
+
 ## Comece aqui
 
 ```bash
