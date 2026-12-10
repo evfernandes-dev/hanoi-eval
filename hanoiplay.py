@@ -661,7 +661,7 @@ def escolher_rag():
         "2": ("v4", "multi_query"),
         "3": ("v4", "hierarquico"),
         "4": ("v4", "corretivo"),
-        "5": ("v2", "hibrido"),
+        "5": ("v3", "hibrido"),
         "6": ("demo", "hibrido"),
         "7": ("sem", "hibrido"),
         "8": ("solver", "hibrido"),
@@ -694,7 +694,7 @@ def rodar(modo, temperatura, tentativas, seed_base=7000, estilo="hibrido"):
         return jogar_solver(temperatura, tentativas, seed_base)
     if modo == "v4":
         return jogar_rag_v4(estilo, temperatura, tentativas, seed_base)
-    if modo == "v2":
+    if modo == "v3":
         return jogar_rag_v3(temperatura, tentativas, seed_base)
     if modo == "python":
         return jogar_python(temperatura, tentativas, seed_base)
@@ -766,8 +766,8 @@ def main(argv=None):
         DISCOS = args.discos
 
     if args.modo:
-        modo = {"rag": "v2", "prompt": "sem"}.get(args.modo, args.modo)
-        if DISCOS != 3 and modo in ("v2", "demo", "regras"):
+        modo = {"rag": "v3", "prompt": "sem"}.get(args.modo, args.modo)
+        if DISCOS != 3 and modo in ("v3", "demo", "regras"):
             print("  esse modo só existe com 3 discos")
             return 1
         temperatura = 0.5 if args.temperatura is None else args.temperatura
@@ -791,7 +791,7 @@ def main(argv=None):
     print("  \033[1mHANÓI\033[0m · você escolhe, o qwen joga")
     DISCOS = escolher_discos()
     modo, estilo = escolher_rag()
-    if DISCOS != 3 and modo in ("v2", "demo"):
+    if DISCOS != 3 and modo in ("v3", "demo"):
         print(
             "\n  esse modo só existe com 3 discos. "
             "Para 4 discos, use um estilo do RAG v4, sem RAG "
