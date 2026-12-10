@@ -27,16 +27,16 @@ em `--etapa relatorio`, com:
 ## Comandos
 
 ```powershell
-.\.venv\Scripts\python.exe experimento_v8.py --etapa autoteste
-.\.venv\Scripts\python.exe experimento_v8.py --etapa setup
-.\.venv\Scripts\python.exe experimento_v8.py --etapa por-estado
-.\.venv\Scripts\python.exe experimento_v8.py --etapa episodios
-.\.venv\Scripts\python.exe experimento_v8.py --etapa controles
-.\.venv\Scripts\python.exe experimento_v8.py --etapa relatorio
+.\.venv\Scripts\python.exe experimentos/experimento_v8.py --etapa autoteste
+.\.venv\Scripts\python.exe experimentos/experimento_v8.py --etapa setup
+.\.venv\Scripts\python.exe experimentos/experimento_v8.py --etapa por-estado
+.\.venv\Scripts\python.exe experimentos/experimento_v8.py --etapa episodios
+.\.venv\Scripts\python.exe experimentos/experimento_v8.py --etapa controles
+.\.venv\Scripts\python.exe experimentos/experimento_v8.py --etapa relatorio
 ```
 
 Ou tudo de uma vez:
 
 ```powershell
-.\.venv\Scripts\python.exe experimento_v8.py --etapa todos
+.\.venv\Scripts\python.exe experimentos/experimento_v8.py --etapa todos
 ```
