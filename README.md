@@ -117,6 +117,15 @@ Se você só quer entender o método, leia [RESULTADOS.md](RESULTADOS.md) e
 [REPRODUCAO.md](REPRODUCAO.md). Para gerar os CSVs a partir do seu MySQL, veja
 [resultados/LEIAME.md](resultados/LEIAME.md).
 
+## Como estudar este laboratório
+
+1. Leia o [glossário](docs/GLOSSARIO.md) e o [FAQ](docs/FAQ.md).
+2. Rode `python rag_v4.py --verificar --discos 3` (não precisa de LLM).
+3. Rode `python -m unittest discover -s tests -t .`.
+4. Leia [RESULTADOS.md](RESULTADOS.md) e
+   [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md).
+5. Só então rode o jogo com o Ollama.
+
 ## Pitch de 30 segundos
 
 > "Construí um laboratório para estudar como um LLM pequeno decide. O Python
