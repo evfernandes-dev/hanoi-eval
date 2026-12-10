@@ -65,7 +65,7 @@ python hanoiplay.py --modo v4 --estilo corretivo --discos 3
 
 A verificação usa o Ollama só para os embeddings (`nomic-embed-text`); não
 chama o modelo de chat. O corpus é sintético (27/81 estados) e o detalhe dos
-estilos está em [RAG_V4.md](RAG_V4.md).
+estilos está em [docs/RAG_V4.md](docs/RAG_V4.md).
 
 ## Testes
 
@@ -86,6 +86,6 @@ no sorteio em 3 discos; os 4 discos ficam 0/30 nas quatro condições.
 - As linhas brutas do experimento principal só estão no MySQL local; não há
   export no repositório.
 - O 3B foi apagado; o digest está no banco, não no repo.
-- O `PREREGISTRO_v9.md` não preencheu os hashes do runner/corpus.
+- O `docs/PREREGISTRO_v9.md` não preencheu os hashes do runner/corpus.
 - `config.py` usa `qwen2.5:7b` por padrão; o `--modelo qwen2.5:3b` não é
   opcional para reproduzir a tabela do 3B.

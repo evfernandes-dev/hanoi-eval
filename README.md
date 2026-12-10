@@ -292,8 +292,8 @@ python -m unittest discover -s tests -t .
 
 ## Read more
 
-- [RAG_V4.md](RAG_V4.md) — the four retrieval styles, corpus and diagnostics.
+- [docs/RAG_V4.md](docs/RAG_V4.md) — the four retrieval styles, corpus and diagnostics.
 - [RESULTADOS.md](RESULTADOS.md) — canonical table, units and caveats.
 - [REPRODUCAO.md](REPRODUCAO.md) — exact commands, models and data gaps.
 - [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md) — protocol and measured results.
-- [AUDITORIA_FINAL.md](AUDITORIA_FINAL.md) — full audit, including what went wrong.
+- [docs/AUDITORIA_FINAL.md](docs/AUDITORIA_FINAL.md) — full audit, including what went wrong.

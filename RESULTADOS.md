@@ -92,6 +92,6 @@ inteira; são modos diferentes e não formam uma taxa comparável.
   export no repositório.
 - O 3B foi apagado da máquina original; o digest está no banco, mas o modelo
   não está no repo.
-- O [PREREGISTRO_v9.md](PREREGISTRO_v9.md) ainda tem “preenchido no commit”
+- O [docs/PREREGISTRO_v9.md](docs/PREREGISTRO_v9.md) ainda tem “preenchido no commit”
   nos hashes do runner e do corpus.
 - O v9 tem JSON bruto; o principal não.
