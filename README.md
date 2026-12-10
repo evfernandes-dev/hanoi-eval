@@ -67,6 +67,10 @@ Se você só quer entender o método, leia [RESULTADOS.md](RESULTADOS.md) e
 Não sabe o que é embedding, BM25 ou ITT? O
 [glossário](docs/GLOSSARIO.md) tem uma linha para cada termo.
 
+---
+
+## Para revisores (English)
+
 This is a lab, not a demo of success.
 
 > **For AI engineering reviewers:** this is a reproducible lab, not a success
@@ -75,9 +79,9 @@ This is a lab, not a demo of success.
 > deliberately uncomfortable: the right context can arrive and the small model
 > still fail to execute it.
 
-**Latest addition (commit `19c200e`):** a terminal game with four RAG retrieval
-architectures, 18 new tests, and a retrieval check that exposes where dense
-embeddings fail on structured state.
+**Latest addition:** a terminal game with four RAG retrieval architectures, 18
+new tests, and a retrieval check that exposes where dense embeddings fail on
+structured state.
 
 The goal is to understand how a small language model behaves when it has to
 solve the Tower of Hanoi with and without RAG. Getting it right is not the
