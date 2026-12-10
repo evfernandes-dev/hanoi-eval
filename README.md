@@ -335,7 +335,9 @@ python -m unittest discover -s tests -t .
 
 ## Read more
 
+- [docs/GLOSSARIO.md](docs/GLOSSARIO.md) — termos em linguagem simples.
 - [docs/RAG_V4.md](docs/RAG_V4.md) — the four retrieval styles, corpus and diagnostics.
+- [resultados/LEIAME.md](resultados/LEIAME.md) — como exportar os CSVs do MySQL.
 - [RESULTADOS.md](RESULTADOS.md) — canonical table, units and caveats.
 - [REPRODUCAO.md](REPRODUCAO.md) — exact commands, models and data gaps.
 - [docs/EXPERIMENTOS.md](docs/EXPERIMENTOS.md) — protocol and measured results.
