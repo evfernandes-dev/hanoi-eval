@@ -84,7 +84,8 @@ no sorteio em 3 discos; os 4 discos ficam 0/30 nas quatro condições.
 ## Limites
 
 - As linhas brutas do experimento principal só estão no MySQL local; não há
-  export no repositório.
+  export no repositório. Rode `python tools/exportar_resultados.py` para gerar
+  `resultados/execucoes.csv` e `resultados/resultados.csv`.
 - O 3B foi apagado; o digest está no banco, não no repo.
 - O `docs/PREREGISTRO_v9.md` não preencheu os hashes do runner/corpus.
 - `config.py` usa `qwen2.5:7b` por padrão; o `--modelo qwen2.5:3b` não é

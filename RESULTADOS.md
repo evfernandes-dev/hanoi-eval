@@ -89,7 +89,8 @@ inteira; são modos diferentes e não formam uma taxa comparável.
 ## Lacunas de dados
 
 - As 240 linhas do experimento principal só estão no MySQL local; não há
-  export no repositório.
+  export no repositório. O `tools/exportar_resultados.py` gera os CSVs na sua
+  máquina (veja [resultados/LEIAME.md](resultados/LEIAME.md)).
 - O 3B foi apagado da máquina original; o digest está no banco, mas o modelo
   não está no repo.
 - O [docs/PREREGISTRO_v9.md](docs/PREREGISTRO_v9.md) ainda tem “preenchido no commit”
