@@ -27,6 +27,14 @@ O 0/30 é do prompt v7, não o teto do modelo. As unidades importam: 0/30 é por
 episódio; 7/21 é por decisão. Leia [RESULTADOS.md](RESULTADOS.md) antes de
 comparar números.
 
+## Três lições
+
+1. **RAG entrega conhecimento, não execução.** O trecho certo chegou e o modelo
+   ainda errou a jogada.
+2. **Modelo pequeno copia uma resposta pronta; não aplica uma regra abstrata.**
+3. **O prompt é uma variável experimental, não um detalhe.** O v6 fez 9/10; o
+   v7 fez 0/30 no mesmo modelo.
+
 ## O que este laboratório é
 
 - Um estudo reproduzível sobre LLM local + RAG.
