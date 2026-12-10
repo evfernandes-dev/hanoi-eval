@@ -29,6 +29,15 @@ o jogo".
 - Não é código de produção.
 - Não é um produto.
 
+## O que você aprende aqui
+
+- Como um LLM local funciona via Ollama.
+- O que é RAG e por que retrieval não é execução.
+- Embedding denso vs BM25 em identificadores estruturados.
+- Retrieval híbrido, multi-query, hierárquico e corretivo (CRAG).
+- Avaliação com ITT, IC de Wilson, McNemar e controles.
+- Como um resultado negativo vira evidência.
+
 This is a lab, not a demo of success.
 
 > **For AI engineering reviewers:** this is a reproducible lab, not a success
