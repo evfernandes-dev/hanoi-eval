@@ -16,6 +16,19 @@ chegar e o modelo ainda falhar em executar**. O valor do projeto está no métod
 — pré-registro, controles, validador determinístico e testes — não em "ganhar
 o jogo".
 
+## O que este laboratório é
+
+- Um estudo reproduzível sobre LLM local + RAG.
+- Um conjunto de experimentos com validador independente.
+- Um caderno aberto de resultados, incluindo os que deram errado.
+
+## O que este laboratório NÃO é
+
+- Não é um benchmark.
+- Não prova que o modelo "raciocina".
+- Não é código de produção.
+- Não é um produto.
+
 This is a lab, not a demo of success.
 
 > **For AI engineering reviewers:** this is a reproducible lab, not a success
