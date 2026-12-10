@@ -38,6 +38,23 @@ o jogo".
 - Avaliação com ITT, IC de Wilson, McNemar e controles.
 - Como um resultado negativo vira evidência.
 
+## Comece aqui
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+
+# verificação do corpus, sem LLM
+python rag_v4.py --verificar --discos 3
+
+# jogo no terminal (precisa do Ollama)
+python hanoiplay.py
+```
+
+Se você só quer entender o método, leia [RESULTADOS.md](RESULTADOS.md) e
+[REPRODUCAO.md](REPRODUCAO.md).
+
 This is a lab, not a demo of success.
 
 > **For AI engineering reviewers:** this is a reproducible lab, not a success
