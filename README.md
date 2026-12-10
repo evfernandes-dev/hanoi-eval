@@ -1,5 +1,21 @@
 # Hanoi AI Lab
 
+> **Laboratório de estudo, não demo de sucesso.** Este projeto existe para
+> entender, na prática, como um LLM pequeno se comporta ao resolver a Torre de
+> Hanói com e sem RAG. O Python guarda o tabuleiro e valida cada jogada; o
+> modelo só escolhe o movimento.
+
+## Em 30 segundos
+
+A pergunta é simples: **um LLM pequeno resolve a Torre de Hanói se receber a
+regra certa?** Testei com RAG, sem RAG, com contexto irrelevante e com
+movimentos aleatórios.
+
+O resultado principal é negativo e está documentado: **o contexto certo pode
+chegar e o modelo ainda falhar em executar**. O valor do projeto está no método
+— pré-registro, controles, validador determinístico e testes — não em "ganhar
+o jogo".
+
 This is a lab, not a demo of success.
 
 > **For AI engineering reviewers:** this is a reproducible lab, not a success
