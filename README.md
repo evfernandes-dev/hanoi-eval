@@ -29,6 +29,22 @@ o jogo".
 - Não é código de produção.
 - Não é um produto.
 
+## Status e próximos passos
+
+O laboratório está **estável para estudo**, não para produção. Já existem o
+experimento principal com pré-registro, controles, análise ITT, os quatro
+estilos do RAG v4 e 210 testes.
+
+O que ainda falta (e está documentado como lacuna):
+
+- Gerar o export dos 240 registros com `tools/exportar_resultados.py` (o CSV
+  ainda não está versionado).
+- Rodar o RAG v3 em 21 chamadas (7 estados × 3 seeds) para sair do 1/1.
+- Comparar 3B e 7B no mesmo protocolo.
+- Testar um segundo domínio para separar o que é método e o que é Hanói.
+
+Nada disso muda a conclusão atual: o resultado negativo é o resultado.
+
 ## O que você aprende aqui
 
 - Como um LLM local funciona via Ollama.
