@@ -62,6 +62,11 @@ Se você só quer entender o método, leia [RESULTADOS.md](RESULTADOS.md) e
 > que recuperar o contexto certo não garante execução correta — e documentei o
 > resultado negativo com pré-registro e testes."
 
+## Glossário rápido
+
+Não sabe o que é embedding, BM25 ou ITT? O
+[glossário](docs/GLOSSARIO.md) tem uma linha para cada termo.
+
 This is a lab, not a demo of success.
 
 > **For AI engineering reviewers:** this is a reproducible lab, not a success
