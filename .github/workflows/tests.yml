@@ -14,5 +14,7 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: pip install -r requirements.txt
+      - name: Syntax check
+        run: python -m compileall -q .
       - name: Unit tests (no Ollama, no MySQL)
         run: python -m unittest discover -s tests -t .
