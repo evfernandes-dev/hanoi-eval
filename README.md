@@ -108,7 +108,8 @@ Se você só quer entender o método, leia [RESULTADOS.md](RESULTADOS.md) e
 ## Glossário rápido
 
 Não sabe o que é embedding, BM25 ou ITT? O
-[glossário](docs/GLOSSARIO.md) tem uma linha para cada termo.
+[glossário](docs/GLOSSARIO.md) tem uma linha para cada termo. Dúvidas comuns
+estão no [FAQ](docs/FAQ.md).
 
 ---
 
