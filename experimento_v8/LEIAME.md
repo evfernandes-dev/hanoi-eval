@@ -59,28 +59,28 @@ A busca usa `rag.buscar_situacao(..., pasta=experimento_v8/corpus)`; o corpus
 
 ```powershell
 # 1. Sanidade local, sem rede/banco
-.\.venv\Scripts\python.exe experimento_v8.py --etapa autoteste
+.\.venv\Scripts\python.exe experimentos/experimento_v8.py --etapa autoteste
 
 # 2. Serviços, indexação dos dois corpus, digest e teste do format/ordem do B3
-.\.venv\Scripts\python.exe experimento_v8.py --etapa setup
+.\.venv\Scripts\python.exe experimentos/experimento_v8.py --etapa setup
 
 # 3. Por estado (todos os braços; ~350 chamadas)
-.\.venv\Scripts\python.exe experimento_v8.py --etapa por-estado
+.\.venv\Scripts\python.exe experimentos/experimento_v8.py --etapa por-estado
 
 # 4. Episódios de B0 e do melhor braço (e do melhor com trecho se o melhor for B0)
-.\.venv\Scripts\python.exe experimento_v8.py --etapa episodios
+.\.venv\Scripts\python.exe experimentos/experimento_v8.py --etapa episodios
 
 # 5. Controles do melhor braço com trecho (irrelevante e sem-contexto)
-.\.venv\Scripts\python.exe experimento_v8.py --etapa controles
+.\.venv\Scripts\python.exe experimentos/experimento_v8.py --etapa controles
 
 # 6. McNemar, veredito e RESUMO.md
-.\.venv\Scripts\python.exe experimento_v8.py --etapa relatorio
+.\.venv\Scripts\python.exe experimentos/experimento_v8.py --etapa relatorio
 ```
 
 Para rodar tudo de uma vez:
 
 ```powershell
-.\.venv\Scripts\python.exe experimento_v8.py --etapa todos
+.\.venv\Scripts\python.exe experimentos/experimento_v8.py --etapa todos
 ```
 
 Os resultados parciais são gravados em `experimento_v8/resultados.json` após

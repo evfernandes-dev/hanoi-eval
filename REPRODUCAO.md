@@ -45,8 +45,8 @@ episódios, não o protocolo principal.
 ## Ablação v9
 
 ```bash
-python experimento_v9.py --etapa autoteste
-python experimento_v9.py --etapa por-estado --seeds 10
+python experimentos/experimento_v9.py --etapa autoteste
+python experimentos/experimento_v9.py --etapa por-estado --seeds 10
 ```
 
 O JSON bruto fica em `experimento_v9/resultados.json`.
