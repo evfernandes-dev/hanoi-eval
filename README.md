@@ -53,7 +53,8 @@ python hanoiplay.py
 ```
 
 Se você só quer entender o método, leia [RESULTADOS.md](RESULTADOS.md) e
-[REPRODUCAO.md](REPRODUCAO.md).
+[REPRODUCAO.md](REPRODUCAO.md). Para gerar os CSVs a partir do seu MySQL, veja
+[resultados/LEIAME.md](resultados/LEIAME.md).
 
 ## Pitch de 30 segundos
 
