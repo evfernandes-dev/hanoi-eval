@@ -52,6 +52,18 @@ estado -> RAG -> prompt -> LLM -> validador -> novo estado
 O modelo nunca decide se acertou: quem valida é o Python. Isso separa erro de
 recuperação de erro de decisão.
 
+## Estrutura do repositório
+
+- `hanoiplay.py` — jogo no terminal (menu, tabuleiro e estilos de RAG).
+- `hanoi_eval.py` — runner dos experimentos e das condições.
+- `rag_v4.py` — corpus sintético e quatro estilos de recuperação.
+- `validator.py` — validação determinística das jogadas.
+- `analise.py` / `estatistica.py` — ITT, IC de Wilson e McNemar.
+- `tests/` — 210 testes; a maioria não precisa de Ollama nem MySQL.
+- `docs/` — glossário, auditorias, pré-registro e guias.
+- `experimentos/` — scripts históricos dos experimentos B, v3, v8 e v9.
+- `resultados/` — como exportar os CSVs do MySQL.
+
 ## Comece aqui
 
 ```bash
