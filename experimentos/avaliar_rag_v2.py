@@ -9,13 +9,15 @@ import json
 import sys
 from pathlib import Path
 
+BASE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE))
+
 import config
 import database
 import rag
 import rag_v2
 import validator
 
-BASE = Path(__file__).resolve().parent
 CORPUS_V2 = BASE / "rag_v2" / "corpus"
 SAIDA = BASE / "rag_v2" / "avaliacao.json"
 

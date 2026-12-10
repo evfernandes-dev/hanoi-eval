@@ -1,6 +1,6 @@
 """Experimento v9: um fator por braco (3 discos, T=0,5, seeds 1..10).
 
-Pre-registro em PREREGISTRO_v9.md. Nao altera knowledge/ nem o loop do jogo.
+Pre-registro em docs/PREREGISTRO_v9.md. Nao altera knowledge/ nem o loop do jogo.
 """
 from __future__ import annotations
 
@@ -12,11 +12,13 @@ import sys
 import time
 from pathlib import Path
 
+BASE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE))
+
 import requests
 
 import validator
 
-BASE = Path(__file__).resolve().parent
 OUT = BASE / "experimento_v9"
 CORPUS_NOVO = OUT / "corpus"
 CORPUS_ANTIGO = BASE / "knowledge"

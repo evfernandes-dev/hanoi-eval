@@ -9,6 +9,9 @@ import re
 import sys
 from pathlib import Path
 
+BASE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE))
+
 import requests
 
 import config
@@ -16,7 +19,6 @@ import hanoi_eval
 import rag_v2
 import validator
 
-BASE = Path(__file__).resolve().parent
 CORPUS = BASE / "rag_v3" / "corpus"
 MODELO = config.MODELO
 TEMPERATURA = 0.5

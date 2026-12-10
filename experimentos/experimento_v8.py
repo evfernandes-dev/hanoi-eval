@@ -15,13 +15,13 @@ são ``texto irrelevante`` e ``sem-contexto``; o McNemar exato unilateral é
 pareado por seed.
 
 Comandos:
-    .\\.venv\\Scripts\\python.exe experimento_v8.py --etapa autoteste
-    .\\.venv\\Scripts\\python.exe experimento_v8.py --etapa setup
-    .\\.venv\\Scripts\\python.exe experimento_v8.py --etapa por-estado
-    .\\.venv\\Scripts\\python.exe experimento_v8.py --etapa episodios
-    .\\.venv\\Scripts\\python.exe experimento_v8.py --etapa controles
-    .\\.venv\\Scripts\\python.exe experimento_v8.py --etapa relatorio
-    .\\.venv\\Scripts\\python.exe experimento_v8.py --etapa todos
+    .\\.venv\\Scripts\\python.exe experimentos/experimento_v8.py --etapa autoteste
+    .\\.venv\\Scripts\\python.exe experimentos/experimento_v8.py --etapa setup
+    .\\.venv\\Scripts\\python.exe experimentos/experimento_v8.py --etapa por-estado
+    .\\.venv\\Scripts\\python.exe experimentos/experimento_v8.py --etapa episodios
+    .\\.venv\\Scripts\\python.exe experimentos/experimento_v8.py --etapa controles
+    .\\.venv\\Scripts\\python.exe experimentos/experimento_v8.py --etapa relatorio
+    .\\.venv\\Scripts\\python.exe experimentos/experimento_v8.py --etapa todos
 
 O script não altera hanoi_eval.py, loop_passos.py, validator.py nem
 knowledge/. Ele grava apenas experimento_v8/resultados.json e
@@ -45,6 +45,9 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE_DIR))
+
 import requests
 
 import config
@@ -55,7 +58,6 @@ import loop_passos
 import rag
 import validator
 
-BASE_DIR = Path(__file__).resolve().parent
 OUT_DIR = BASE_DIR / "experimento_v8"
 CORPUS_DIR = OUT_DIR / "corpus"
 PASTAS_CORPUS = {
@@ -2306,23 +2308,23 @@ def gerar_resumo(resultados):
 
     linhas.append("## Arquivos e reprodução")
     linhas.append("")
-    linhas.append("- Runner: `experimento_v8.py`")
+    linhas.append("- Runner: `experimentos/experimento_v8.py`")
     linhas.append("- Corpus afirmativo: `experimento_v8/corpus/`")
     linhas.append("- Resultados: `experimento_v8/resultados.json`")
     linhas.append("- Este resumo: `experimento_v8/RESUMO.md`")
     linhas.append("")
     linhas.append("```powershell")
-    linhas.append(".\\\\.venv\\\\Scripts\\\\python.exe experimento_v8.py --etapa autoteste")
-    linhas.append(".\\\\.venv\\\\Scripts\\\\python.exe experimento_v8.py --etapa setup")
-    linhas.append(".\\\\.venv\\\\Scripts\\\\python.exe experimento_v8.py --etapa por-estado")
-    linhas.append(".\\\\.venv\\\\Scripts\\\\python.exe experimento_v8.py --etapa episodios")
-    linhas.append(".\\\\.venv\\\\Scripts\\\\python.exe experimento_v8.py --etapa controles")
-    linhas.append(".\\\\.venv\\\\Scripts\\\\python.exe experimento_v8.py --etapa relatorio")
+    linhas.append(".\\\\.venv\\\\Scripts\\\\python.exe experimentos/experimento_v8.py --etapa autoteste")
+    linhas.append(".\\\\.venv\\\\Scripts\\\\python.exe experimentos/experimento_v8.py --etapa setup")
+    linhas.append(".\\\\.venv\\\\Scripts\\\\python.exe experimentos/experimento_v8.py --etapa por-estado")
+    linhas.append(".\\\\.venv\\\\Scripts\\\\python.exe experimentos/experimento_v8.py --etapa episodios")
+    linhas.append(".\\\\.venv\\\\Scripts\\\\python.exe experimentos/experimento_v8.py --etapa controles")
+    linhas.append(".\\\\.venv\\\\Scripts\\\\python.exe experimentos/experimento_v8.py --etapa relatorio")
     linhas.append("```")
     for indice, linha in enumerate(linhas):
-        if "experimento_v8.py --etapa" in linha:
+        if "experimentos/experimento_v8.py --etapa" in linha:
             etapa = linha.rsplit("--etapa ", 1)[1].strip()
-            linhas[indice] = f"{COMANDO_PYTHON} experimento_v8.py --etapa {etapa}"
+            linhas[indice] = f"{COMANDO_PYTHON} experimentos/experimento_v8.py --etapa {etapa}"
     linhas.append("")
 
     linhas.append("## Desvios e decisões")

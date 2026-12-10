@@ -3,7 +3,7 @@ por que cada jogada foi aceita ou recusada. Não altera o jogo.
 """
 import sys
 
-sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent))
 
 import config
 import database

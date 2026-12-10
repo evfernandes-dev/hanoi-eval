@@ -17,6 +17,9 @@ import sys
 import time
 from pathlib import Path
 
+BASE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE))
+
 import requests
 
 import config
@@ -24,7 +27,6 @@ import hanoiplay
 import rag_v2
 import validator
 
-BASE = Path(__file__).resolve().parent
 CORPUS_A = BASE / "rag_v2" / "corpus"
 CORPUS_B = BASE / "experimento_b" / "corpus"
 SAIDA = BASE / "experimento_b" / "resultados.json"
