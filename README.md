@@ -55,6 +55,13 @@ python hanoiplay.py
 Se você só quer entender o método, leia [RESULTADOS.md](RESULTADOS.md) e
 [REPRODUCAO.md](REPRODUCAO.md).
 
+## Pitch de 30 segundos
+
+> "Construí um laboratório para estudar como um LLM pequeno decide. O Python
+> valida, o modelo escolhe. Testei com RAG, sem RAG e com controles. Descobri
+> que recuperar o contexto certo não garante execução correta — e documentei o
+> resultado negativo com pré-registro e testes."
+
 This is a lab, not a demo of success.
 
 > **For AI engineering reviewers:** this is a reproducible lab, not a success
