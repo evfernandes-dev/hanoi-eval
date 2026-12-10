@@ -3,7 +3,7 @@
 > **Atualização (HEAD `30060bc`):** o "1 sucesso" e o "0/5" do 7B sem RAG são
 > de modos diferentes (jogo com scaffold vs solução inteira); não são a mesma
 > medida. As correções recentes já estão commitadas. Ver
-> [RESULTADOS.md](RESULTADOS.md).
+> [RESULTADOS.md](../RESULTADOS.md).
 
 ## 1. Objetivo
 

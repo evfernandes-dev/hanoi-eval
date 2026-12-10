@@ -3,7 +3,7 @@
 > **Atualização (HEAD `e96f401`):** este documento foi escrito quando o HEAD
 > era `e4512a5`. As correções de hash/solver/v3 já estão commitadas; a suíte
 > tem 192 funções de teste, não 178. Onde houver divergência, vale
-> [RESULTADOS.md](RESULTADOS.md).
+> [RESULTADOS.md](../RESULTADOS.md).
 
 ## 1. Sumário executivo
 
