@@ -15,10 +15,4 @@ jobs:
       - name: Install
         run: pip install -r requirements.txt
       - name: Unit tests (no Ollama, no MySQL)
-        run: |
-          python -m unittest \
-            tests.test_estatistica \
-            tests.test_validator \
-            tests.test_analise \
-            tests.test_rag_v2_hash \
-            tests.test_rag_passo
+        run: python -m unittest discover -s tests -t .
