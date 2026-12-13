@@ -318,10 +318,6 @@ RAG style, the temperature and how many attempts.
 | 2 | RAG v4 multi-query: 4 rewrites, results fused | copy |
 | 3 | RAG v4 hierarchical: group summary, then the state | copy |
 | 4 | RAG v4 corrective: grades the doc and searches again | copy |
-| 5 | RAG v3: retrieves the document for the exact state | copy |
-| 6 | copies a ready solution from `demo/` | copy |
-| 7 | no RAG: the model plays alone (open loop) | model |
-| 8 | deterministic solver | Python |
 
 The four v4 styles work with 3 and 4 discs. They use a synthetic corpus with
 every legal state and the optimal move to C, so they measure retrieval + copy,
@@ -342,7 +338,7 @@ resolveu em 7 movimentos
 
 If you want to see the model **trying step by step with the legal list**, use
 the hidden CLI mode: `python hanoiplay.py --discos 3 --modo python`. If you
-want to see the tower **finished**, choose 1, 2, 3, 4, 5, 6 or 8.
+want to see the tower **finished**, choose 1, 2, 3 or 4.
 
 Headless version:
 
