@@ -13,8 +13,7 @@ python hanoiplay.py
 O menu pergunta:
 
 1. discos (3 ou 4)
-2. estilo do RAG (v4 híbrido, multi-query, hierárquico ou corretivo; ou os
-   modos antigos)
+2. estilo do RAG (v4 híbrido, multi-query, hierárquico ou corretivo)
 3. temperatura (0 a 1,5)
 4. tentativas (1 a 5)
 
