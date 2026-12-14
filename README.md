@@ -9,10 +9,11 @@ A deterministic validator checks each move and tracks the puzzle state.
 - **Full games (v7).** Qwen2.5 3B solved 0 of 30 games in each model
   condition for both three and four disks. Only aggregate results are
   available here. The original MySQL rows are unavailable.
-- **Single moves (v9).** The best condition combined disk annotations
-  with the original passage and matched 41 of 70 reference moves.
-  The target was 63 of 70. The [raw responses](experimento_v9/resultados.json)
-  cover 11 conditions, seven states and ten seeds.
+- **Single moves (v9).** Across the same seven states and ten seeds, Qwen2.5 3B
+  matched 12/70 moves with the revised passage (D), 33/70 with the original (C)
+  and 25/70 with unrelated text (D_irr). The original passage with disk labels
+  on legal moves (BC) scored 41/70, short of the 63/70 target.
+  [Raw responses](experimento_v9/resultados.json)
 
 ## Verify offline
 

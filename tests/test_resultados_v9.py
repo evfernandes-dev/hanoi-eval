@@ -21,7 +21,10 @@ class ResultadosV9Test(unittest.TestCase):
                 acertos = [0] * len(CAMINHO)
                 for linha in linhas:
                     estado = linha["estado"]
-                    correto = interpretar(linha["resposta"]) == CAMINHO[estado]
+                    jogada = interpretar(linha["resposta"])
+                    self.assertEqual(linha["jogada"], "->".join(jogada) if jogada else None)
+                    self.assertEqual(linha["referencia"], "->".join(CAMINHO[estado]))
+                    correto = linha["jogada"] == linha["referencia"]
                     self.assertEqual(linha["acertou"], correto)
                     acertos[estado] += correto
 
