@@ -73,7 +73,7 @@ estilos está em [docs/RAG_V4.md](docs/RAG_V4.md).
 python -m unittest discover -s tests -t .
 ```
 
-210 testes; os de integração pulam sem Ollama/MySQL.
+O teste de integração é ignorado se o Ollama ou o MySQL estiver indisponível.
 
 ## O que esperar
 
