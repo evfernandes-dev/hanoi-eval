@@ -8,7 +8,6 @@ Estratégias:
 
 import argparse
 import json
-import math
 import sys
 import time
 from dataclasses import dataclass
@@ -19,6 +18,7 @@ import requests
 
 import config
 import database
+import estatistica
 import loop_passos
 import rag
 import validator
@@ -969,19 +969,7 @@ def executar_tentativa_blocos(
     return _tentativa_falha(tempo_total, movimentos_total, etapas_ok, respostas)
 
 
-def intervalo_wilson(acertos, total, z=1.96):
-    """Intervalo de confiança de Wilson para uma proporção, em percentual."""
-    if total <= 0:
-        return 0.0, 0.0
-    proporcao = acertos / total
-    denominador = 1 + z * z / total
-    centro = (proporcao + z * z / (2 * total)) / denominador
-    margem = (
-        z
-        * math.sqrt(proporcao * (1 - proporcao) / total + z * z / (4 * total * total))
-        / denominador
-    )
-    return max(0.0, centro - margem) * 100, min(1.0, centro + margem) * 100
+intervalo_wilson = estatistica.intervalo_wilson
 
 
 def resumir(estrategia, discos, tentativas, repeticoes=None, versao_prompt=None):

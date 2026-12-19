@@ -33,7 +33,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import random
 import sys
 from dataclasses import dataclass
@@ -41,6 +40,7 @@ from typing import Callable
 
 import config
 import database
+import estatistica
 import validator
 
 MAX_TENTATIVAS_ESTADO = 3
@@ -484,21 +484,7 @@ def criar_politica_sorteio(seed):
     return politica
 
 
-def intervalo_wilson(acertos, total, z=1.96):
-    """Intervalo de confiança de Wilson, em percentual."""
-    if total <= 0:
-        return 0.0, 0.0
-    proporcao = acertos / total
-    denominador = 1 + z * z / total
-    centro = (proporcao + z * z / (2 * total)) / denominador
-    margem = (
-        z
-        * math.sqrt(
-            proporcao * (1 - proporcao) / total + z * z / (4 * total * total)
-        )
-        / denominador
-    )
-    return max(0.0, centro - margem) * 100, min(1.0, centro + margem) * 100
+intervalo_wilson = estatistica.intervalo_wilson
 
 
 def simular_sorteio(discos, episodios=10000, seed_base=50000):

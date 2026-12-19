@@ -17,7 +17,6 @@ resumo secundário da execução; a análise primária é esta.
 from __future__ import annotations
 
 import argparse
-import math
 import sys
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -197,19 +196,7 @@ def respostas_brutas_distintas(linhas, n):
     return len(set(respostas)), len(respostas)
 
 
-def intervalo_wilson(acertos, total, z=1.96):
-    """IC95% de Wilson em percentual, igual ao de ``hanoi_eval`` e do loop."""
-    if total <= 0:
-        return 0.0, 0.0
-    proporcao = acertos / total
-    denominador = 1 + z * z / total
-    centro = (proporcao + z * z / (2 * total)) / denominador
-    margem = (
-        z
-        * math.sqrt(proporcao * (1 - proporcao) / total + z * z / (4 * total * total))
-        / denominador
-    )
-    return max(0.0, centro - margem) * 100, min(1.0, centro + margem) * 100
+intervalo_wilson = estatistica.intervalo_wilson
 
 
 @dataclass(frozen=True)
