@@ -163,16 +163,6 @@ def jogar_uma(texto, temperatura, rotulo, contexto, numero):
     return False, len(movimentos), "torre_incompleta"
 
 
-PROMPT_PASSO = (
-    "Você está resolvendo a Torre de Hanói com {discos} discos. "
-    "Estado atual (listas da base para o topo): {estado}.\n"
-    "Movimentos legais neste estado: {legais}.\n"
-    "{rejeicao}"
-    "Escolha exatamente um movimento da lista. "
-    "Responda apenas com ORIGEM->DESTINO, sem explicações."
-)
-
-
 def _chave(estado):
     return tuple((pino, tuple(estado[pino])) for pino in validator.PINOS)
 
