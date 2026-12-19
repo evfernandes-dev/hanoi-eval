@@ -2002,15 +2002,6 @@ def _fmt_taxa(acertos, total):
     return f"{acertos}/{total} ({acertos / total * 100:.0f}%)"
 
 
-def _fmt_mcnemar(item):
-    if not item:
-        return "—"
-    return (
-        f"b={item['b']}, c={item['c']}, p={item['p']:.3f}, "
-        f"Δ={item['diferenca_pp']:+.1f} p.p."
-    )
-
-
 def gerar_resumo(resultados):
     linhas = []
     linhas.append("# Experimento v8 — prompt, trecho e saída estruturada")
