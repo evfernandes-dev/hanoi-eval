@@ -918,7 +918,7 @@ def preparar_rag():
             try:
                 conn = database.conectar()
                 break
-            except Exception as erro:
+            except Exception:
                 if tentativa == 2:
                     raise
                 time.sleep(2)
