@@ -15,7 +15,6 @@ from pathlib import Path
 import database
 
 RAIZ = Path(__file__).resolve().parent
-INICIAL = {"A": [3, 2, 1], "B": [], "C": []}
 
 CONDICOES = ("rag-passo", "sem-contexto", "irrelevante", "sorteio")
 ROTULOS = {
