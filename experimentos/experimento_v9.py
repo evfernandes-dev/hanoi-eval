@@ -27,7 +27,6 @@ RESULTADOS = OUT / "resultados.json"
 MODELO = "qwen2.5:3b"
 TEMPERATURA = 0.5
 SEEDS = tuple(range(1, 11))
-FINAL = [3, 2, 1]
 CAMINHO = (
     ("A", "C"),
     ("A", "B"),
