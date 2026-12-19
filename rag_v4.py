@@ -29,6 +29,7 @@ from itertools import product
 
 import requests
 
+from rag import similaridade_cosseno as _cosseno
 import validator
 
 OLLAMA = "http://127.0.0.1:11434"
@@ -297,17 +298,6 @@ def chat(mensagens, seed, temperatura, modelo, num_predict=32):
     )
     resposta.raise_for_status()
     return resposta.json().get("message", {}).get("content", "")
-
-
-def _cosseno(a, b):
-    if not a or not b or len(a) != len(b):
-        return 0.0
-    produto = math.fsum(x * y for x, y in zip(a, b))
-    norma_a = math.sqrt(math.fsum(x * x for x in a))
-    norma_b = math.sqrt(math.fsum(y * y for y in b))
-    if not norma_a or not norma_b:
-        return 0.0
-    return produto / (norma_a * norma_b)
 
 
 def _pontuar_denso(vetor, vetores):

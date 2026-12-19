@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 import os
 import re
 from pathlib import Path
@@ -15,6 +14,7 @@ from pathlib import Path
 import requests
 
 import config
+from rag import similaridade_cosseno
 
 VERSAO_DIVISAO = "v2"
 MAX_CARACTERES_TRECHO = 700
@@ -120,17 +120,6 @@ def obter_embedding(texto, modelo_embedding):
     if not isinstance(embeddings, list) or not embeddings:
         raise RuntimeError("O Ollama não retornou embeddings válidos.")
     return embeddings[0]
-
-
-def similaridade_cosseno(a, b):
-    if not a or not b or len(a) != len(b):
-        return 0.0
-    produto = math.fsum(x * y for x, y in zip(a, b))
-    norma_a = math.sqrt(math.fsum(x * x for x in a))
-    norma_b = math.sqrt(math.fsum(y * y for y in b))
-    if norma_a == 0 or norma_b == 0:
-        return 0.0
-    return produto / (norma_a * norma_b)
 
 
 def criar_tabela(conn):
